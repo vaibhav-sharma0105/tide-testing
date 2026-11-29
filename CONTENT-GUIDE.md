@@ -236,11 +236,12 @@ public/assets/images/
                               (the grey fallback picture, see below)
   home/                     ← homepage photos
   about-our-team/           ← team portrait photos
+  about-why-tide/           ← photos of the Why TIDE guiding principles (shown as small circles, so crop square)
   get-involved-volunteer/   ← volunteer gallery
   projects-mcc/             ← photos on the Organise your MCCx page
   projects-bettered/        ← gallery-07 is a floating photo in the homepage banner; gallery-04 is also the photo for THRIvE research area 01
   thrive/                   ← THRIvE team portraits and research-area photos
-  education-for-harmony/    ← the CARES framework diagram on the Education for Harmony page
+  education-for-harmony/    ← the intro photo and the CARES framework diagram on the Education for Harmony page
   thrive-happiness/         ← no longer used on the page (the Conferences section was removed)
   pramaan-library/          ← DO NOT TOUCH: Pramaan Resource Centre photos, filled in
                               automatically from the Google Sheet

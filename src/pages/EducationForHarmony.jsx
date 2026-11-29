@@ -8,6 +8,8 @@ import data from '../data/education-for-harmony.json'
 import site from '../data/site.json'
 import { imgSrc } from '../utils/imgSrc'
 import { fadeUp } from '../utils/motionPresets'
+import { tiltProps } from '../utils/tilt'
+import TiltGlare from '../components/ui/TiltGlare'
 
 const PIN_SHADOW = 'shadow-[0_2px_3px_rgba(0,0,0,0.35)]'
 
@@ -82,16 +84,22 @@ function Intro() {
   return (
     <section className="section-padding bg-tide-bg">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-14 items-stretch">
-        <motion.div {...fadeUp()} className="relative self-center">
-          <div className="aspect-[16/10] overflow-hidden rounded-3xl shadow-card">
-            <img src={imgSrc(intro.image)} alt="" aria-hidden="true" className="h-full w-full object-cover object-[74%_center]" />
-          </div>
-          {/* a light card layered over the photo's lower edge, like a print laid on a print */}
-          <div className="relative z-10 mx-4 -mt-14 space-y-4 rounded-2xl border border-tide-border bg-white p-7 shadow-float md:mx-8 md:p-8">
-            <span className="block h-0.5 w-10 bg-accent" aria-hidden="true" />
-            {intro.paragraphs.map((para) => (
-              <p key={para} className="font-body text-[15px] leading-relaxed text-tide-text md:text-base">{para}</p>
-            ))}
+        {/* One layered object (src/index.css .tilt-depth-*): photo and card tilt together towards the mouse;
+            the card floats 40px above the photo, so it slides against it; the picture drifts inside its
+            frame like a window. Gentle angles (long text). tilt-3d sits on a child: fadeUp owns this transform. */}
+        <motion.div {...fadeUp()} {...tiltProps(5, 4)} className="group relative self-center">
+          <div className="tilt-3d tilt-lift">
+            <div className="tilt-depth-photo relative aspect-[16/10] overflow-hidden rounded-3xl shadow-card">
+              <img src={imgSrc(intro.image)} alt="" aria-hidden="true" className="tilt-depth-img h-full w-full object-cover object-[74%_center]" />
+              <TiltGlare />
+            </div>
+            {/* a light card layered over the photo's lower edge, like a print laid on a print */}
+            <div className="tilt-depth-float relative z-10 mx-4 -mt-14 space-y-4 rounded-2xl border border-tide-border bg-white p-7 shadow-float md:mx-8 md:p-8">
+              <span className="block h-0.5 w-10 bg-accent" aria-hidden="true" />
+              {intro.paragraphs.map((para) => (
+                <p key={para} className="font-body text-[15px] leading-relaxed text-tide-text md:text-base">{para}</p>
+              ))}
+            </div>
           </div>
         </motion.div>
 

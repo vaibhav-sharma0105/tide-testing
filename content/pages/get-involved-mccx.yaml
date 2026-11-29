@@ -25,11 +25,11 @@ whatIs:
       label: "Experience democracy first-hand"
   # Photos are shown as pinned prints; the label is the handwritten caption.
   photos:
-    - src: "/assets/images/projects-mcc/mccx-2025-au.jpg"
+    - src: "/assets/images/projects-mcc/mcc-session-discussion.webp"
       label: "Ahmedabad University 2025"
-    - src: "/assets/images/projects-mcc/mcc-4-copy.png"
+    - src: "/assets/images/projects-mcc/mcc-poster-desk.webp"
       label: "MCC Session"
-    - src: "/assets/images/projects-mcc/mccx-2025-ggis.jpg"
+    - src: "/assets/images/projects-mcc/mcc-group-chart-work.webp"
       label: "GGIS 2025"
 
 # Placeholder until the past-sessions Sheet is connected (same Sheet -> Apps Script flow as Pramaan).

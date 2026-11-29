@@ -324,6 +324,26 @@ main[tabindex="-1"]:focus, h1[tabindex="-1"]:focus {
 @media (prefers-reduced-motion: reduce) {
   .tilt-3d, .group:hover .tilt-3d, .tilt-3d.tilt-lift:hover { transform: none !important; }
 }
+/* .tilt-depth-*: layers inside a .tilt-3d object (Education for Harmony intro). The float layer sits
+   closer to the viewer, so it slides against the layer under it as the object tilts; the picture drifts
+   against the pointer inside its frame (scaled so its edges never show); the photo's shadow deepens. */
+.tilt-depth-img {
+  transform: scale(1.08) translate(calc((50% - var(--mx)) * 0.05), calc((50% - var(--my)) * 0.05));
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tilt-3d.is-tilting .tilt-depth-img { transition: transform 160ms ease-out; }
+.tilt-3d:not(.is-tilting) .tilt-depth-img { transform: scale(1.04); }
+/* At rest the float layer is flat (same size as the static layout, crisp text); it rises only on hover. */
+.tilt-depth-float {
+  transform: translateZ(0);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .tilt-depth-float { transform: translateZ(40px); }
+.tilt-depth-photo { transition: box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1); }
+.group:hover .tilt-depth-photo { box-shadow: 0 4px 10px -2px rgba(13, 31, 60, 0.1), 0 36px 60px -28px rgba(13, 31, 60, 0.45); }
+@media (prefers-reduced-motion: reduce) {
+  .tilt-depth-img, .tilt-3d:not(.is-tilting) .tilt-depth-img, .tilt-depth-float { transform: none; transition: none; }
+}
 .partner-3d {
   box-shadow: 0 1px 1px rgba(13, 31, 60, 0.04), 0 3px 6px -2px rgba(13, 31, 60, 0.06), 0 14px 24px -14px rgba(13, 31, 60, 0.16);
 }
