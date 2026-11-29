@@ -65,7 +65,7 @@ export default function HomePrograms({ programs }) {
                           <Icon className="h-5 w-5 text-white" aria-hidden="true" />
                         </span>
                         <h3 className="font-display text-xl font-bold leading-tight text-white md:text-[1.4rem]">{p.title}</h3>
-                        <p className="mt-2 font-body text-sm leading-relaxed text-white/80">{p.desc}</p>
+                        <p className="mt-2 font-body text-sm leading-relaxed text-white/90">{p.desc}</p>
                         <span className="mt-5 inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/10 px-4 font-body text-sm font-semibold text-white ring-1 ring-white/20 transition-colors duration-300 group-hover:bg-white group-hover:text-primary-dark">
                           {programs.explore}
                           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />

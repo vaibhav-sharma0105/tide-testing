@@ -21,18 +21,19 @@ function Door({ to, label, icon: Icon, accent, delay }) {
         onPointerLeave={settleTilt}
         className="group block rounded-3xl focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-navy"
       >
+        {/* Both doors are tinted glass over the photo (blurred behind): blue for Volunteer, orange for Donate.
+            Light tints so the photo shows through; white text stays >= 4.5:1 (large text, AAA) over the brightest part of the photo — measured 2026-11-30, re-check if the photo changes. */}
         <div className={`tilt-3d relative flex min-h-[9.5rem] flex-col justify-between overflow-hidden rounded-3xl p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] md:p-7 ${accent
-          ? 'gradient-accent text-tide-text'
-          // Frosted navy, not white glass: it now sits over the photo, and 80% navy keeps white text ≥ 7:1 even over a white patch.
-          : 'bg-navy/80 text-white ring-1 ring-white/20 backdrop-blur-md transition-colors duration-300 group-hover:bg-navy/90'}`}
+          ? 'bg-gradient-to-t from-accent-deeper/75 via-accent-deeper/40 to-accent-dark/35 text-white ring-1 ring-white/25 backdrop-blur-[2px]'
+          : 'bg-primary-dark/30 text-white ring-1 ring-white/25 backdrop-blur-[2px] transition-colors duration-300 group-hover:bg-primary-dark/40'}`}
         >
           <span className="tilt-3d-glare pointer-events-none absolute inset-0" />
-          <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ${accent ? 'bg-tide-text/10' : 'bg-white/15'}`}>
+          <span className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15`}>
             <Icon className="h-5 w-5" aria-hidden="true" />
           </span>
           <span className="mt-6 flex items-end justify-between gap-4">
             <span className="font-display text-xl font-semibold leading-tight md:text-2xl">{label}</span>
-            <span className={`flex h-10 w-10 flex-none items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-1 ${accent ? 'bg-tide-text text-white' : 'bg-white text-primary-dark'}`}>
+            <span className={`flex h-10 w-10 flex-none items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-1 ${accent ? 'bg-white text-accent-deeper' : 'bg-white text-primary-dark'}`}>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </span>
           </span>

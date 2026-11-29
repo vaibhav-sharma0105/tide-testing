@@ -95,7 +95,13 @@
 
   /* ── Photo overlays ──────────────────────── */
   .photo-overlay        { background: linear-gradient(180deg, rgba(13,33,55,0.18) 0%, rgba(13,33,55,0.30) 30%, rgba(13,33,55,0.72) 65%, rgba(13,33,55,0.94) 100%); }
-  .photo-overlay-hero   { background: linear-gradient(105deg, rgba(13,33,55,0.90) 0%, rgba(13,33,55,0.58) 55%, rgba(13,33,55,0.18) 100%); }
+  /* Hero wash: left-heavy, so the right side (the floating photos) stays light. Text protection that
+     follows the copy at any width is .hero-copy-scrim below. */
+  .photo-overlay-hero   { background: linear-gradient(105deg, rgba(13,33,55,0.94) 0%, rgba(13,33,55,0.9) 45%, rgba(13,33,55,0.8) 64%, rgba(13,33,55,0.3) 100%); }
+  /* A soft dark pool sized to the hero copy block (it sits inside it), so headline and line keep AAA
+     contrast over a bright photo whatever the screen width. Decorative. */
+  .hero-copy-scrim { position: absolute; inset: -4rem -6rem; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(13,33,55,0.62) 0%, rgba(13,33,55,0.45) 55%, rgba(13,33,55,0) 100%); }
   .photo-overlay-center { background: radial-gradient(ellipse at center, rgba(13,33,55,0.55) 0%, rgba(13,33,55,0.82) 100%); }
 
   /* ── Dividers ────────────────────────────── */

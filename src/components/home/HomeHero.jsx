@@ -93,7 +93,8 @@ export default function HomeHero({ hero, site }) {
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-primary/30 blur-[120px]" />
 
       <motion.div style={{ opacity: copyOpacity }} className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-28 pt-32 md:px-8 md:pb-32 md:pt-40 lg:px-16">
-        <div className="max-w-3xl">
+        <div className="relative max-w-3xl">
+          <div aria-hidden="true" className="hero-copy-scrim" />
           <div className="mb-6">
             <span className="badge-white">{hero.badge}</span>
           </div>
@@ -134,14 +135,14 @@ export default function HomeHero({ hero, site }) {
         </div>
 
         {/* Proof: one strip of figures (only the lives figure counts). Solid tint (no backdrop blur over the moving photo). */}
-        <ul className="mt-14 grid max-w-3xl grid-cols-2 overflow-hidden rounded-2xl border border-white/15 bg-navy/45 sm:grid-cols-4">
+        <ul className="mt-14 grid max-w-3xl grid-cols-2 overflow-hidden rounded-2xl border border-white/15 bg-navy/60 sm:grid-cols-4">
           {figures.map((f, i) => (
             <li key={f.label} className={`px-5 py-4 md:px-6 md:py-5 ${i % 2 ? 'border-l border-white/10' : ''} ${i > 1 ? 'border-t border-white/10 sm:border-t-0' : ''} ${i > 0 ? 'sm:border-l sm:border-white/10' : ''}`}>
               {/* Only the lives figure (the main proof) counts; the others are shown as they are. */}
               {i === 0
                 ? <CountUpText text={f.value} delay={0.2} className="block font-display text-2xl font-bold leading-none text-white md:text-3xl" />
                 : <span className="block font-display text-2xl font-bold leading-none text-white md:text-3xl">{f.value}</span>}
-              <span className="mt-1.5 block font-body text-xs leading-snug text-white/65 md:text-[13px]">{f.label}</span>
+              <span className="mt-1.5 block font-body text-xs leading-snug text-white/80 md:text-[13px]">{f.label}</span>
             </li>
           ))}
         </ul>
