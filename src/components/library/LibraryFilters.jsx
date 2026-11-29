@@ -163,8 +163,9 @@ export default function LibraryFilters({ options, filters, onChange, onClear, ac
         </FilterSection>
       )}
 
-      {/* Grades: always all 13 in order (Foundational, Grade 1 … Grade 12); a grade with no resources
-          under the other filters shows 0 and is dimmed. */}
+      {/* Grades in order (Foundational, Grade 1 … Grade 12), only those with resources under the other
+          filters (plus any already chosen). */}
+      {options.grades.length > 0 && (
       <FilterSection title={f.gradesTitle} labelId={gradeLabelId}>
         <PickerField
           labelId={gradeLabelId}
@@ -180,6 +181,7 @@ export default function LibraryFilters({ options, filters, onChange, onClear, ac
           clearAllLabel={f.clearAllTemplate.replace('{filter}', () => f.gradesTitle)}
         />
       </FilterSection>
+      )}
     </div>
   )
 }

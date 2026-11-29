@@ -78,8 +78,9 @@ export const OWNER_PINNED = ['tide foundation']
  * Filter options whose counts follow the other active filters (faceted counts): each filter
  * counts the resources that match every *other* filter, so the numbers always match what
  * choosing that value would add. Values with no match are left out, except chosen ones (kept
- * with count 0 so the picker still shows them). Grades always list all of LIBRARY_GRADES in
- * order (Foundational, Grade 1 … 12), zero counts included. totals = the "All …" count per filter.
+ * with count 0 so the picker still shows them). Grades follow LIBRARY_GRADES order (Foundational,
+ * Grade 1 … 12) and, like the others, list only grades that have resources (owner rule
+ * 2026-11-30: no options without data). totals = the "All …" count per filter.
  */
 export function facetOptions(resources, filters) {
   const facet = (key, field) => {
@@ -96,7 +97,9 @@ export function facetOptions(resources, filters) {
   const type = facet('types', 'type')
   const owner = facet('owners', 'ownership')
   const gradePool = applyLibraryFilters(resources, { ...filters, grades: [] })
-  const grades = LIBRARY_GRADES.map(g => ({ value: g, label: gradeLabel(g), count: gradePool.filter(r => r.grades?.includes(g)).length }))
+  const grades = LIBRARY_GRADES
+    .map(g => ({ value: g, label: gradeLabel(g), count: gradePool.filter(r => r.grades?.includes(g)).length }))
+    .filter(g => g.count > 0 || filters.grades?.includes(g.value))
   return {
     subjects: subject.opts, types: type.opts, owners: owner.opts, grades,
     totals: { subject: subject.total, type: type.total, owner: owner.total, grade: gradePool.length },

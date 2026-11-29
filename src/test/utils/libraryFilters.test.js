@@ -127,10 +127,11 @@ describe('facetOptions (counts follow the other filters)', () => {
     expect(f.subjects.find(o => o.value === 'science')).toEqual({ value: 'science', label: 'Science', count: 0 })
     expect(f.subjects.find(o => o.value === 'mathematics')).toEqual({ value: 'mathematics', label: 'Mathematics', count: 1 })
   })
-  it('grades: always all 13 in order (Foundational, Grade 1 … 12), zero counts included', () => {
+  it('grades: only grades with resources, in LIBRARY_GRADES order; a chosen grade stays even at 0', () => {
     const f = facetOptions(rows, none)
-    expect(f.grades.map(g => g.value)).toEqual(LIBRARY_GRADES)
-    expect(f.grades.map(g => g.count)).toEqual([0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0])
-    expect(f.grades[10].label).toBe('Grade 10')
+    expect(f.grades).toEqual([{ value: 'GRADE 1', label: 'Grade 1', count: 2 }, { value: 'GRADE 9', label: 'Grade 9', count: 1 }])
+    const g = facetOptions(rows, { ...none, owners: ['tide foundation'], grades: ['GRADE 9'] })
+    expect(g.grades.map(o => [o.value, o.count])).toEqual([['GRADE 1', 1], ['GRADE 9', 0]])
+    expect(LIBRARY_GRADES).toHaveLength(13)
   })
 })

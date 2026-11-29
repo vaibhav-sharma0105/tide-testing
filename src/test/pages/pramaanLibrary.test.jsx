@@ -67,13 +67,12 @@ describe('Pramaan Library pages', () => {
     expect(screen.getAllByText('Test worksheet').length).toBeGreaterThan(0)
   })
 
-  it('grades: a dropdown of all 13 (Foundational, Grade 1 … 12), several can be chosen', () => {
+  it('grades: a dropdown of only the grades that have resources, in order; several can be chosen', () => {
     renderAt('/pramaan/resource-centre')
     fireEvent.click(screen.getByRole('button', { name: /Grades All grades/ }))
     const labels = screen.getAllByRole('option').map(o => o.getAttribute('aria-label').split(',')[0])
-    expect(labels).toEqual(['All grades', 'Foundational', ...Array.from({ length: 12 }, (_, i) => `Grade ${i + 1}`)])
-    // A grade with no resources is shown but can't be picked.
-    expect(screen.getByRole('option', { name: /^Grade 12,/ })).toHaveAttribute('aria-disabled', 'true')
+    // Test rows have Foundational, Grade 1, Grade 3 and Grade 8 — no empty grades are listed.
+    expect(labels).toEqual(['All grades', 'Foundational', 'Grade 1', 'Grade 3', 'Grade 8'])
     fireEvent.click(screen.getByRole('option', { name: /^Grade 8,/ }))
     fireEvent.click(screen.getByRole('option', { name: /^Foundational,/ }))
     expect(screen.queryByText('Test worksheet')).not.toBeInTheDocument()

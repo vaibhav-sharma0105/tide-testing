@@ -87,7 +87,11 @@ export default function PickerField({ labelId, options, value, onSelect, allLabe
           } ${open ? 'rounded-b-none focus-visible:rounded-b-none border-b-transparent' : ''}`}
         >
           <span id={`${id}-value`} className="flex-1 min-w-0 truncate text-left">{fieldLabel}</span>
-          {fieldCount !== null && <span className={`text-xs tabular-nums ${chosen ? 'text-primary-dark/80' : 'text-tide-muted'}`}>{fieldCount}</span>}
+          {fieldCount !== null && (
+            <span aria-hidden="true" className={`min-w-[2.5rem] flex-shrink-0 rounded-full px-2 py-0.5 text-center text-xs font-semibold tabular-nums ${chosen ? 'bg-white text-primary-dark ring-1 ring-primary/20' : 'bg-tide-subtle text-tide-text/80'}`}>
+              {fieldCount}
+            </span>
+          )}
           <ChevronDown className={`pointer-events-none absolute right-3.5 top-1/2 -mt-2 h-4 w-4 text-tide-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
         </button>
         {chosen && (
@@ -132,18 +136,25 @@ export default function PickerField({ labelId, options, value, onSelect, allLabe
                   aria-label={optionCountTemplate.replace('{name}', () => o.label).replace('{n}', String(o.count))}
                   onPointerEnter={() => setActive(i)}
                   onClick={() => choose(i)}
-                  className={`flex min-h-10 items-center gap-2 rounded-xl px-3 py-1.5 text-sm font-body transition-colors ${
-                    disabled ? 'cursor-default text-tide-muted' : 'cursor-pointer'
+                  // Same row as the THRIvE Publications filter menus: mark on the left, name, count in a
+                  // fixed-width pill on the right (grey; solid blue when chosen); the row tints on hover.
+                  className={`grid grid-cols-[1.125rem_minmax(0,1fr)_auto] items-start gap-x-2.5 rounded-xl px-3 py-2 text-sm font-body leading-snug transition-colors ${
+                    disabled ? 'cursor-not-allowed text-tide-muted' : 'cursor-pointer hover:bg-primary-faint'
                   } ${i === active && !disabled ? 'bg-primary-faint' : ''} ${isSelected ? 'font-semibold text-primary-dark' : disabled ? '' : 'text-tide-text'}`}
                 >
-                  {multiple && o.value !== '' && (
-                    <span className={`flex h-4 w-4 flex-none items-center justify-center rounded border ${isSelected ? 'border-primary-dark bg-primary-dark text-white' : 'border-tide-muted/60 bg-white'}`} aria-hidden="true">
-                      {isSelected && <Check className="h-3 w-3" strokeWidth={3} />}
-                    </span>
-                  )}
-                  <span className="flex-1 min-w-0 break-words">{o.label}</span>
-                  <span className="text-xs tabular-nums text-tide-muted">{o.count}</span>
-                  {(!multiple || o.value === '') && <span className="flex w-4 justify-center" aria-hidden="true">{isSelected && <Check className="h-4 w-4 text-primary-dark" />}</span>}
+                  <span className="flex h-5 items-center" aria-hidden="true">
+                    {multiple && o.value !== '' ? (
+                      <span className={`flex h-[18px] w-[18px] items-center justify-center rounded-[5px] border-[1.5px] transition-colors duration-150 ${isSelected ? 'border-primary-dark bg-primary-dark text-white' : 'border-tide-muted/60 bg-white'}`}>
+                        {isSelected && <Check className="h-3 w-3" strokeWidth={3} />}
+                      </span>
+                    ) : isSelected && <Check className="h-4 w-4 text-primary-dark" />}
+                  </span>
+                  <span className="min-w-0 break-words text-left">{o.label}</span>
+                  <span className={`min-w-[2.5rem] justify-self-end rounded-full px-2 py-0.5 text-center text-xs font-semibold tabular-nums transition-colors ${
+                    isSelected ? 'bg-primary-dark text-white' : 'bg-tide-subtle text-tide-text/80'
+                  }`}>
+                    {o.count}
+                  </span>
                 </li>
               )
             })}
