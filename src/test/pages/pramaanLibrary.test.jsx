@@ -6,13 +6,16 @@ import { HelmetProvider } from 'react-helmet-async'
 // Test rows only (not real Sheet data) — the committed snapshot is empty until the first sync.
 vi.mock('../../data/sheets/pramaan-library.json', () => ({ default: {
   schemaVersion: 1, section: 'pramaan-library', success: true, lastUpdated: '2026-11-16T00:00:00.000Z', contentHash: 'x',
-  meta: { total: 2 },
+  meta: { total: 3 },
   resources: [
     { id: 'W1', name: 'Test worksheet', subject: 'Mathematics', type: 'Worksheet', ownership: 'Owner A', description: 'Test description one',
       videoUrl: 'https://youtu.be/dQw4w9WgXcQ', additionalInfo: 'See https://example.org/more', photoUrl: null, concept: null, language: null,
       grades: ['GRADE 1'], chapters: { 'GRADE 1': ['ch 2', 'ch 5'] } },
     { id: 'G1', name: 'Test game', subject: 'Language', type: 'Games', ownership: 'Owner B', description: null, videoUrl: null,
       additionalInfo: null, photoUrl: null, concept: null, language: null, grades: ['FOUNDATIONAL'], chapters: { FOUNDATIONAL: ['Sounds'] } },
+    { id: 'K1', name: 'Test kit', subject: 'Mathematics', type: 'Kit', ownership: 'Owner A', description: null, videoUrl: null,
+      additionalInfo: null, photoUrl: null, concept: null, language: null, purchaseUrl: 'https://www.shop.example.org/kit',
+      grades: ['GRADE 3', 'GRADE 8'], chapters: { 'GRADE 3': ['Shapes'], 'GRADE 8': [] } },
   ],
 } }))
 
@@ -40,32 +43,56 @@ describe('Pramaan Library pages', () => {
     expect(screen.getAllByText('Owner B').length).toBeGreaterThan(0)
     // Subject is a compact picker: one field showing the choice; the ordered list opens inline.
     fireEvent.click(screen.getByRole('button', { name: /Subject All subjects/ }))
-    expect(screen.getAllByRole('option').map(o => o.getAttribute('aria-label'))).toEqual(['All subjects, 2 resources', 'Language, 1 resources', 'Mathematics, 1 resources'])
+    const list = screen.getByRole('listbox', { name: 'Subject' })
+    expect(list).toHaveAttribute('aria-multiselectable', 'true')
+    expect(screen.getAllByRole('option').map(o => o.getAttribute('aria-label'))).toEqual(['All subjects, 3 resources', 'Language, 1 resources', 'Mathematics, 2 resources'])
+    // Multi-select: a choice toggles and the list stays open.
     fireEvent.click(screen.getByRole('option', { name: /^Language,/ }))
-    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+    expect(screen.getByRole('listbox', { name: 'Subject' })).toBeInTheDocument()
     expect(screen.queryByText('Test worksheet')).not.toBeInTheDocument()
     expect(screen.getAllByText('Test game').length).toBeGreaterThan(0)
+    fireEvent.click(screen.getByRole('option', { name: /^Mathematics,/ }))
+    expect(screen.getAllByText('Test worksheet').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Test game').length).toBeGreaterThan(0)
+    expect(screen.getByRole('option', { name: /^Mathematics,/ })).toHaveAttribute('aria-selected', 'true')
+    // "All subjects" clears the choice and closes the list.
+    fireEvent.click(screen.getByRole('option', { name: /^All subjects,/ }))
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
 
-  it('sorts by the menu (rounded listbox, keyboard-operable) and keeps the choice in the URL', () => {
-    renderAt('/pramaan/resource-centre?sort=owner')
-    const trigger = screen.getByRole('button', { name: 'Sort by: Ownership' })
-    expect(trigger).toHaveAttribute('aria-haspopup', 'listbox')
-    const names = () => screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
-    expect(names().indexOf('Test worksheet')).toBeLessThan(names().indexOf('Test game'))
-    fireEvent.click(trigger)
-    const list = screen.getByRole('listbox', { name: 'Sort by' })
-    expect(screen.getAllByRole('option').map(o => o.textContent)).toEqual(['Subject', 'Type of material', 'Ownership'])
-    expect(screen.getByRole('option', { name: 'Ownership' })).toHaveAttribute('aria-selected', 'true')
-    // Keyboard: ↑ from Ownership → Type of material, Enter chooses it.
-    fireEvent.keyDown(list, { key: 'ArrowUp' })
-    fireEvent.keyDown(list, { key: 'Enter' })
-    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Sort by: Type of material' })).toBeInTheDocument()
-    expect(names().indexOf('Test game')).toBeLessThan(names().indexOf('Test worksheet'))
-    fireEvent.click(screen.getByRole('button', { name: /Sort order: A → Z/ }))
-    expect(names().indexOf('Test worksheet')).toBeLessThan(names().indexOf('Test game'))
-    expect(screen.getByRole('button', { name: /Sort order: Z → A/ })).toBeInTheDocument()
+  it('has no sort menu; the search takes the toolbar; old ?sort= links still open the page', () => {
+    renderAt('/pramaan/resource-centre?sort=owner&dir=desc')
+    expect(screen.queryByRole('button', { name: /Sort by/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Sort order/ })).not.toBeInTheDocument()
+    expect(screen.getAllByText('Test worksheet').length).toBeGreaterThan(0)
+  })
+
+  it('grades: a dropdown of all 13 (Foundational, Grade 1 … 12), several can be chosen', () => {
+    renderAt('/pramaan/resource-centre')
+    fireEvent.click(screen.getByRole('button', { name: /Grades All grades/ }))
+    const labels = screen.getAllByRole('option').map(o => o.getAttribute('aria-label').split(',')[0])
+    expect(labels).toEqual(['All grades', 'Foundational', ...Array.from({ length: 12 }, (_, i) => `Grade ${i + 1}`)])
+    // A grade with no resources is shown but can't be picked.
+    expect(screen.getByRole('option', { name: /^Grade 12,/ })).toHaveAttribute('aria-disabled', 'true')
+    fireEvent.click(screen.getByRole('option', { name: /^Grade 8,/ }))
+    fireEvent.click(screen.getByRole('option', { name: /^Foundational,/ }))
+    expect(screen.queryByText('Test worksheet')).not.toBeInTheDocument()
+    expect(screen.getAllByText('Test kit').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Test game').length).toBeGreaterThan(0)
+    expect(screen.getByRole('button', { name: /Grades Grade 8 \+1/ })).toBeInTheDocument()
+  })
+
+  it('reads several values per filter from the URL (repeated params; old comma list for grades)', () => {
+    renderAt('/pramaan/resource-centre?grade=FOUNDATIONAL,GRADE%201')
+    expect(screen.getAllByText('Test worksheet').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Test game').length).toBeGreaterThan(0)
+    expect(screen.queryByText('Test kit')).not.toBeInTheDocument()
+  })
+
+  it('marks a resource that can be bought on another website, in words', () => {
+    renderAt('/pramaan/resource-centre')
+    expect(screen.getByRole('link', { name: /Test kit/ }).textContent).toContain('Buy online')
+    expect(screen.getByRole('link', { name: /Test worksheet/ }).textContent).not.toContain('Buy online')
   })
 
   it('ownership picker: keyboard choose, then clear with ×', () => {
@@ -75,6 +102,7 @@ describe('Pramaan Library pages', () => {
     const list = screen.getByRole('listbox', { name: 'Ownership' })
     fireEvent.keyDown(list, { key: 'ArrowDown' })
     fireEvent.keyDown(list, { key: 'Enter' })
+    fireEvent.keyDown(list, { key: 'Escape' })
     expect(screen.queryByText('Test game')).not.toBeInTheDocument()
     // The picker's × (first) and the chip above the cards both clear it.
     fireEvent.click(screen.getAllByRole('button', { name: 'Remove filter: Owner A' })[0])
@@ -119,8 +147,21 @@ describe('Pramaan Library pages', () => {
     expect(screen.getByRole('link', { name: 'https://example.org/more' })).toHaveAttribute('rel', 'noopener noreferrer')
     fireEvent.click(screen.getByRole('button', { name: 'Grade 1: 2' }))
     expect(screen.getByText(/ch 2, ch 5/)).toBeInTheDocument()
-    // Grades without chapters are not shown at all (no disabled tiles).
+    // Only the resource's own grades get a tile.
     for (const g of ['Foundational', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5']) expect(screen.queryByRole('button', { name: new RegExp(`^${g}`) })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /^Buy on/ })).not.toBeInTheDocument()
+  })
+
+  it('detail: a "No chapter" grade has a tile that opens nothing; the purchase link names the external site', () => {
+    renderAt('/pramaan/resource-centre/K1')
+    expect(screen.getByRole('button', { name: 'Grade 3: 1' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Grade 8/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Grade 8: no textbook chapter linked' })).toBeInTheDocument()
+    const buy = screen.getByRole('link', { name: 'Buy on shop.example.org (external website, opens in a new tab)' })
+    expect(buy).toHaveAttribute('href', 'https://www.shop.example.org/kit')
+    expect(buy).toHaveAttribute('target', '_blank')
+    expect(buy).toHaveAttribute('rel', 'noopener noreferrer nofollow')
+    expect(screen.getByText(/an external website not run by TIDE Foundation/)).toBeInTheDocument()
   })
 
   it('unknown id shows not-found', () => {

@@ -19,9 +19,21 @@ describe('library snapshot — normalise', () => {
     expect(JSON.stringify(problems)).not.toContain('someone@example.org')
   })
 
+  it('keeps Grades 6–12, stores "No chapter" as an empty chapter list, checks the purchase link', () => {
+    const { resources, problems } = normalizeLibrary({ resources: [
+      res('P1', { grades: ['GRADE 12', 'GRADE 7', 'FOUNDATIONAL'], chapters: { 'GRADE 7': ['No chapter'], 'GRADE 12': ['Ch 3'] }, purchaseUrl: 'https://shop.example.org/kit' }),
+      res('P2', { purchaseUrl: 'javascript:alert(1)' }),
+    ] })
+    expect(resources[0].grades).toEqual(['FOUNDATIONAL', 'GRADE 7', 'GRADE 12'])
+    expect(resources[0].chapters).toEqual({ 'GRADE 7': [], 'GRADE 12': ['Ch 3'] })
+    expect(resources[0].purchaseUrl).toBe('https://shop.example.org/kit')
+    expect(resources[1].purchaseUrl).toBeNull()
+    expect(problems).toEqual([{ kind: 'bad-url', id: 'P2', message: 'P2: purchase link is not a web link — removed' }])
+  })
+
   it('skips unsafe and duplicate ids, removes non-web links, drops unknown grades', () => {
     const { resources, problems } = normalizeLibrary({ resources: [
-      res('../etc'), res('W1', { photoUrl: 'javascript:alert(1)', grades: ['GRADE 1', 'GRADE 9'] }), res('W1'),
+      res('../etc'), res('W1', { photoUrl: 'javascript:alert(1)', grades: ['GRADE 1', 'GRADE 13'] }), res('W1'),
     ] })
     expect(resources.map(r => r.id)).toEqual(['W1'])
     expect(resources[0].photoUrl).toBeNull()

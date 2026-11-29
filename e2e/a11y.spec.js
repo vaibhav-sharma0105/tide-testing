@@ -128,7 +128,7 @@ test.describe('axe: interactive states', () => {
   test('resource centre filter drawer (phone)', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await open(page, '/pramaan/resource-centre')
-    await page.locator('main button.order-2').click()
+    await page.locator('main button[aria-haspopup="dialog"]', { hasText: 'Filters' }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
     await still(page, '[role="dialog"]')
     await expectNoAA(page, testInfo)
@@ -205,7 +205,7 @@ test.describe('keyboard', () => {
   test('resource centre filter drawer (phone)', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await open(page, '/pramaan/resource-centre')
-    await dialogFlow(page, page.locator('main button.order-2'))
+    await dialogFlow(page, page.locator('main button[aria-haspopup="dialog"]', { hasText: 'Filters' }))
   })
 
   test('header dropdown: Enter opens, the current page is marked, Escape closes and returns focus', async ({ page }) => {

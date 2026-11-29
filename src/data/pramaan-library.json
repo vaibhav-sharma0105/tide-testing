@@ -4,7 +4,7 @@
     "title": "Resource Centre",
     "subtitle": "Browse all Activity-Based Learning (ABL) resources. Filter by subject, type, grade and owner.",
     "seoTitle": "Resource Centre — Pramaan — TIDE Foundation",
-    "seoDescription": "Browse free Activity-Based Learning resources for Grades 1–5 — worksheets, games, kits and flashcards, filterable by subject, type, grade and owner.",
+    "seoDescription": "Browse free Activity-Based Learning resources for Grades 1–12 — worksheets, games, kits and flashcards, filterable by subject, type, grade and owner.",
     "emptyTitle": "No resources published yet",
     "emptyHint": "Resources appear here once they are approved for sharing in the Pramaan Sheet.",
     "lastUpdatedTemplate": "Last updated {date}",
@@ -31,22 +31,14 @@
     "typeTitle": "Type of material",
     "allTypes": "All types",
     "gradesTitle": "Grades",
+    "allGrades": "All grades",
     "gradeTemplate": "Grade {n}",
     "foundational": "Foundational",
     "ownershipTitle": "Ownership",
     "allOwners": "All owners",
-    "optionCountTemplate": "{name}, {n} resources"
-  },
-  "sort": {
-    "label": "Sort by",
-    "options": {
-      "subject": "Subject",
-      "type": "Type of material",
-      "owner": "Ownership"
-    },
-    "ascending": "A → Z",
-    "descending": "Z → A",
-    "directionLabelTemplate": "Sort order: {dir}. Click to reverse."
+    "optionCountTemplate": "{name}, {n} resources",
+    "moreTemplate": "{name} +{n}",
+    "clearAllTemplate": "Clear all {filter} filters"
   },
   "grid": {
     "noResults": "No resources match your filters",
@@ -57,7 +49,10 @@
     "videoAvailable": "Video available",
     "imageAltFallback": "Resource",
     "ownedBy": "Owned by",
-    "moreGradesTemplate": "+{n} more"
+    "moreGradesTemplate": "+{n} more",
+    "buyable": "Buy online",
+    "buyableHint": "Can be bought from an external website — see the resource for details",
+    "buyableSr": "(available to buy from an external website)"
   },
   "detail": {
     "backLabel": "Back to Resource Centre",
@@ -79,6 +74,13 @@
     "videoLogo": "assets/images/shared/tide-logo.png",
     "coverageTitle": "Curricular alignment (NCERT chapters)",
     "coverageHint": "Tap a grade to see its chapters.",
+    "noChapterMark": "–",
+    "noChapterLabelTemplate": "{grade}: no textbook chapter linked",
+    "noChapterLegend": "{mark} = for this grade, not linked to a textbook chapter",
+    "buyTitle": "Want the physical materials?",
+    "buyButtonTemplate": "Buy on {site}",
+    "buyButtonLabelTemplate": "Buy on {site} (external website, opens in a new tab)",
+    "buyNoteTemplate": "Sold on {site}, an external website not run by TIDE Foundation. Opens in a new tab; prices and orders are handled there.",
     "shortGradeTemplate": "G{n}",
     "shortFoundational": "Fdn",
     "chapterSeparator": " — "

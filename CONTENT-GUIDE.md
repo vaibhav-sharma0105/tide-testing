@@ -86,7 +86,7 @@ The Pramaan screens are fully editable from YAML. The **resources themselves** (
 
 - `home.yaml` — the homepage: the banner (`hero:` — badge, headline and its highlighted words, the line under it, the two buttons, the labels of the figures strip and the `pills` figures; the lives figure and the founding year come from `site.yaml`), `mission:`, `programs:` (the three approach cards), `journey:` (the phases — the last one is shown as a plan), `partners:` (the "In good company" block: title, the "{n} … work with us" line and the link to the Partners page; it appears only once the Partners Sheet has published logos) and `cta:` (the closing invitation).
 - `abl-home.yaml` — the "About Pramaan" page: heading, the three-tab bar shown on every Pramaan page (`nav:`), the statistics labels (the resource and type counts are counted from the Sheet; the grade range is `gradeRange` in `site.yaml`), the reach figures (`about.reach`, keep them in step with the text and the video poster), the "What is Activity-Based Learning?" text, the list of "Why ABL works" points, and the name of each resource type (`resourceTypes.labels:`).
-- `pramaan-library.yaml` — the Resource Centre: page title and search-result title (`meta:`), the Filters button and result counts (`page:`), every filter and sort label (`filters:`, `sort:`), the "no results" message (`grid:`), the wording on each resource card (`card:`), a single resource's page (`detail:` — browser-tab title, "Back to Resource Center", "Resource Not Found", section labels) and the page-number bar (`pagination:`). Rules for the Sheet itself: `docs/PRAMAAN-LIBRARY-SHEET-SCHEMA.md`.
+- `pramaan-library.yaml` — the Resource Centre: page title and search-result title (`meta:`), the Filters button and result counts (`page:`), every filter label (`filters:`; several values can be chosen in each filter, and there is no sorting), the "no results" message (`grid:`), the wording on each resource card (`card:`), a single resource's page (`detail:` — browser-tab title, "Back to Resource Center", "Resource Not Found", section labels) and the page-number bar (`pagination:`). Rules for the Sheet itself: `docs/PRAMAAN-LIBRARY-SHEET-SCHEMA.md`.
 - `abl-contribute.yaml` — the Contribute page text, its three steps, the heading above the form button, and the **form's web address** (`formUrl:`). Step by step: `docs/MAINTENANCE-CONTRIBUTE-FORM-LINK.md`.
 - The labels of the full-screen photo and video viewers ("Close preview", "Close video"…) are in `content/shared/ui.yaml` (`mediaLightbox:`).
 
@@ -396,7 +396,7 @@ name: "TIDE Foundation"
 url: "https://tideinternational.org"
 email: "tidefoundation@gmail.com"
 livesImpacted: "52,500+"
-gradeRange: "1–5"      # grades the Pramaan library covers; pages write {gradeRange}
+gradeRange: "1–12"     # grades the Pramaan library covers; pages write {gradeRange}
 foundingYear: "2014"
 ```
 

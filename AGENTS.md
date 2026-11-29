@@ -234,7 +234,7 @@ tide-new/
 │   │   ├── changemakers/           ← Past SCF: FellowCard, FellowPhotos, FellowProfile (§4)
 │   │   ├── library/                ← Pramaan Resource Centre (/pramaan/resource-centre)
 │   │   │   ├── LibraryFilters.jsx   ← sidebar/drawer filters: Ownership + Subject pickers (listing/PickerField), type tiles, grade pills; variant card | drawer
-│   │   │   ├── LibraryDropdown.jsx  ← rounded listbox replacing <select> (sort menu); exports FOCUS_PILL (see §11 focus note)
+│   │   │   ├── LibraryDropdown.jsx  ← rounded listbox replacing <select> (no longer rendered since the sort menu was removed 2026-11-30); exports FOCUS_PILL, used site-wide (see §11 focus note)
 │   │   │   ├── LibraryCard.jsx      ← resource card (photo, type badge, subject, name, description, grades, owner)
 │   │   │   └── LibraryTypeBadge.jsx ← colour pill for a library resource type
 │   │   ├── listing/                ← generic listing pieces (§4), used by the Resource Centre (SearchField also by Our Partners; the Publications pages have their own controls)
@@ -285,7 +285,7 @@ tide-new/
 │   │   │   ├── AblHome.jsx          ← /pramaan: stats bar + type cards (from the Resource Centre snapshot), about, photo strip
 │   │   │   └── AblContribute.jsx     ← /pramaan/contribute: steps + form button (formUrl in abl-contribute.yaml)
 │   │   ├── library/              ← the Resource Centre (/pramaan/resource-centre)
-│   │   │   ├── PramaanLibrary.jsx       ← list: toolbar (search + sort + direction), faceted filters, 9 per page, URL-synced state, phone drawer
+│   │   │   ├── PramaanLibrary.jsx       ← list: full-width search (no sort since 2026-11-30), faceted multi-select filters, 9 per page, URL-synced state (repeated params), phone drawer
 │   │   │   ├── PramaanLibraryDetail.jsx ← one resource: photo, open-file link, video lightbox, linked extra info, grades with chapters only
 │   │   │   └── LibraryRedirect.jsx      ← /pramaan-library(/:id) → /pramaan/resource-centre(/:id)
 │   │   └── publications/         ← SeoHead + PublicationsHero + the page's body (or PublicationsEmpty when the org has no row)
@@ -315,7 +315,7 @@ tide-new/
 │   │   ├── motionPresets.js      ← the one motion system: fadeUp(delay), revealDelay(i), REVEAL, EASE_OUT
 │   │   ├── imagePlaceholder.js   ← installImagePlaceholder(): global swap of failed <img> for the site placeholder (called in main.jsx)
 │   │   ├── listingFilters.js     ← generic: normKey, cleanLabel, optionsFor, optionsForMany, orderFilterOptions (pinned, A→Z, Other last)
-│   │   ├── libraryFilters.js     ← Resource Centre: LIBRARY_GRADES (Foundational first), sortGrades, applyLibraryFilters (sort subject|type|owner, dir asc|desc), facetOptions (counts follow the other filters), OWNER_PINNED (TIDE Foundation first), typeParamKey, linkParts; re-exports normKey/optionsFor/orderFilterOptions
+│   │   ├── libraryFilters.js     ← Resource Centre: LIBRARY_GRADES (Foundational, Grade 1 … 12), sortGrades, applyLibraryFilters (multi-select, fixed order), facetOptions (counts follow the other filters), OWNER_PINNED (TIDE Foundation first), typeParamKey, linkParts; re-exports normKey/optionsFor/orderFilterOptions
 │   │   ├── publicationFilters.js ← Publications: filters (search/type/field/year), order (date, ties by title, undated last), facets, URL params, paginate, groupByYear, yearCounts, stats, reportPeriod/formatPeriod, latestOfType, countOfTypes, isNew, safeLink, sourceOf, sourceName, typeIconKey, highlightParts, JSON-LD
 │   │   ├── publicationPhotos.js  ← getPublicationPhoto(id, 'thumb'|'full'), getPublicationThumb(id) (src + size + frame) from the publications photo manifest
 │   │   ├── partnerFilters.js     ← Partners: priorityRank, comparePartners, groupPartners (sections A→Z, Others last), matchesPartner, filterGroups
@@ -881,7 +881,7 @@ Not bundled into the site; used by `scripts/sync-*.js`. **`snapshot-core.js`** (
 
 ### libraryFilters.js
 
-`applyLibraryFilters(resources, filters)` (subject / type / owner by normalised key, grades any-of, search in name + concept + description, then the chosen sort), `facetOptions(resources, filters)` (faceted counts), `optionsFor` and `orderFilterOptions` (re-exported from `listingFilters.js`, as is `normKey`), `typeParamKey(value, resources)` (the `?type=` value as a filter key; also accepts the former Resource Centre's names such as `Kits`, so old links still filter), `linkParts(text)`, `LIBRARY_GRADES` (Foundational + Grade 1–5, the grade filter list) and `gradeLabel`. Tested in `src/test/utils/libraryFilters.test.js` and `src/test/pages/`.
+`applyLibraryFilters(resources, filters)` (`subjects` / `types` / `owners` arrays of normalised keys and `grades`: any-of inside a filter, AND across filters; search in name + concept + description; one fixed order subject → type → name, no subject last — the sort menu was removed 2026-11-30), `facetOptions(resources, filters)` (faceted counts), `optionsFor` and `orderFilterOptions` (re-exported from `listingFilters.js`, as is `normKey`), `typeParamKey(value, resources)` (the `?type=` value as a filter key; also accepts the former Resource Centre's names such as `Kits`, so old links still filter), `linkParts(text)`, `LIBRARY_GRADES` (Foundational + Grade 1–5, the grade filter list) and `gradeLabel`. Tested in `src/test/utils/libraryFilters.test.js` and `src/test/pages/`.
 
 ---
 
@@ -1006,11 +1006,11 @@ Desktop: a sub-menu opening to the right (`SubGroup` in `Header.jsx`, keyboard i
 
 Every Pramaan page shows `AblNavBar` right under its `PageHero`. **No Pramaan page calls Google at runtime** — all data is the committed snapshot. Since 2026-11-19 the Resource Centre *is* the Pramaan Library (owner decision): it replaced the former Resource Centre, which read a different Sheet live in the browser (`useABLData`, `apps-script/abl/Code.gs`, `sync-abl-thumbnails.yml`). That code, its docs and its 161-row snapshot were deleted; all of it is kept in the local git tag `archive/pramaan-live-read` (`git show archive/pramaan-live-read:<path>`). All 161 former resource ids exist in the new data, so old `/pramaan/resource-centre/<id>` links still open the right resource, and `?type=Kits` / `?type=Flashcards` still filter (see `typeParamKey`). Its language filter was not carried over (stakeholder decision). Retired with it: its sync (`sync-abl-thumbnails.yml`, `scripts/sync-abl-thumbnails.js`, `scripts/lib/abl-snapshot.js`), pages (`AblResourceCenter`, `AblDetail`), YAMLs (`abl-resource-center`, `abl-detail`), images (`public/assets/images/abl/`), tests and docs (`ABL-RESOURCE-LIBRARY-SPEC`, `ABL-APPSCRIPT-SETUP-GUIDE`, `ABL-APPSCRIPT-V3-UPGRADE-GUIDE`, `ABL-THUMBNAIL-SYNC-SETUP-GUIDE`). By owner decision the old setup's Google-side items (its Sheet, Apps Script project, triggers, token) and the GitHub secrets `VITE_ABL_API_URL`, `ABL_SYNC_TOKEN` were left as they are (the owner will delete them later; `VITE_ABL_CONTRIBUTE_FORM_URL` is already gone — `gh secret list`, 2026-11-21); nothing in the repo uses them.
 
-**Screen text (all YAML):** `abl-home.yaml` (landing, tab labels `nav.*`, per-type labels `resourceTypes.labels.*`), `pramaan-library.yaml` (Resource Centre list + detail: titles, filters, sort, cards, pagination, SEO/title templates with `{token}` placeholders), `abl-contribute.yaml` (incl. `formUrl`), and the photo/video viewer labels in `content/shared/ui.yaml` → `mediaLightbox.*`. Only the resource rows come from the Sheet.
+**Screen text (all YAML):** `abl-home.yaml` (landing, tab labels `nav.*`, per-type labels `resourceTypes.labels.*`), `pramaan-library.yaml` (Resource Centre list + detail: titles, filters, cards incl. the "Buy online" marker, the purchase panel and "No chapter" tile text, pagination, SEO/title templates with `{token}` placeholders), `abl-contribute.yaml` (incl. `formUrl`), and the photo/video viewer labels in `content/shared/ui.yaml` → `mediaLightbox.*`. Only the resource rows come from the Sheet.
 
 ### Resource snapshot
 
-`src/data/sheets/pramaan-library.json` → `{ schemaVersion, section, success, lastUpdated, contentHash, meta: { total }, resources: [...] }`; each resource has exactly the allowlisted fields `id, name, subject, type, concept, language, ownership, description, photoUrl, videoUrl, additionalInfo, grades, chapters` (column rules: `docs/PRAMAAN-LIBRARY-SHEET-SCHEMA.md`). `grades` is a subset of `FOUNDATIONAL`, `GRADE 1`…`GRADE 5`; `chapters` maps a grade to its chapter list. `type` is free text typed by contributors ("Kit", "Flashcard", "Games", "Worksheet").
+`src/data/sheets/pramaan-library.json` → `{ schemaVersion, section, success, lastUpdated, contentHash, meta: { total }, resources: [...] }`; each resource has exactly the allowlisted fields `id, name, subject, type, concept, language, ownership, description, photoUrl, videoUrl, additionalInfo, purchaseUrl, grades, chapters` (column rules: `docs/PRAMAAN-LIBRARY-SHEET-SCHEMA.md`). `grades` is a subset of `FOUNDATIONAL`, `GRADE 1`…`GRADE 12`; `chapters` maps a grade to its chapter list — an empty list means the Sheet said "No chapter" (for this grade, no chapter fits). `purchaseUrl` (2026-11-30) is a checked web link or null. `type` is free text typed by contributors ("Kit", "Flashcard", "Games", "Worksheet").
 
 ### Resource types (colours and labels)
 
@@ -1429,9 +1429,9 @@ npm run test:ui        # Vitest UI
 | `hooks/useLightbox.test.js` | 13 | open/close/prev/next wrap |
 | `utils/imgSrc.test.js` | 8 | path forms, passthrough, base prefix |
 | `utils/motionPresets.test.jsx` | 6 | `fadeUp` values, delay scaling + cap, `revealDelay`; `CountUpText`: width reserved, counts from 80%, small numbers / text shown as they are |
-| `utils/libraryFilters.test.js` | 17 | Resource Centre filters, sort, faceted counts, picker order |
+| `utils/libraryFilters.test.js` | 17 | Resource Centre filters (multi-select), fixed order, faceted counts incl. 13 grades, picker order |
 | `utils/reloadOnStaleChunk.test.js` | 5 | `importWithReload`: success passes through; a failed page import reloads once and never settles (loader, no crash screen); a second failure within the window is re-thrown; reload allowed again after the window; no reload when storage is blocked |
-| `pages/pramaanLibrary.test.jsx` | 10 | Resource Centre list + detail: filters, sort, search, tab bar, old `?type=` names, card links |
+| `pages/pramaanLibrary.test.jsx` | 10 | Resource Centre list + detail: multi-select filters, 13-grade dropdown, no sort, search, old `?type=`/`?grade=a,b` links, Buy online marker, purchase panel, "No chapter" tile |
 | `pages/pramaanSwitch.test.jsx` | 4 | `/pramaan` counts and type cards from the snapshot, Contribute `formUrl`, `/pramaan-library` redirect |
 | `pages/publications.test.jsx` | 45 | TIDE (`/tide/publications`): spotlight of the latest annual report + hero stats (no chart, no source line), one library of every row (search + Type/Year menus, counts, chips, Clear all, URL state), "See all {n} editions" (filters + focus), unknown type as a chip, pages of 12 (clamped), search highlight, no-spotlight and single-edition cases, `/about/publications` redirect, empty state, "New" badge; THRIvE: year groups (undated last), same-date title order, no hero chart + social proof, date toggle, debounced search + highlight + Clear all, "/" shortcut, Type/Field/Year menus (counts, zero-count disabled), stale URL values as chips, URL state, citation + summary blocks, tags, compact source, Copy citation, summary "Show more" only on overflow, pages of 12 (`?page=`, "continued" heading, focus), page clamp + reset on filter change, empty state; utilities (order + tie-break, `reportPeriod`, `latestOfType`, `groupByYear`, year filter + `yearCounts`, facets, URL params, `paginate`/`pageWindow`, `sourceOf`, `sourceName`, social proof/`isNew`/icons/frames, highlight, JSON-LD, dates/links); components: debounced search keeps characters typed while the URL catches up, FilterMenu keyboard (arrows skip disabled, Home/End, Escape, focus leaving closes), PublicationMedia same-shape srcset + error fallback |
 | `scripts/librarySnapshot.test.js` | 12 | Resource Centre sync rules (allowlist, email scrub, limits) |

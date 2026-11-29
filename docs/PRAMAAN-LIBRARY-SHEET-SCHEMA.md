@@ -27,9 +27,9 @@ published.
 | E | `What type of resource` | The **Type of material** filter and the colour of its badge | Yes |
 | F | `Concepts captured` | Concept, also searchable | Detail page |
 | G | `Language of material` | Shown as a label. **Not a filter** (stakeholder decision) | Detail page |
-| H | `Upload a photo` | Photo. A copy is stored on the website, and "Open the file" links to the original | Yes |
+| H | `Upload a print ready PDF of the resource (or a photo)` (was `Upload a photo / print ready PDF…` until 2026-11; both are recognised) | Photo. A copy is stored on the website, and "Open the file" links to the original | Yes |
 | I | `Link to explanation video` | The first link only, if the same link is pasted several times. Drive and YouTube links play on the page; other links open in a new tab | Yes |
-| J | `Any additional link` | Free text; any web links in it become clickable | Detail page |
+| J | `Any additional link/information for Pramaan Team` (was `…/information`; both recognised) | Free text; any web links in it become clickable. **Still published** although the question now says "for Pramaan Team" (owner decision 2026-11-30: empty today; the page can hide it in code later) | Detail page |
 | K | `Organization / Person that owns` | The **Ownership** filter (the list is built from the real values) | Yes |
 | L | `Timestamp` | **Private.** Used only to create an ID for rows without one; never published | **Never** |
 | M–P | Email, Name, Institution, Position | **Private** | **Never**. The script does not read them out |
@@ -38,6 +38,12 @@ published.
 | S | `Do you confirm … accurate` | **Required.** See below | No |
 | T–X | `… [Grade 1]` … `… [Grade 5]` | Grades and chapters (see below) | Yes (grade filter and alignment grid) |
 | Y | `… [Foundational]` | The **Foundational** grade | Yes |
+| Z–AF (added 2026-11) | `… [Grade 6]` … `… [Grade 12]` | Grades 6–12, same rules as Grades 1–5. Any column whose header ends in `[Grade N]` is read, wherever it sits | Yes |
+| AG (added 2026-11) | `Link to a third party website to purchase materials` | Optional. The first web link in the cell becomes a **Buy on {site}** button on the resource's page (new tab, marked as an external website not run by TIDE) and a **Buy online ↗** marker on its card. Anything that isn't a web link is dropped and reported | Yes |
+
+> Column letters as in the owner's export of 2026-11-30 (A–AG); columns are found by their **header text**, so new or moved columns don't break anything.
+>
+> **Which tab:** the one whose header row has the consent question. The Sheet also has an older copy, "Drive Video Links Form response", with the same question; the tab named **"Form responses…"** is always preferred, whatever the tab order. Don't rename it.
 
 ## Who gets published
 
@@ -45,12 +51,13 @@ A row is published **only if Q, R and S all start with "Yes"** (case does not ma
 them is blank or "No", the row stays private. The sync report shows how many rows were not
 published for this reason.
 
-## Grades and chapters (T–Y)
+## Grades and chapters (every `[Grade N]` / `[Foundational]` column)
 
 | What the cell says | Meaning |
 |---|---|
 | empty | Not for this grade |
 | `Doesn't fit the grade` (also `Does not fit…`, `Don't fit…`, `Not applicable`, `N/A`, `NA`, `-`; any case — `Code.gs` `NOT_THIS_GRADE`) | Not for this grade |
+| `No chapter` (also `No chapters`, `No chapter mapped`; any case — `Code.gs` `NO_CHAPTER`) | **For this grade, but no textbook chapter fits.** The grade shows on the card and in the grade filter; on the resource's page its tile shows `–` and opens nothing |
 | anything else, e.g. `ch 2, ch 5` | **For this grade.** The text is split at commas into chapters |
 
 ## IDs

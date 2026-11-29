@@ -6,7 +6,7 @@ import { TypeIcon } from '../abl/typeIcons'
 import PickerField from '../listing/PickerField'
 import { focusRing } from '../../utils/focusRing'
 import { libraryTypeColors, libraryTypeKey } from '../../config/library'
-import { LIBRARY_GRADES, gradeLabel, orderFilterOptions, OWNER_PINNED } from '../../utils/libraryFilters'
+import { orderFilterOptions, OWNER_PINNED } from '../../utils/libraryFilters'
 import data from '../../data/pramaan-library.json'
 
 const f = data.filters
@@ -48,20 +48,19 @@ function FilterSection({ title, children, open, onToggle, labelId }) {
   )
 }
 
-const pill = (active) => `hit-44 relative px-3.5 py-1.5 rounded-full text-xs font-body font-semibold border transition-all duration-150 ${focusRing('focus-visible:rounded-full')} ${
-  active ? 'bg-primary-dark text-white border-primary shadow-md shadow-primary/25' : 'bg-primary-faint text-primary-dark border-primary/20 hover:border-primary/50 hover:bg-primary-light'
-}`
-
 // Sidebar filters, broadest first: who made it (ownership), what it is (type of material), then
-// subject and grade. Search and sorting live in the toolbar above the cards. Language is
-// deliberately not a filter (stakeholder decision).
+// subject and grade. Every filter takes several values (owner request 2026-11-30): OR inside a
+// filter, AND across filters. Search lives above the cards; there is no sorting (removed
+// 2026-11-30). Language is deliberately not a filter (stakeholder decision).
 // variant 'card' (desktop sidebar: own card + heading) or 'drawer' (phone panel: the drawer
 // already has the heading, Clear and close, so the filters sit flat inside it).
 export default function LibraryFilters({ options, filters, onChange, onClear, activeCount, variant = 'card' }) {
-  const [open, setOpen] = useState({ type: true, grades: true })
-  const [picker, setPicker] = useState(null) // which picker is open: 'owner' | 'subject' | null
+  const [open, setOpen] = useState({ type: true })
+  const [picker, setPicker] = useState(null) // which picker is open: 'owner' | 'subject' | 'grade' | null
   const ownerLabelId = useId()
   const subjectLabelId = useId()
+  const gradeLabelId = useId()
+  const pickerText = { removeTemplate: f.removeTemplate, optionCountTemplate: f.optionCountTemplate, moreTemplate: f.moreTemplate, clearAllLabel: f.clearAllTemplate }
   const toggle = (key) => setOpen(prev => ({ ...prev, [key]: !prev[key] }))
   const set = (patch) => onChange({ ...filters, ...patch })
 
@@ -84,14 +83,15 @@ export default function LibraryFilters({ options, filters, onChange, onClear, ac
           <PickerField
             labelId={ownerLabelId}
             options={orderFilterOptions(options.owners, OWNER_PINNED)}
-            value={filters.owner}
-            onSelect={owner => set({ owner })}
+            multiple
+            value={filters.owners}
+            onSelect={owners => set({ owners })}
             allLabel={f.allOwners}
             total={options.totals.owner}
             open={picker === 'owner'}
             onOpenChange={o => setPicker(o ? 'owner' : null)}
-            removeTemplate={f.removeTemplate}
-            optionCountTemplate={f.optionCountTemplate}
+            {...pickerText}
+            clearAllLabel={f.clearAllTemplate.replace('{filter}', () => f.ownershipTitle)}
           />
         </FilterSection>
       )}
@@ -101,25 +101,25 @@ export default function LibraryFilters({ options, filters, onChange, onClear, ac
           <div className="space-y-2 px-1">
             <button
               type="button"
-              onClick={() => set({ type: '' })}
-              aria-pressed={!filters.type}
+              onClick={() => set({ types: [] })}
+              aria-pressed={filters.types.length === 0}
               className={`flex min-h-11 w-full items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 font-body text-sm font-semibold transition-all duration-200 ${focusRing('focus-visible:rounded-2xl')} ${
-                !filters.type ? 'border-primary bg-primary-dark text-white shadow-lg shadow-primary/25' : 'border-tide-border bg-white text-tide-muted hover:border-primary/40 hover:text-primary-dark'
+                filters.types.length === 0 ? 'border-primary bg-primary-dark text-white shadow-lg shadow-primary/25' : 'border-tide-border bg-white text-tide-muted hover:border-primary/40 hover:text-primary-dark'
               }`}
             >
               <LayoutGrid className="h-4 w-4" aria-hidden="true" />
               <span className="flex-1 text-left">{f.allTypes}</span>
-              <span className={`text-xs font-medium tabular-nums ${!filters.type ? 'text-white' : 'text-tide-muted'}`}>{options.totals.type}</span>
+              <span className={`text-xs font-medium tabular-nums ${filters.types.length === 0 ? 'text-white' : 'text-tide-muted'}`}>{options.totals.type}</span>
             </button>
             <div className="grid grid-cols-2 gap-2">
               {options.types.map(o => {
                 const colors = libraryTypeColors(o.label)
-                const active = filters.type === o.value
+                const active = filters.types.includes(o.value)
                 return (
                   <button
                     key={o.value}
                     type="button"
-                    onClick={() => set({ type: active ? '' : o.value })}
+                    onClick={() => set({ types: active ? filters.types.filter(t => t !== o.value) : [...filters.types, o.value] })}
                     aria-pressed={active}
                     className={`relative flex flex-col items-start gap-2 rounded-2xl border p-3 text-left font-body transition-all duration-200 ${focusRing('focus-visible:rounded-2xl')} ${
                       active ? `${colors.selectedTile} -translate-y-0.5` : `${colors.tint} hover:-translate-y-0.5 hover:shadow-card`
@@ -150,35 +150,35 @@ export default function LibraryFilters({ options, filters, onChange, onClear, ac
           <PickerField
             labelId={subjectLabelId}
             options={orderFilterOptions(options.subjects)}
-            value={filters.subject}
-            onSelect={subject => set({ subject })}
+            multiple
+            value={filters.subjects}
+            onSelect={subjects => set({ subjects })}
             allLabel={f.allSubjects}
             total={options.totals.subject}
             open={picker === 'subject'}
             onOpenChange={o => setPicker(o ? 'subject' : null)}
-            removeTemplate={f.removeTemplate}
-            optionCountTemplate={f.optionCountTemplate}
+            {...pickerText}
+            clearAllLabel={f.clearAllTemplate.replace('{filter}', () => f.subjectTitle)}
           />
         </FilterSection>
       )}
 
-      <FilterSection title={f.gradesTitle} open={open.grades} onToggle={() => toggle('grades')}>
-        <div className="flex flex-wrap gap-x-2 gap-y-3.5 px-1 pt-1.5">
-          {LIBRARY_GRADES.map(g => {
-            const active = filters.grades.includes(g)
-            return (
-              <button
-                key={g}
-                type="button"
-                onClick={() => set({ grades: active ? filters.grades.filter(x => x !== g) : [...filters.grades, g] })}
-                aria-pressed={active}
-                className={pill(active)}
-              >
-                {gradeLabel(g)}
-              </button>
-            )
-          })}
-        </div>
+      {/* Grades: always all 13 in order (Foundational, Grade 1 … Grade 12); a grade with no resources
+          under the other filters shows 0 and is dimmed. */}
+      <FilterSection title={f.gradesTitle} labelId={gradeLabelId}>
+        <PickerField
+          labelId={gradeLabelId}
+          options={options.grades}
+          multiple
+          value={filters.grades}
+          onSelect={grades => set({ grades })}
+          allLabel={f.allGrades}
+          total={options.totals.grade}
+          open={picker === 'grade'}
+          onOpenChange={o => setPicker(o ? 'grade' : null)}
+          {...pickerText}
+          clearAllLabel={f.clearAllTemplate.replace('{filter}', () => f.gradesTitle)}
+        />
       </FilterSection>
     </div>
   )

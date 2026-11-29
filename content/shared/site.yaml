@@ -28,7 +28,7 @@ livesImpacted: "52,500+"
 # Grades the Pramaan library covers. Write {gradeRange} wherever a page says it (the YAML→JSON
 # sync and llms.txt fill it in). Keep it equal to the numbered grades in LIBRARY_GRADES
 # (src/utils/libraryFilters.js) — a unit test checks that.
-gradeRange: "1–5"
+gradeRange: "1–12"
 foundingYear: "2014"
 location: "Ahmedabad, Gujarat, India"
 country: "India"

@@ -3,7 +3,7 @@ import LangText from '../../components/ui/LangText'
 import { textLang } from '../../utils/scriptLang'
 import { useParams, Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowLeft, BookOpen, Expand, ExternalLink, Play } from 'lucide-react'
+import { ArrowLeft, BookOpen, Expand, ExternalLink, Play, ShoppingBag } from 'lucide-react'
 import { Helmet } from 'react-helmet-async'
 import SeoHead from '../../components/ui/SeoHead'
 import { libraryResourceJsonLd } from '../../utils/libraryJsonLd'
@@ -18,8 +18,8 @@ import { libraryTypeColors } from '../../config/library'
 import { getLibraryPhoto } from '../../utils/libraryPhotos'
 import { getVideoEmbedUrl } from '../../utils/videoLinks'
 import { jsonLdText } from '../../utils/jsonLd'
-import { safeHttpUrl } from '../../utils/safeUrl'
-import { LIBRARY_GRADES, gradeLabel, linkParts } from '../../utils/libraryFilters'
+import { safeHttpUrl, websiteLabel } from '../../utils/safeUrl'
+import { gradeLabel, linkParts, sortGrades } from '../../utils/libraryFilters'
 import { imgSrc } from '../../utils/imgSrc'
 import snapshot from '../../data/sheets/pramaan-library.json'
 import data from '../../data/pramaan-library.json'
@@ -37,19 +37,33 @@ function Eyebrow({ children, className = '' }) {
   return <p className={`text-xs font-body font-semibold uppercase tracking-widest ${className}`}>{children}</p>
 }
 
-// Grade × chapter count; tap a grade to see its chapters. Only grades that name at least one
-// chapter are shown (no greyed-out tiles for the others); no such grade → no section at all.
-function Coverage({ chapters, accent }) {
+// One tile per grade the resource is for (Foundational, Grade 1 … 12, in that order). A grade with
+// textbook chapters shows their number and opens them on a tap; a grade marked "No chapter" in the
+// Sheet (for this grade, but no chapter fits) shows a dash and is not a button — nothing to open.
+// No grade at all → no section.
+function Coverage({ grades, chapters, accent }) {
   const [open, setOpen] = useState(null)
-  const rows = LIBRARY_GRADES.map(g => ({ grade: g, list: chapters?.[g] ?? [] })).filter(r => r.list.length > 0)
+  const rows = sortGrades([...(grades ?? []), ...Object.keys(chapters ?? {})]).map(g => ({ grade: g, list: chapters?.[g] ?? [] }))
   if (rows.length === 0) return null
-  const active = rows.find(r => r.grade === open)
+  const active = rows.find(r => r.grade === open && r.list.length > 0)
+  const anyChapters = rows.some(r => r.list.length > 0)
+  const anyWithout = rows.some(r => r.list.length === 0)
   return (
     <div>
       <Eyebrow className={accent.eyebrow}>{d.coverageTitle}</Eyebrow>
-      <p className="mt-1 text-xs font-body text-tide-muted">{d.coverageHint}</p>
-      <div className="grid grid-cols-6 gap-2 sm:gap-3 mt-3 max-w-xl">
+      {anyChapters && <p className="mt-1 text-xs font-body text-tide-muted">{d.coverageHint}</p>}
+      <div className="grid grid-cols-5 gap-2 sm:grid-cols-7 sm:gap-3 mt-3 max-w-2xl">
         {rows.map(({ grade, list }) => {
+          if (list.length === 0) {
+            return (
+              <div key={grade} className="flex min-w-11 flex-col items-center gap-1.5" aria-label={fill(d.noChapterLabelTemplate, { grade: gradeLabel(grade) })} role="group">
+                <span className="w-full aspect-square rounded-xl border border-dashed border-tide-border bg-tide-subtle flex items-center justify-center text-base font-display font-semibold text-tide-muted" aria-hidden="true">
+                  {d.noChapterMark}
+                </span>
+                <span className="text-xs font-body text-tide-muted" aria-hidden="true">{shortGrade(grade)}</span>
+              </div>
+            )
+          }
           const isActive = open === grade
           return (
             <button
@@ -71,6 +85,7 @@ function Coverage({ chapters, accent }) {
           )
         })}
       </div>
+      {anyWithout && <p className="mt-3 text-xs font-body text-tide-muted">{fill(d.noChapterLegend, { mark: d.noChapterMark })}</p>}
       <AnimatePresence mode="wait">
         {active && (
           <motion.div key={active.grade} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2 }} className="overflow-hidden">
@@ -81,6 +96,35 @@ function Coverage({ chapters, accent }) {
           </motion.div>
         )}
       </AnimatePresence>
+    </div>
+  )
+}
+
+// Where the physical materials can be bought (Sheet column "Link to a third party website to
+// purchase materials"). Best practice for an outbound purchase link: say plainly that it's another
+// website and name it (the domain, read from the link), that TIDE doesn't sell it, and that it opens
+// in a new tab; the button text names the action and the site; rel="nofollow" as for any
+// third-party commercial link.
+function PurchasePanel({ url }) {
+  const site = websiteLabel(url)
+  if (!site) return null
+  return (
+    <div className="mt-5 rounded-2xl border border-accent/40 bg-accent-faint p-4">
+      <p className="flex items-center gap-2 text-sm font-body font-semibold text-tide-text">
+        <ShoppingBag className="h-4 w-4 text-accent-deeper" aria-hidden="true" />
+        {d.buyTitle}
+      </p>
+      <Button
+        href={url}
+        external
+        rel="noopener noreferrer nofollow"
+        variant="primary"
+        className="mt-3 w-full justify-center"
+        aria-label={fill(d.buyButtonLabelTemplate, { site })}
+      >
+        {fill(d.buyButtonTemplate, { site })} <ExternalLink className="w-4 h-4" aria-hidden="true" />
+      </Button>
+      <p className="mt-2.5 text-xs font-body leading-relaxed text-tide-mutedOnLight">{fill(d.buyNoteTemplate, { site })}</p>
     </div>
   )
 }
@@ -121,6 +165,7 @@ export default function PramaanLibraryDetail() {
   const fileUrl = safeHttpUrl(resource.photoUrl)
   const videoLink = safeHttpUrl(resource.videoUrl)
   const extra = linkParts(resource.additionalInfo)
+  const purchaseUrl = safeHttpUrl(resource.purchaseUrl)
 
   return (
     <>
@@ -150,7 +195,7 @@ export default function PramaanLibraryDetail() {
           {backLink}
           <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-14">
 
-            {/* Left: the photo (H) and the links to the original file and video (H, I) */}
+            {/* Left: the photo (H), the links to the original file and video (H, I), and where to buy it */}
             <div className="lg:sticky lg:top-[150px]">
               <div className="mx-auto max-w-[320px] lg:mx-0">
                 <div className="relative rounded-md bg-white p-2 shadow-[0_14px_36px_rgba(13,33,55,0.16)] ring-1 ring-tide-border">
@@ -181,6 +226,7 @@ export default function PramaanLibraryDetail() {
                     )}
                   </div>
                 )}
+                {purchaseUrl && <PurchasePanel url={purchaseUrl} />}
               </div>
             </div>
 
@@ -264,7 +310,7 @@ export default function PramaanLibraryDetail() {
               )}
 
               <motion.div variants={fadeUp} className="rounded-3xl border border-tide-border bg-white p-6 shadow-card md:p-8 empty:hidden">
-                <Coverage chapters={resource.chapters} accent={accent} />
+                <Coverage grades={resource.grades} chapters={resource.chapters} accent={accent} />
               </motion.div>
             </motion.div>
           </div>

@@ -11,8 +11,8 @@ import { normKey, cleanLabel, optionsFor } from './listingFilters'
 // existing imports keep working.
 export { normKey, optionsFor, orderFilterOptions } from './listingFilters'
 
-// Alphabetical order ("Foundational" before "Grade 1"), used everywhere a list of grades is shown.
-export const LIBRARY_GRADES = ['FOUNDATIONAL', 'GRADE 1', 'GRADE 2', 'GRADE 3', 'GRADE 4', 'GRADE 5']
+// Foundational, then Grade 1 … Grade 12: the order used everywhere a list of grades is shown.
+export const LIBRARY_GRADES = ['FOUNDATIONAL', ...Array.from({ length: 12 }, (_, i) => `GRADE ${i + 1}`)]
 
 /** A resource's grades in LIBRARY_GRADES order (unknown values dropped). */
 export const sortGrades = (grades) => LIBRARY_GRADES.filter(g => (grades ?? []).includes(g))
@@ -35,40 +35,34 @@ export function typeParamKey(value, resources) {
 }
 
 const byText = (a, b) => (a ?? '').localeCompare(b ?? '')
+const byKey = (field) => (a, b) => byText(normKey(a[field]), normKey(b[field]))
 
-// Sort options, per the stakeholder: Subject (B), Type (E), Ownership (K).
-// Each sorts by its field first, then the listed tie-breakers. Labels: pramaan-library.yaml sort.options.
-const SORT_KEYS = {
-  subject: ['subject', 'type', 'name'],
-  type: ['type', 'subject', 'name'],
-  owner: ['ownership', 'subject', 'name'],
-}
-export const LIBRARY_SORTS = Object.keys(SORT_KEYS)
-export const DEFAULT_SORT = 'subject'
-const compareBy = (field) => field === 'name' ? (a, b) => byText(a.name, b.name) : (a, b) => byText(normKey(a[field]), normKey(b[field]))
+// One fixed order (the sort menu was removed, owner request 2026-11-30): subject, then type, then
+// name, A → Z; rows without a subject go last.
+const ORDER = [byKey('subject'), byKey('type'), (a, b) => byText(a.name, b.name)]
+const noSubjectLast = (a, b) => Number(!normKey(a.subject)) - Number(!normKey(b.subject))
+
+// Multi-select filters: a resource matches a filter when it matches ANY chosen value (OR);
+// different filters combine with AND. An empty list means "all".
+const FIELD_OF = { subjects: 'subject', types: 'type', owners: 'ownership' }
 
 /**
  * @param {object[]} resources snapshot resources
- * @param {{search:string, subject:string, type:string, grades:string[], owner:string, sort?:string, dir?:string}} filters
- *   subject/type/owner hold normalised keys (see optionsFor); sort is one of LIBRARY_SORTS
- *   (unknown or missing → DEFAULT_SORT); dir 'desc' reverses the chosen field (Z → A), anything
- *   else is ascending. Tie-breakers stay A → Z. Rows with an empty sort field always go last.
+ * @param {{search:string, subjects:string[], types:string[], grades:string[], owners:string[]}} filters
+ *   subjects/types/owners hold normalised keys (see optionsFor); grades hold LIBRARY_GRADES keys.
  */
 export function applyLibraryFilters(resources, filters) {
   let result = resources
-  if (filters.subject) result = result.filter(r => normKey(r.subject) === filters.subject)
-  if (filters.type) result = result.filter(r => normKey(r.type) === filters.type)
-  if (filters.owner) result = result.filter(r => normKey(r.ownership) === filters.owner)
+  for (const [key, field] of Object.entries(FIELD_OF)) {
+    const chosen = filters[key] ?? []
+    if (chosen.length) result = result.filter(r => chosen.includes(normKey(r[field])))
+  }
   if (filters.grades?.length) result = result.filter(r => filters.grades.some(g => r.grades?.includes(g)))
   if (filters.search) {
     const q = filters.search.trim().toLowerCase()
     result = result.filter(r => [r.name, r.concept, r.description].some(t => t?.toLowerCase().includes(q)))
   }
-  const keys = SORT_KEYS[filters.sort] ?? SORT_KEYS[DEFAULT_SORT]
-  const blankLast = (a, b) => Number(!normKey(a[keys[0]])) - Number(!normKey(b[keys[0]]))
-  const sign = filters.dir === 'desc' ? -1 : 1
-  return result.slice().sort((a, b) =>
-    blankLast(a, b) || sign * compareBy(keys[0])(a, b) || keys.slice(1).reduce((r, k) => r || compareBy(k)(a, b), 0))
+  return result.slice().sort((a, b) => noSubjectLast(a, b) || ORDER.reduce((r, cmp) => r || cmp(a, b), 0))
 }
 
 /** Splits free text into plain and link parts, for "Any additional link/information". */
@@ -83,25 +77,28 @@ export const OWNER_PINNED = ['tide foundation']
 /**
  * Filter options whose counts follow the other active filters (faceted counts): each filter
  * counts the resources that match every *other* filter, so the numbers always match what
- * choosing that value would show. Values with no match are left out, except the one currently
- * chosen (kept with count 0 so the picker still shows it). totals = the "All …" count per filter.
+ * choosing that value would add. Values with no match are left out, except chosen ones (kept
+ * with count 0 so the picker still shows them). Grades always list all of LIBRARY_GRADES in
+ * order (Foundational, Grade 1 … 12), zero counts included. totals = the "All …" count per filter.
  */
 export function facetOptions(resources, filters) {
   const facet = (key, field) => {
-    const pool = applyLibraryFilters(resources, { ...filters, [key]: '' })
+    const pool = applyLibraryFilters(resources, { ...filters, [key]: [] })
     const opts = optionsFor(pool, field)
-    const chosen = filters[key]
-    if (chosen && !opts.some(o => o.value === chosen)) {
+    for (const chosen of filters[key] ?? []) {
+      if (opts.some(o => o.value === chosen)) continue
       const sample = resources.find(r => normKey(r[field]) === chosen)
       opts.push({ value: chosen, label: sample ? cleanLabel(sample[field]) : chosen, count: 0 })
     }
     return { opts, total: pool.length }
   }
-  const subject = facet('subject', 'subject')
-  const type = facet('type', 'type')
-  const owner = facet('owner', 'ownership')
+  const subject = facet('subjects', 'subject')
+  const type = facet('types', 'type')
+  const owner = facet('owners', 'ownership')
+  const gradePool = applyLibraryFilters(resources, { ...filters, grades: [] })
+  const grades = LIBRARY_GRADES.map(g => ({ value: g, label: gradeLabel(g), count: gradePool.filter(r => r.grades?.includes(g)).length }))
   return {
-    subjects: subject.opts, types: type.opts, owners: owner.opts,
-    totals: { subject: subject.total, type: type.total, owner: owner.total },
+    subjects: subject.opts, types: type.opts, owners: owner.opts, grades,
+    totals: { subject: subject.total, type: type.total, owner: owner.total, grade: gradePool.length },
   }
 }

@@ -41,25 +41,17 @@ filters:
   typeTitle: "Type of material"
   allTypes: "All types"
   gradesTitle: "Grades"
+  allGrades: "All grades"
   gradeTemplate: "Grade {n}"
   foundational: "Foundational"
   ownershipTitle: "Ownership"
   allOwners: "All owners"
-  # Screen-reader text for each choice in the Subject / Ownership pickers.
+  # Screen-reader text for each choice in the Ownership / Subject / Grades pickers.
   optionCountTemplate: "{name}, {n} resources"
-
-# "Sort by" menu above the results. The keys (subject, type, owner) are fixed in code;
-# change only the text after the colon.
-sort:
-  label: "Sort by"
-  options:
-    subject: "Subject"
-    type: "Type of material"
-    owner: "Ownership"
-  # The button next to the menu flips the order of the chosen field.
-  ascending: "A → Z"
-  descending: "Z → A"
-  directionLabelTemplate: "Sort order: {dir}. Click to reverse."
+  # Several values can be chosen in each picker. With more than one chosen, the field shows the
+  # first and how many more ("Mathematics +2"); the × button then clears that whole filter.
+  moreTemplate: "{name} +{n}"
+  clearAllTemplate: "Clear all {filter} filters"
 
 grid:
   noResults: "No resources match your filters"
@@ -71,6 +63,10 @@ card:
   imageAltFallback: "Resource"
   ownedBy: "Owned by"
   moreGradesTemplate: "+{n} more"
+  # Marker on a resource that can be bought from another website (the Sheet's purchase link).
+  buyable: "Buy online"
+  buyableHint: "Can be bought from an external website — see the resource for details"
+  buyableSr: "(available to buy from an external website)"
 
 detail:
   backLabel: "Back to Resource Centre"
@@ -92,6 +88,17 @@ detail:
   videoLogo: "assets/images/shared/tide-logo.png"
   coverageTitle: "Curricular alignment (NCERT chapters)"
   coverageHint: "Tap a grade to see its chapters."
+  # A grade marked "No chapter" in the Sheet: the resource is for that grade, but no textbook
+  # chapter matches. Its tile shows this mark and cannot be opened.
+  noChapterMark: "–"
+  noChapterLabelTemplate: "{grade}: no textbook chapter linked"
+  noChapterLegend: "{mark} = for this grade, not linked to a textbook chapter"
+  # Purchase panel under the photo, for a resource with a purchase link in the Sheet.
+  # {site} is the website's name, read from the link (e.g. "example.com").
+  buyTitle: "Want the physical materials?"
+  buyButtonTemplate: "Buy on {site}"
+  buyButtonLabelTemplate: "Buy on {site} (external website, opens in a new tab)"
+  buyNoteTemplate: "Sold on {site}, an external website not run by TIDE Foundation. Opens in a new tab; prices and orders are handled there."
   shortGradeTemplate: "G{n}"
   shortFoundational: "Fdn"
   chapterSeparator: " — "

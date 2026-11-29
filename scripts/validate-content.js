@@ -98,7 +98,7 @@ checkSiteConsistency()
 function checkLibrarySnapshot() {
   const snapFile = path.join('src', 'data', 'sheets', 'pramaan-library.json')
   const manFile = path.join('src', 'data', 'pramaan-library-photos.json')
-  const allowed = new Set(['id', 'name', 'subject', 'type', 'concept', 'language', 'ownership', 'description', 'photoUrl', 'videoUrl', 'additionalInfo', 'grades', 'chapters'])
+  const allowed = new Set(['id', 'name', 'subject', 'type', 'concept', 'language', 'ownership', 'description', 'photoUrl', 'videoUrl', 'additionalInfo', 'purchaseUrl', 'grades', 'chapters'])
   let snap, manifest
   try { snap = JSON.parse(fs.readFileSync(snapFile, 'utf8')) } catch (e) { error(snapFile, `missing or not valid JSON: ${e.message}`); return }
   try { manifest = JSON.parse(fs.readFileSync(manFile, 'utf8')) } catch (e) { error(manFile, `missing or not valid JSON: ${e.message}`); return }

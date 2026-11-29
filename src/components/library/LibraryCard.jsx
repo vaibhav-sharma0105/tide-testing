@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
 import LangText from '../ui/LangText'
 import { textLang } from '../../utils/scriptLang'
-import { Play } from 'lucide-react'
+import { Play, ShoppingBag, ArrowUpRight } from 'lucide-react'
 import DriveImage from '../abl/DriveImage'
 import LibraryTypeBadge from './LibraryTypeBadge'
 import { libraryTypeColors } from '../../config/library'
 import { getLibraryPhoto } from '../../utils/libraryPhotos'
 import { gradeLabel, sortGrades } from '../../utils/libraryFilters'
+import { safeHttpUrl } from '../../utils/safeUrl'
 import data from '../../data/pramaan-library.json'
 import TiltGlare from '../ui/TiltGlare'
 import { tiltProps } from '../../utils/tilt'
@@ -14,11 +15,15 @@ const TILT = tiltProps()
 
 
 
-// One resource: photo, type, subject, name, description, grades and who owns it.
+// One resource: photo, type, subject, name, description, grades and who owns it. A resource that can
+// be bought from a third-party website carries a "Buy online ↗" marker in its footer: worded, not
+// an icon alone, and with the outward arrow that means "another website". The card itself still
+// links to the detail page, where the purchase button and the seller's site are shown.
 export default function LibraryCard({ resource }) {
   const colors = libraryTypeColors(resource.type)
   const grades = sortGrades(resource.grades)
   const shown = grades.slice(0, 3)
+  const buyable = Boolean(safeHttpUrl(resource.purchaseUrl))
   return (
     <Link
       to={`/pramaan/resource-centre/${encodeURIComponent(resource.id)}`}
@@ -70,11 +75,23 @@ export default function LibraryCard({ resource }) {
             )}
           </div>
         )}
-        {resource.ownership && (
-          <div className="mt-auto flex items-center gap-1.5 border-t border-tide-border/70 pt-3 text-xs font-body text-tide-muted">
-            <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" aria-hidden="true" />
-            <span className="sr-only">{data.card.ownedBy}</span>
-            <span className="line-clamp-1">{resource.ownership}</span>
+        {(resource.ownership || buyable) && (
+          <div className="mt-auto flex items-center gap-3 border-t border-tide-border/70 pt-3 text-xs font-body text-tide-muted">
+            {resource.ownership && (
+              <span className="flex min-w-0 flex-1 items-center gap-1.5">
+                <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                <span className="sr-only">{data.card.ownedBy}</span>
+                <span className="line-clamp-1">{resource.ownership}</span>
+              </span>
+            )}
+            {buyable && (
+              <span className="ml-auto inline-flex flex-shrink-0 items-center gap-1 rounded-full border border-accent/40 bg-accent-faint px-2 py-0.5 font-semibold text-accent-deeper" title={data.card.buyableHint}>
+                <ShoppingBag className="h-3 w-3" aria-hidden="true" />
+                {data.card.buyable}
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                <span className="sr-only">{data.card.buyableSr}</span>
+              </span>
+            )}
           </div>
         )}
       </div>

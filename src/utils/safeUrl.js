@@ -28,3 +28,13 @@ const EMBED_PATTERNS = [
 export function safeEmbedUrl(url) {
   return typeof url === 'string' && EMBED_PATTERNS.some((re) => re.test(url)) ? url : null
 }
+
+/** "https://www.cam.ac.uk/research" → "cam.ac.uk" (a link's site, shown beside it); '' if not a web link. */
+export function websiteLabel(url) {
+  try {
+    const u = new URL(url)
+    return /^https?:$/.test(u.protocol) ? u.hostname.replace(/^www\./i, '') : ''
+  } catch {
+    return ''
+  }
+}

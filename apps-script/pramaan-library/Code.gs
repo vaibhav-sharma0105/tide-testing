@@ -58,9 +58,13 @@ var COLUMNS = {
   type:        { re: /^what type of resource/i },
   concept:     { re: /^concepts? captured/i },
   language:    { re: /^language of material/i },
-  photo:       { re: /^upload a photo/i },
+  // Renamed in the form (seen 2026-11-30): "Upload a photo / print ready PDF of the resource" →
+  // "Upload a print ready PDF of the resource (or a photo)". Both match.
+  photo:       { re: /^upload a (photo|print[\s-]*ready pdf)/i },
   video:       { re: /^link to explanation video/i },
   extra:       { re: /^any additional link/i },
+  // Optional (added 2026-11-30): where the physical materials can be bought. Only a web link is published.
+  purchase:    { re: /^link to a third[\s-]*party website to purchase/i },
   ownership:   { re: /^organi[sz]ation\s*\/\s*person that owns/i },
   timestamp:   { re: /^timestamp$/i },       // used ONLY to make an id for rows without one; never output
   consentShare:    { re: /^do you consent to share/i, required: true },
@@ -69,8 +73,10 @@ var COLUMNS = {
 };
 // Grade columns: "Curricular alignment with NCERT textbook chapters [Grade 1]" … "[Foundational]".
 var GRADE_HEADER = /\[\s*(grade\s*(\d+)|foundational)\s*\]\s*$/i;
-// A grade cell with this text means "not for this grade".
+// A grade cell with this text means "not for this grade" ("NA" works like an empty cell).
 var NOT_THIS_GRADE = /^(doesn'?t|does not|don'?t) fit|^not applicable$|^n\/?a$|^-+$/i;
+// "No chapter": the resource IS for this grade, but it matches no textbook chapter.
+var NO_CHAPTER = /^no\s+chapters?(\s+mapped)?\.?$/i;
 var YES = /^\s*yes\b/i;
 
 function props_() { return PropertiesService.getScriptProperties(); }
@@ -197,15 +203,24 @@ function getSpreadsheet_() {
   return ss;
 }
 
-/** The responses tab is the one whose header row has the consent question. */
+/**
+ * The responses tab is one whose header row has the consent question. When several tabs have it
+ * (2026-11-30: an older copy "Drive Video Links Form response" also does), the live form's tab —
+ * the one named "Form responses…" — wins, whatever the tab order; otherwise the first such tab.
+ */
 function findResponsesSheet_(ss) {
   var sheets = ss.getSheets();
+  var first = null;
   for (var i = 0; i < sheets.length; i++) {
     var values = sheets[i].getDataRange().getValues();
     if (!values.length) continue;
     var headers = values[0].map(function (h) { return h ? String(h).trim() : ''; });
-    if (headers.some(function (h) { return COLUMNS.consentShare.re.test(h); })) return { name: sheets[i].getName(), values: values };
+    if (!headers.some(function (h) { return COLUMNS.consentShare.re.test(h); })) continue;
+    var found = { name: sheets[i].getName(), values: values };
+    if (/^form responses/i.test(found.name)) return found;
+    if (!first) first = found;
   }
+  if (first) return first;
   throw new Error('No tab has the consent question header ("Do you consent to share…"). Was it renamed?');
 }
 
@@ -274,7 +289,7 @@ function readSheet_() {
       var v = str(row[g.col]);
       if (!v || NOT_THIS_GRADE.test(v)) return;
       grades.push(g.key);
-      chapters[g.key] = parseList(v);
+      chapters[g.key] = NO_CHAPTER.test(v) ? [] : parseList(v);
     });
 
     var videos = uniqueUrls_(cell('video'));
@@ -290,6 +305,7 @@ function readSheet_() {
       photoUrl: firstUrl_(cell('photo')),
       videoUrl: videos[0] || null,
       additionalInfo: cell('extra'),
+      purchaseUrl: firstUrl_(cell('purchase')),
       grades: grades,
       chapters: chapters,
     });

@@ -26,17 +26,21 @@ export const SECTION = 'pramaan-library'
 // column must never leak into the public repository even if the script were changed by mistake.
 export const RESOURCE_FIELDS = [
   'id', 'name', 'subject', 'type', 'concept', 'language', 'ownership', 'description',
-  'photoUrl', 'videoUrl', 'additionalInfo', 'grades', 'chapters',
+  'photoUrl', 'videoUrl', 'additionalInfo', 'purchaseUrl', 'grades', 'chapters',
 ]
-const URL_FIELDS = ['photoUrl', 'videoUrl']
+const URL_FIELDS = ['photoUrl', 'videoUrl', 'purchaseUrl']
+const URL_NAMES = { photoUrl: 'photo', videoUrl: 'video', purchaseUrl: 'purchase' }
 // Alphabetical order ("Foundational" before "Grade 1"); grades are stored in this order.
-export const GRADE_KEYS = ['FOUNDATIONAL', 'GRADE 1', 'GRADE 2', 'GRADE 3', 'GRADE 4', 'GRADE 5']
+export const GRADE_KEYS = ['FOUNDATIONAL', ...Array.from({ length: 12 }, (_, i) => `GRADE ${i + 1}`)]
 
 // Personal-data patterns that must never appear in the published snapshot. A last line of
 // defence: the Apps Script never outputs these columns, but if an email address turns up in any
 // published field (e.g. typed into a description), the row is still published with that field
 // removed and the row is reported.
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/
+
+// Same text as the Apps Script's NO_CHAPTER.
+const NO_CHAPTER = /^no\s+chapters?(\s+mapped)?\.?$/i
 
 function cleanList(value) {
   return Array.isArray(value) ? value.map(cleanString).filter(Boolean) : []
@@ -68,12 +72,14 @@ export function normalizeLibrary(payload) {
       if (field === 'grades') { const list = cleanList(row.grades); out.grades = GRADE_KEYS.filter(g => list.includes(g)) }
       else if (field === 'chapters') {
         out.chapters = {}
-        for (const g of GRADE_KEYS) if (Array.isArray(row.chapters?.[g])) out.chapters[g] = cleanList(row.chapters[g])
+        // "No chapter" (the grade fits, no textbook chapter does) is stored as an empty list; the Apps
+        // Script does this too, this also covers an older script still deployed in Google.
+        for (const g of GRADE_KEYS) if (Array.isArray(row.chapters?.[g])) out.chapters[g] = cleanList(row.chapters[g]).filter(c => !NO_CHAPTER.test(c))
       } else out[field] = cleanString(row[field])
     }
     for (const field of URL_FIELDS) {
       if (out[field] && !isHttpUrl(out[field])) {
-        problems.push({ kind: 'bad-url', id, message: `${id}: ${field === 'photoUrl' ? 'photo' : 'video'} link is not a web link — removed` })
+        problems.push({ kind: 'bad-url', id, message: `${id}: ${URL_NAMES[field]} link is not a web link — removed` })
         out[field] = null
       }
       out[field] = withoutAccountId(out[field])

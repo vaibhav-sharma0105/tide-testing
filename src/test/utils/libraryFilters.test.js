@@ -8,7 +8,7 @@ const list = [
   { id: '2', name: 'Alpha words', subject: 'Language ', type: 'Flashcards', ownership: 'Jodo Gyan', grades: ['FOUNDATIONAL'], description: 'Phonics cards' },
   { id: '3', name: 'Beta', subject: 'mathematics', type: 'worksheet', ownership: 'TIDE Foundation', grades: ['GRADE 2', 'GRADE 3'] },
 ]
-const none = { search: '', subject: '', type: '', grades: [], owner: '' }
+const none = { search: '', subjects: [], types: [], grades: [], owners: [] }
 
 describe('Pramaan Library filters', () => {
   it('builds subject/type/owner options ignoring case and spaces, with counts', () => {
@@ -24,12 +24,18 @@ describe('Pramaan Library filters', () => {
   })
 
   it('filters by subject, type, owner, grade and search (name, concept, description)', () => {
-    expect(applyLibraryFilters(list, { ...none, subject: 'mathematics' }).map(r => r.id)).toEqual(['3', '1'])
-    expect(applyLibraryFilters(list, { ...none, type: 'flashcards' }).map(r => r.id)).toEqual(['2'])
-    expect(applyLibraryFilters(list, { ...none, owner: 'jodo gyan' }).map(r => r.id)).toEqual(['2'])
+    expect(applyLibraryFilters(list, { ...none, subjects: ['mathematics'] }).map(r => r.id)).toEqual(['3', '1'])
+    expect(applyLibraryFilters(list, { ...none, types: ['flashcards'] }).map(r => r.id)).toEqual(['2'])
+    expect(applyLibraryFilters(list, { ...none, owners: ['jodo gyan'] }).map(r => r.id)).toEqual(['2'])
     expect(applyLibraryFilters(list, { ...none, grades: ['GRADE 3', 'FOUNDATIONAL'] }).map(r => r.id)).toEqual(['2', '3'])
     expect(applyLibraryFilters(list, { ...none, search: 'addition' }).map(r => r.id)).toEqual(['1'])
     expect(applyLibraryFilters(list, { ...none, search: 'PHONICS' }).map(r => r.id)).toEqual(['2'])
+  })
+
+  it('several values in one filter match ANY of them; different filters combine with AND', () => {
+    expect(applyLibraryFilters(list, { ...none, subjects: ['mathematics', 'language'] }).map(r => r.id)).toEqual(['2', '3', '1'])
+    expect(applyLibraryFilters(list, { ...none, types: ['flashcards', 'worksheet'], owners: ['jodo gyan'] }).map(r => r.id)).toEqual(['2'])
+    expect(applyLibraryFilters(list, { ...none, owners: ['tide foundation', 'jodo gyan'], grades: ['GRADE 2'] }).map(r => r.id)).toEqual(['3'])
   })
 
   it('labels grades from YAML', () => {
@@ -64,43 +70,23 @@ describe('video links', () => {
 })
 
 describe('grade order', () => {
-  it('lists Foundational first, then Grades 1–5 (alphabetical)', () => {
-    expect(LIBRARY_GRADES).toEqual(['FOUNDATIONAL', 'GRADE 1', 'GRADE 2', 'GRADE 3', 'GRADE 4', 'GRADE 5'])
-    expect(sortGrades(['GRADE 3', 'FOUNDATIONAL', 'GRADE 1', 'BOGUS'])).toEqual(['FOUNDATIONAL', 'GRADE 1', 'GRADE 3'])
+  it('lists Foundational first, then Grade 1 … Grade 12 (13 grades)', () => {
+    expect(LIBRARY_GRADES).toEqual(['FOUNDATIONAL', ...Array.from({ length: 12 }, (_, i) => `GRADE ${i + 1}`)])
+    expect(sortGrades(['GRADE 10', 'GRADE 3', 'FOUNDATIONAL', 'GRADE 1', 'BOGUS', 'GRADE 12'])).toEqual(['FOUNDATIONAL', 'GRADE 1', 'GRADE 3', 'GRADE 10', 'GRADE 12'])
     expect(sortGrades(undefined)).toEqual([])
   })
 })
 
-describe('sorting (stakeholder: Subject, Type, Ownership)', () => {
+describe('order (one fixed order since the sort menu was removed, 2026-11-30)', () => {
   const rows = [
     { id: 'a', name: 'Zeta', subject: 'Science', type: 'Games', ownership: 'Beta Org' },
     { id: 'b', name: 'Alpha', subject: 'Mathematics', type: 'Worksheet', ownership: 'Alpha Org' },
     { id: 'c', name: 'Mid', subject: 'Mathematics', type: 'Flashcards', ownership: null },
+    { id: 'd', name: 'Aardvark', subject: null, type: 'Games', ownership: 'X' },
   ]
-  const none = { search: '', subject: '', type: '', grades: [], owner: '' }
-  const ids = sort => applyLibraryFilters(rows, { ...none, sort }).map(r => r.id)
-  it('defaults to subject, then type, then name', () => {
-    expect(ids(undefined)).toEqual(['c', 'b', 'a'])
-    expect(ids('subject')).toEqual(['c', 'b', 'a'])
-    expect(ids('bogus')).toEqual(['c', 'b', 'a'])
-  })
-  it('sorts by type', () => expect(ids('type')).toEqual(['c', 'a', 'b']))
-  it('sorts by ownership, blank owners last', () => expect(ids('owner')).toEqual(['b', 'a', 'c']))
-})
-
-describe('sort direction', () => {
-  const rows = [
-    { id: 'a', name: 'Zeta', subject: 'Science', type: 'Games', ownership: 'Beta Org' },
-    { id: 'b', name: 'Alpha', subject: 'Mathematics', type: 'Worksheet', ownership: 'Alpha Org' },
-    { id: 'c', name: 'Mid', subject: 'Mathematics', type: 'Flashcards', ownership: null },
-  ]
-  const none = { search: '', subject: '', type: '', grades: [], owner: '' }
-  const ids = (sort, dir) => applyLibraryFilters(rows, { ...none, sort, dir }).map(r => r.id)
-  it('Z → A reverses the chosen field; tie-breakers stay A → Z; blanks stay last', () => {
-    expect(ids('subject', 'desc')).toEqual(['a', 'c', 'b'])
-    expect(ids('type', 'desc')).toEqual(['b', 'a', 'c'])
-    expect(ids('owner', 'desc')).toEqual(['a', 'b', 'c'])
-    expect(ids('owner', 'asc')).toEqual(['b', 'a', 'c'])
+  it('subject, then type, then name (A → Z); no subject last; old sort/dir values are ignored', () => {
+    expect(applyLibraryFilters(rows, none).map(r => r.id)).toEqual(['c', 'b', 'a', 'd'])
+    expect(applyLibraryFilters(rows, { ...none, sort: 'owner', dir: 'desc' }).map(r => r.id)).toEqual(['c', 'b', 'a', 'd'])
   })
 })
 
@@ -120,25 +106,31 @@ describe('picker order (owner rule: TIDE Foundation pinned, A→Z, Other last)',
 
 describe('facetOptions (counts follow the other filters)', () => {
   const rows = [
-    { id: '1', name: 'a', subject: 'Mathematics', type: 'Worksheet', ownership: 'TIDE Foundation', grades: [] },
-    { id: '2', name: 'b', subject: 'Mathematics', type: 'Games', ownership: 'NEEV', grades: [] },
+    { id: '1', name: 'a', subject: 'Mathematics', type: 'Worksheet', ownership: 'TIDE Foundation', grades: ['GRADE 1'] },
+    { id: '2', name: 'b', subject: 'Mathematics', type: 'Games', ownership: 'NEEV', grades: ['GRADE 1', 'GRADE 9'] },
     { id: '3', name: 'c', subject: 'Science', type: 'Worksheet', ownership: 'TIDE Foundation', grades: [] },
   ]
-  const none = { search: '', subject: '', type: '', grades: [], owner: '' }
   it('with no filters, counts are library totals', () => {
     const f = facetOptions(rows, none)
-    expect(f.totals).toEqual({ subject: 3, type: 3, owner: 3 })
+    expect(f.totals).toEqual({ subject: 3, type: 3, owner: 3, grade: 3 })
     expect(f.subjects).toEqual([{ value: 'mathematics', label: 'Mathematics', count: 2 }, { value: 'science', label: 'Science', count: 1 }])
   })
   it('choosing an owner narrows subject/type counts but not the owner list itself', () => {
-    const f = facetOptions(rows, { ...none, owner: 'tide foundation' })
-    expect(f.totals).toEqual({ subject: 2, type: 2, owner: 3 })
+    const f = facetOptions(rows, { ...none, owners: ['tide foundation'] })
+    expect(f.totals).toEqual({ subject: 2, type: 2, owner: 3, grade: 2 })
     expect(f.subjects.map(o => [o.label, o.count])).toEqual([['Mathematics', 1], ['Science', 1]])
     expect(f.types.map(o => [o.label, o.count])).toEqual([['Worksheet', 2]])
     expect(f.owners.map(o => [o.label, o.count])).toEqual([['NEEV', 1], ['TIDE Foundation', 2]])
   })
-  it('keeps the chosen value visible with count 0 when other filters exclude it', () => {
-    const f = facetOptions(rows, { ...none, owner: 'neev', subject: 'science' })
+  it('keeps every chosen value visible, with count 0 when other filters exclude it', () => {
+    const f = facetOptions(rows, { ...none, owners: ['neev'], subjects: ['science', 'mathematics'] })
     expect(f.subjects.find(o => o.value === 'science')).toEqual({ value: 'science', label: 'Science', count: 0 })
+    expect(f.subjects.find(o => o.value === 'mathematics')).toEqual({ value: 'mathematics', label: 'Mathematics', count: 1 })
+  })
+  it('grades: always all 13 in order (Foundational, Grade 1 … 12), zero counts included', () => {
+    const f = facetOptions(rows, none)
+    expect(f.grades.map(g => g.value)).toEqual(LIBRARY_GRADES)
+    expect(f.grades.map(g => g.count)).toEqual([0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0])
+    expect(f.grades[10].label).toBe('Grade 10')
   })
 })

@@ -91,12 +91,5 @@ export function partnerTier(priority) {
   return rank === 0 ? 'feature' : rank === 1 ? 'high' : ''
 }
 
-/** "https://www.cam.ac.uk/research" → "cam.ac.uk" (shown under the name); '' if not a web link. */
-export function websiteLabel(url) {
-  try {
-    const u = new URL(url)
-    return /^https?:$/.test(u.protocol) ? u.hostname.replace(/^www\./i, '') : ''
-  } catch {
-    return ''
-  }
-}
+// websiteLabel moved to safeUrl.js (shared with the Resource Centre's purchase links); re-exported here.
+export { websiteLabel } from './safeUrl'
