@@ -23,7 +23,8 @@ function Door({ to, label, icon: Icon, accent, delay }) {
       >
         <div className={`tilt-3d relative flex min-h-[9.5rem] flex-col justify-between overflow-hidden rounded-3xl p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] md:p-7 ${accent
           ? 'gradient-accent text-tide-text'
-          : 'bg-white/[0.08] text-white ring-1 ring-white/20 transition-colors duration-300 group-hover:bg-white/[0.14]'}`}
+          // Frosted navy, not white glass: it now sits over the photo, and 80% navy keeps white text ≥ 7:1 even over a white patch.
+          : 'bg-navy/80 text-white ring-1 ring-white/20 backdrop-blur-md transition-colors duration-300 group-hover:bg-navy/90'}`}
         >
           <span className="tilt-3d-glare pointer-events-none absolute inset-0" />
           <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ${accent ? 'bg-tide-text/10' : 'bg-white/15'}`}>
@@ -45,8 +46,15 @@ export default function HomeCta({ cta }) {
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0">
-        <img src={`${B}${cta.backgroundImage}`} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/70" />
+        {/* Solid navy stage; the photo fills the right half at the section's height (cropped top/bottom,
+            focused on the children), and its left edge fades into the navy. Below lg the text can sit over it, so it is dimmed. */}
+        <div className="absolute inset-0 bg-navy" />
+        <div className="absolute inset-y-0 right-0 w-1/2">
+          <img src={`${B}${cta.backgroundImage}`} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-[center_65%]" />
+          {/* Short fade: navy only over the photo's left 40%, the rest of the picture stays clear. */}
+          <div className="absolute inset-0 bg-gradient-to-r from-navy from-0% via-navy/40 via-15% to-transparent to-40%" />
+          <div className="absolute inset-0 bg-navy/70 lg:hidden" />
+        </div>
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-accent/15 blur-3xl" />
 

@@ -5,13 +5,13 @@
     "seoDescription": "TIDE Foundation works to bring sustainable, systemic change to India's education landscape through three pillars: Education for Harmony, Pramaan and the THRIvE Research Centre."
   },
   "hero": {
-    "backgroundImage": "assets/images/home/slider-1.jpg",
+    "backgroundImage": "assets/images/home/hero-classroom-screen.webp",
     "floatPhotos": [
       {
         "src": "assets/images/projects-bettered/gallery-07.jpg"
       },
       {
-        "src": "assets/images/get-involved-volunteer/gallery-04.jpg"
+        "src": "assets/images/home/hero-float-plant-watering.webp"
       }
     ],
     "badge": "Together in Development & Education",
@@ -45,8 +45,8 @@
     "learnMoreHref": "/about/why-tide",
     "image1": "assets/images/projects-mcc/mccx-2025-au.jpg",
     "image1Alt": "Students taking part in a Model City Council session at Ahmedabad University, 2025",
-    "image2": "assets/images/home/join-us.jpg",
-    "image2Alt": "Community members joining TIDE's mission"
+    "image2": "assets/images/home/mission-students-presenting.webp",
+    "image2Alt": "Students in school uniform presenting to their classmates, one speaking into a microphone"
   },
   "journey": {
     "sectionBadge": "Our Journey",
@@ -80,21 +80,21 @@
     "items": [
       {
         "to": "/education-for-harmony",
-        "photo": "assets/images/home/gallery-1.jpg",
+        "photo": "assets/images/home/program-education-for-harmony.webp",
         "iconKey": "Heart",
         "title": "Education for Harmony",
         "desc": "Promoting thinking skills, life skills, civic responsibility, and value education through self and social transformation."
       },
       {
         "to": "/pramaan",
-        "photo": "assets/images/projects-bettered/gallery-01.jpg",
+        "photo": "assets/images/home/program-pramaan.webp",
         "iconKey": "BookOpen",
         "title": "Pramaan: Activity based learning",
         "desc": "Collating activity based learning materials to inspire conceptual understanding."
       },
       {
         "to": "/thrive",
-        "photo": "assets/images/thrive/research-happiness-curriculum.png",
+        "photo": "assets/images/home/program-thrive.webp",
         "iconKey": "Lightbulb",
         "title": "THRIvE: Systems research",
         "desc": "Understanding and empowering educational systems to promote holistic education."
@@ -110,7 +110,7 @@
     "linkHref": "/about/our-partners"
   },
   "cta": {
-    "backgroundImage": "assets/images/home/bg-contact-strip.jpg",
+    "backgroundImage": "assets/images/home/cta-background.webp",
     "badge": "Get Involved",
     "sectionTitle": "Be part of the change",
     "body": "Whether you donate time, resources, or expertise — there's a place for you in TIDE's mission.",

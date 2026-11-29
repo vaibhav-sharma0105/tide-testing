@@ -238,7 +238,7 @@ public/assets/images/
   about-our-team/           ← team portrait photos
   get-involved-volunteer/   ← volunteer gallery
   projects-mcc/             ← photos on the Organise your MCCx page
-  projects-bettered/        ← two of these are used on the homepage; gallery-04 is also the photo for THRIvE research area 01
+  projects-bettered/        ← gallery-07 is a floating photo in the homepage banner; gallery-04 is also the photo for THRIvE research area 01
   thrive/                   ← THRIvE team portraits and research-area photos
   education-for-harmony/    ← the CARES framework diagram on the Education for Harmony page
   thrive-happiness/         ← no longer used on the page (the Conferences section was removed)

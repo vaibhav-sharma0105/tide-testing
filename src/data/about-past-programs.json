@@ -134,19 +134,19 @@
         "label": "Education for Harmony",
         "note": "Community programs",
         "to": "/education-for-harmony",
-        "image": "assets/images/get-involved-volunteer/gallery-01.jpg"
+        "image": "assets/images/home/program-education-for-harmony.webp"
       },
       {
         "label": "Pramaan",
         "note": "Activity based learning resources",
         "to": "/pramaan",
-        "image": "assets/images/projects-bettered/gallery-05.jpg"
+        "image": "assets/images/home/program-pramaan.webp"
       },
       {
         "label": "THRIvE",
         "note": "Systems research",
         "to": "/thrive",
-        "image": "assets/images/thrive/research-mcc.png"
+        "image": "assets/images/home/program-thrive.webp"
       }
     ]
   }
