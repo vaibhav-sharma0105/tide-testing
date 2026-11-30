@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "publications",
   "success": true,
-  "lastUpdated": "2026-11-30T21:14:28.276Z",
-  "contentHash": "sha256:02b9aaaac09702e8b18e2ea4e10df2c45d7bb27ec3d242c6a0030014512d29fe",
+  "lastUpdated": "2026-11-30T21:25:24.648Z",
+  "contentHash": "sha256:be1f597dce3976a84e5fb61eb9197f74c707be94afb5dd14df1327eaeefd9781",
   "resources": [
     {
       "id": "P-f0fd6bc70f",
@@ -431,6 +431,20 @@
       "citation": "PeaceEd Podcast (2024). Episode 10: Eco-peace and Reimagining Interconnected Peace Education. https://podcasters.spotify.com/pod/show/peace-ed-chat/episodes/Episode-10-Eco-peace-and-Reimagining-Interconnected-Peace-Education-e2o1cat",
       "link": "https://creators.spotify.com/pod/profile/peace-ed-chat/episodes/Episode-10-Eco-peace-and-Reimagining-Interconnected-Peace-Education-e2o1cat/a-abh3lqc",
       "photoUrl": "https://drive.google.com/open?id=1cxcLVdvlbjnLjZ8IgHU9rOnDbdBRPvXI"
+    },
+    {
+      "id": "P-5d4883a1de",
+      "org": "THRIvE",
+      "date": "2024-06-28",
+      "title": "Research on Embracing Happiness: Capturing Experiences of Happiness Curricula",
+      "type": "Talk / Conference slides",
+      "fields": [
+        "Social emotional learning"
+      ],
+      "description": "The fourth edition of the SELebrating Inclusion Summit (SIS 2024) revolving around the theme of ‘Building a Culture of Love, Care and Compassion’ through social emotional learning informed inclusive practices. The summit aimed to explore and promote the integration of Social-Emotional Learning (SEL) principles into inclusive practices, fostering a culture of love, care, and compassion in education settings. Dr. Seema Nath and Dr. Mansi Nanda presented findings from study on Happiness Curricula",
+      "citation": "Ummeed Child Development Center. (2024, June 28). SELebrating Inclusion Summit 2024 Day 1 [Video]. YouTube. https://www.youtube.com/watch?v=9O8E8o3kn_w&t=11557s",
+      "link": "https://youtu.be/9O8E8o3kn_w?t=11557",
+      "photoUrl": "https://drive.google.com/open?id=11JLX6PVWH79-klJsa_XrYBbXatycMaWQ"
     },
     {
       "id": "P-1371353be7",
@@ -948,10 +962,10 @@
     }
   ],
   "meta": {
-    "total": 69,
+    "total": 70,
     "counts": {
       "TIDE": 16,
-      "THRIvE": 53
+      "THRIvE": 54
     }
   }
 }
