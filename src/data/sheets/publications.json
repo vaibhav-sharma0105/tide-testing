@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "publications",
   "success": true,
-  "lastUpdated": "2026-11-30T21:03:51.065Z",
-  "contentHash": "sha256:f2f7509918f67461e1dc6020131a4d77a184cfcdde990bf2c6a228d47f6bc3ca",
+  "lastUpdated": "2026-11-30T21:14:28.276Z",
+  "contentHash": "sha256:02b9aaaac09702e8b18e2ea4e10df2c45d7bb27ec3d242c6a0030014512d29fe",
   "resources": [
     {
       "id": "P-f0fd6bc70f",
@@ -88,6 +88,20 @@
       "citation": "Nanda, M., Patel, J., Nath, S., Ravindranath, S., Khanna, M., Jha, M., & Bhatnagar, A. (2026). Happiness from the Lens of Children. White Falcon Publishing.",
       "link": "https://drive.google.com/file/d/1gw5v4Axah9yeg-jUQBMC24hRHw-Z3J3j/view?usp=share_link",
       "photoUrl": "https://drive.google.com/open?id=1LaMhu80Bi1L15t1Y0mwiT1--L0SAkbZZ"
+    },
+    {
+      "id": "P-250266aada",
+      "org": "THRIvE",
+      "date": "2026-09-30",
+      "title": "(De)constructing teacher agency: Contextual reflections from India",
+      "type": "Talk / Conference slides",
+      "fields": [
+        "Teacher agency, wellbeing, motivation, and professional development"
+      ],
+      "description": "Dr. Jwalin Patel presented at the symposium “(De)constructing teacher agency: Contextual reflections from studies in Kyrgyzstan, India, Tanzania, and Uganda,” sharing insights from our research on teacher agency in India alongside researchers working across Kyrgyzstan, Tanzania, and Uganda.",
+      "citation": "Patel, J., Diksha, M., Khanna, M., Nanda, M., Nath, S., Bhatt, S., Jha, M. (2026, September 3-5). (De)constructing teacher agency: Contextual reflections from India. [Panel discussion]. 2. British Association for International & Comparative Education, Glasgow, UK. https://osf.io/rdcz6/files/osfstorage/6a993a390ce93a75f3402983",
+      "link": "https://osf.io/rdcz6/files/osfstorage/6a993a390ce93a75f3402983",
+      "photoUrl": "https://drive.google.com/open?id=1NnPgN0c-UsvUMfac2G3T0TW55_0Ey2dU"
     },
     {
       "id": "P-6bdd242cfb",
@@ -934,10 +948,10 @@
     }
   ],
   "meta": {
-    "total": 68,
+    "total": 69,
     "counts": {
       "TIDE": 16,
-      "THRIvE": 52
+      "THRIvE": 53
     }
   }
 }
