@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "publications",
   "success": true,
-  "lastUpdated": "2026-11-30T21:34:01.343Z",
-  "contentHash": "sha256:14bcbf13427093b64a2eec291785b00b07fc9bfb8d5b1790e5ea91b597627125",
+  "lastUpdated": "2026-11-30T21:39:39.892Z",
+  "contentHash": "sha256:7d705a55b3f09c35372e27cba7c45629ce0e8516f95062880341021010e20fd5",
   "resources": [
     {
       "id": "P-f0fd6bc70f",
@@ -128,6 +128,20 @@
       "citation": "Aga Khan Foundation. (2026, September 17). Schools2030 Virtual Forum 2026: Part Four – Learning to Lead [Video]. YouTube. https://www.youtube.com/watch?v=VkjVhFEdsxo&t=4775s",
       "link": "https://youtu.be/VkjVhFEdsxo?t=4775",
       "photoUrl": "https://drive.google.com/open?id=1Lk26REUkdXEoCfMxa08Z3GZwooX_oafc"
+    },
+    {
+      "id": "P-0e93be4432",
+      "org": "THRIvE",
+      "date": "2026-09-03",
+      "title": "Education Through and For Social Justice: A Practice-Informed Contemplative and Holistic Approach",
+      "type": "Talk / Conference slides",
+      "fields": [
+        "Holistic Education"
+      ],
+      "description": "Poster presented at the BAICE Conference. Drawing on over 4.5 years of Design-Based Intervention Research, demonstrates how the programme evolved through iterative cycles, adding new adaptations to the program as the evidence emerged. It identifies six characteristics of transformative pedagogy that are used in the programme implementation to help children understand their relationships with themselves, others, and the wider world.",
+      "citation": "Bhatt, S., Patel, J., & Khanna, M. (2026, September 3-5). Education Through and For Social Justice: A Practice-Informed Contemplative and Holistic Approach [Poster presentation]. 14. British Association for International & Comparative Education, Glasgow, UK. https://osf.io/hbd8f/",
+      "link": "https://osf.io/hbd8f/",
+      "photoUrl": "https://drive.google.com/open?id=1kL4gfd2xdzVhGMoz6fWXsebT_UJ-U0Wb"
     },
     {
       "id": "P-c2acfb5024",
@@ -976,10 +990,10 @@
     }
   ],
   "meta": {
-    "total": 71,
+    "total": 72,
     "counts": {
       "TIDE": 16,
-      "THRIvE": 55
+      "THRIvE": 56
     }
   }
 }
