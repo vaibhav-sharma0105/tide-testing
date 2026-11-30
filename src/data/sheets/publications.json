@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "publications",
   "success": true,
-  "lastUpdated": "2026-11-30T21:25:24.648Z",
-  "contentHash": "sha256:be1f597dce3976a84e5fb61eb9197f74c707be94afb5dd14df1327eaeefd9781",
+  "lastUpdated": "2026-11-30T21:34:01.343Z",
+  "contentHash": "sha256:14bcbf13427093b64a2eec291785b00b07fc9bfb8d5b1790e5ea91b597627125",
   "resources": [
     {
       "id": "P-f0fd6bc70f",
@@ -142,6 +142,20 @@
       "citation": "Khanna, M., Patel, J., Nanda, M., & Nath, S. [TIDE Foundation]. (2026, August 22). Building Enabling Environments for Teachers [Video]. YouTube. https://www.youtube.com/watch?v=h7xb0plyWSw&t=3s",
       "link": "https://www.youtube.com/watch?v=h7xb0plyWSw",
       "photoUrl": "https://drive.google.com/open?id=172Yw2CbIcYcCgRkcmEu3bo_6BcoXLh-T"
+    },
+    {
+      "id": "P-d1365bdf7f",
+      "org": "THRIvE",
+      "date": "2026-08-20",
+      "title": "Small Practices, Big Shifts: Reimagining Social And Emotional Learning In Everyday Classroom Practice In India",
+      "type": "Talk / Conference slides",
+      "fields": [
+        "Social emotional learning"
+      ],
+      "description": "A poster presented at BAICE Conference, 2026 showing how everyday SEL practices create processes through which children can reflect, express themselves more, participate, and develop more trusting relationships.",
+      "citation": "Nanda, M., Patel J., Nath, S., & Ravindranath. S. (2026, September 3-5). Small Practices, Big Shifts: Reimagining Social And Emotional Learning In Everyday Classroom Practice In India [Poster presentation]. 13. British Association for International & Comparative Education, Glasgow, UK. https://osf.io/bwmzq/",
+      "link": "https://osf.io/bwmzq/overview",
+      "photoUrl": "https://drive.google.com/open?id=1YiJiSZGXFSXVYa9JOc94Nw5xepRKD7G7"
     },
     {
       "id": "P-93a9bb4045",
@@ -962,10 +976,10 @@
     }
   ],
   "meta": {
-    "total": 70,
+    "total": 71,
     "counts": {
       "TIDE": 16,
-      "THRIvE": 54
+      "THRIvE": 55
     }
   }
 }
