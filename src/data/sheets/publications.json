@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "publications",
   "success": true,
-  "lastUpdated": "2026-11-30T21:39:39.892Z",
-  "contentHash": "sha256:7d705a55b3f09c35372e27cba7c45629ce0e8516f95062880341021010e20fd5",
+  "lastUpdated": "2026-12-01T09:32:20.047Z",
+  "contentHash": "sha256:b5efddf40622304ccfe63899c8124b6ef2e4274bd7c5810e3a9e89927084ebba",
   "resources": [
     {
       "id": "P-f0fd6bc70f",
@@ -251,7 +251,7 @@
         "Social emotional learning"
       ],
       "description": "At the 15th Annual CESI Conference, we presented a landscaping study, “SEL in India: Understanding its Meaning, Process, and Scope,” based on in-depth conversations with leaders and practitioners across the country.",
-      "citation": "Nanda, M., Jha, M., Patel, J., & Nath, S. (under review). Social and Emotional Learning in India: A Landscaping Study of Meaning, Implementation, and Sustainability",
+      "citation": "Nanda, M., Jha, M., Patel, J., & Nath, S. Social and Emotional Learning in India: A Landscaping Study of Meaning, Implementation, and Sustainability. Comparative Education Society of India, 15th Annual Conference.",
       "link": "https://osf.io/ftw4q/files/osfstorage/69339899e029b7caed90e9e9",
       "photoUrl": "https://drive.google.com/open?id=1buE8ju9Lehe7IGoG_It5sj1RkPoD7Vv4"
     },
