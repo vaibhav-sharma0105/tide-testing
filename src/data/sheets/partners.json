@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "partners",
   "success": true,
-  "lastUpdated": "2026-12-01T07:16:43.881Z",
-  "contentHash": "sha256:fd5a3173bb2fa28f317bebdf6594cc4ff814914ff5e2d85acabc8995e5903f12",
+  "lastUpdated": "2026-12-01T07:21:41.547Z",
+  "contentHash": "sha256:c6599e5e08e6f03c543f51d74132e6877a679d01ced914a09f66fdb305996aed",
   "resources": [
     {
       "id": "PA-0ada61a0ef",
@@ -32,7 +32,7 @@
     {
       "id": "PA-0e14808e9d",
       "type": "Beneficiaries",
-      "priority": "High",
+      "priority": "Medium",
       "name": "ZED english medium",
       "website": null,
       "photoUrl": "https://drive.google.com/open?id=1wM3JEf68WMqhw0cyHBqa76Djb_6ehwsA"
@@ -40,7 +40,7 @@
     {
       "id": "PA-1cd5a05fea",
       "type": "Beneficiaries",
-      "priority": "Medium",
+      "priority": "Low",
       "name": "Adalaj Primary School",
       "website": null,
       "photoUrl": "https://drive.google.com/open?id=1CDqarED7NmS0kNWpqfGDk1nVhXRRvCy6"
@@ -64,7 +64,7 @@
     {
       "id": "PA-1f75ee7374",
       "type": "Beneficiaries",
-      "priority": "High",
+      "priority": "Medium",
       "name": "Memnagar Sarwajanik Vidhyalaya",
       "website": null,
       "photoUrl": "https://drive.google.com/open?id=1EtTb0LXDqfrQO4CowUDQdVBE7v1iZsa1"
@@ -112,7 +112,7 @@
     {
       "id": "PA-3e39850c0d",
       "type": "Beneficiaries",
-      "priority": "Medium",
+      "priority": "Low",
       "name": "Gibpura Primary School",
       "website": null,
       "photoUrl": "https://drive.google.com/open?id=1mQr4kzS_5pi9Y2Ed3sjJnc4LMuflVaXu"
@@ -363,7 +363,7 @@
       "priority": "Medium",
       "name": "Bluebell school",
       "website": null,
-      "photoUrl": null
+      "photoUrl": "https://drive.google.com/open?id=1EtTb0LXDqfrQO4CowUDQdVBE7v1iZsa1"
     },
     {
       "id": "PA-99c3223e44",
@@ -392,7 +392,7 @@
     {
       "id": "PA-337f5e613c",
       "type": "Beneficiaries",
-      "priority": "Medium",
+      "priority": "Low",
       "name": "Dantali Primary School",
       "website": null,
       "photoUrl": "https://drive.google.com/open?id=1DdfzoIzUA_1IXdDH3Owxav6_z7gf_JVT"
@@ -400,7 +400,7 @@
     {
       "id": "PA-388c606eef",
       "type": "Beneficiaries",
-      "priority": "High",
+      "priority": "Medium",
       "name": "Pratap Highschool",
       "website": null,
       "photoUrl": "https://drive.google.com/open?id=101cX80djKB5FTvQh6GuCTSKTHkKTnwg4"
@@ -512,7 +512,7 @@
     {
       "id": "PA-7695a68a4c",
       "type": "Beneficiaries",
-      "priority": "Medium",
+      "priority": "Low",
       "name": "Jaspur Primary School",
       "website": null,
       "photoUrl": "https://drive.google.com/open?id=1rzksAM8yDG5xwwcar0Vz7MRn_DCrJfA6"
@@ -560,7 +560,7 @@
     {
       "id": "PA-3835568ce3",
       "type": "Beneficiaries",
-      "priority": "High",
+      "priority": "Medium",
       "name": "Saraswati School",
       "website": null,
       "photoUrl": "https://drive.google.com/open?id=1YMAE1PNmOPtz6HIJQz7L4RiiXjoM1Iaw"
@@ -616,7 +616,7 @@
     {
       "id": "PA-a0fd705650",
       "type": "Beneficiaries",
-      "priority": "Medium",
+      "priority": "Low",
       "name": "Shela Primary School",
       "website": null,
       "photoUrl": "https://drive.google.com/open?id=1YZSiIaIMZzpjDcPRyWkr91TyjMsDYhML"
@@ -688,7 +688,7 @@
     {
       "id": "PA-b9e1b3085d",
       "type": "Beneficiaries",
-      "priority": "High",
+      "priority": "Medium",
       "name": "SMT AAS Primary School",
       "website": null,
       "photoUrl": "https://drive.google.com/open?id=13j6kySGGO2TfAZq-OrMAteGGPKWISPGt"
@@ -752,7 +752,7 @@
     {
       "id": "PA-c6376960e7",
       "type": "Beneficiaries",
-      "priority": "High",
+      "priority": "Medium",
       "name": "Vidya Sagar School",
       "website": null,
       "photoUrl": "https://drive.google.com/open?id=1vjaKWBshnL7QHJuAvcVFKo0hSGxeK35z"
