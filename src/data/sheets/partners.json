@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "partners",
   "success": true,
-  "lastUpdated": "2026-12-01T05:32:43.119Z",
-  "contentHash": "sha256:bd80b8172a0544daa0c690b8f647b135a6c46df4ff9b80ee2ac92cc40d0efd84",
+  "lastUpdated": "2026-12-01T07:16:43.881Z",
+  "contentHash": "sha256:fd5a3173bb2fa28f317bebdf6594cc4ff814914ff5e2d85acabc8995e5903f12",
   "resources": [
     {
       "id": "PA-0ada61a0ef",
@@ -362,8 +362,8 @@
       "type": "Beneficiaries",
       "priority": "Medium",
       "name": "Bluebell school",
-      "website": "https://www.bluebellsinternational.com/",
-      "photoUrl": "https://drive.google.com/open?id=1TsKS3kEzdk5bPDHG58OFlMCuHj6HC72l"
+      "website": null,
+      "photoUrl": null
     },
     {
       "id": "PA-99c3223e44",
