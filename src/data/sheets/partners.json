@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "partners",
   "success": true,
-  "lastUpdated": "2026-11-28T16:41:46.447Z",
-  "contentHash": "sha256:f8e47b6a3b2434a42c9d8cdd81b746e79a7096727a487246a4a95041ef550f7e",
+  "lastUpdated": "2026-12-01T05:32:43.119Z",
+  "contentHash": "sha256:bd80b8172a0544daa0c690b8f647b135a6c46df4ff9b80ee2ac92cc40d0efd84",
   "resources": [
     {
       "id": "PA-0ada61a0ef",
@@ -360,7 +360,7 @@
     {
       "id": "PA-99bf946b53",
       "type": "Beneficiaries",
-      "priority": "High",
+      "priority": "Medium",
       "name": "Bluebell school",
       "website": "https://www.bluebellsinternational.com/",
       "photoUrl": "https://drive.google.com/open?id=1TsKS3kEzdk5bPDHG58OFlMCuHj6HC72l"
@@ -680,7 +680,7 @@
     {
       "id": "PA-b6d915f969",
       "type": "Beneficiaries",
-      "priority": "High",
+      "priority": "Medium",
       "name": "Vandana School",
       "website": "https://www.vandanainternationalschool.in/",
       "photoUrl": "https://drive.google.com/open?id=1SLWN_yCjs_L-meHcBDX58eWZvYqVwQns"
