@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "publications",
   "success": true,
-  "lastUpdated": "2026-12-01T09:48:28.224Z",
-  "contentHash": "sha256:4d6c4510e374271603b1773067a5e054f1f6adf7396b094a43f1244ac1202e1e",
+  "lastUpdated": "2026-12-03T09:07:27.427Z",
+  "contentHash": "sha256:f7d445656e7579af63b6bb61dc98d472a044c800876d80894e45bbca02c5e21e",
   "resources": [
     {
       "id": "P-f0fd6bc70f",
@@ -32,6 +32,20 @@
       "citation": "Khanna, M., Bhatt, S., Diksha, M., & Jha, M.(2026, November 21). Bounded freedom: Teacher agency, contested narratives, and an enabling environment in government schools in Bihar, India. 16th Annual International Conference of the Comparative Education Society of India, Aligarh Muslim University, Aligarh, India. https://docs.google.com/presentation/d/1JNWBMbynq6WQw-i79_EHbH_HK4K86a_Y/edit?usp=share_link&ouid=113633189525719312323&rtpof=true&sd=true",
       "link": "https://drive.google.com/file/d/1lS9z57lkVhDPtV2VeLy-b-_Hf1ebMw-K/view?usp=sharing",
       "photoUrl": "https://drive.google.com/open?id=1Oh0r0OmKH5HmsFJTxMbIuERdSz9GYEKp"
+    },
+    {
+      "id": "P-53dea0d918",
+      "org": "THRIvE",
+      "date": "2026-11-21",
+      "title": "A Multi-dimensional Framework for the Usage of Teacher Agency",
+      "type": "Talk / Conference slides",
+      "fields": [
+        "Teacher agency, wellbeing, motivation, and professional development"
+      ],
+      "description": "This study examines how teacher agency is configured across government primary schools in Bihar, India, moving beyond treating agency as a fixed quantity to map how it operates across domains, levels, and forms of usage. Drawing on interviews across seven schools and four districts, the researchers introduce a multi-dimensional framework alongside three forms of agency latency. Findings highlight bounded freedom, often concentrated in instruction or shaped by leadership and structural constraints, and point to practical shifts in school leadership, administrative load, and collective support.",
+      "citation": "Diksha, M., Jha, M., Nath, S., Patel, J., & Nanda, M. (2026). A multi-dimensional framework for the usage of teacher agency: Evidence from government primary schools in Bihar, India [Presentation slides]. THRIVE Research Centre.",
+      "link": "https://drive.google.com/file/d/1-THSTb3m0M_jaAO3dRPQP05B6d_u7x7F/view?usp=sharing",
+      "photoUrl": "https://drive.google.com/open?id=1DJQ1dQnd7ucCDbBokiNYD7-MPVDfftwf"
     },
     {
       "id": "P-68f72d0398",
@@ -990,10 +1004,10 @@
     }
   ],
   "meta": {
-    "total": 72,
+    "total": 73,
     "counts": {
       "TIDE": 16,
-      "THRIvE": 56
+      "THRIvE": 57
     }
   }
 }
