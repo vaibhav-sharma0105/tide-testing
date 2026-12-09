@@ -7,27 +7,31 @@ Foundation Google account. Script: `apps-script/partners/Code.gs`. Sync: `script
 Structure below was read from the Sheet's header row on 2026-11-21 (one tab, "Form Responses 1", A1:H114,
 113 filled rows). The page rules come from the stakeholder's brief and the owner's answers (2026-11-21).
 
-## Which tab is read
+## Fixed names: the tab and the columns (agreed with the TIDE team, 2026-12-09)
 
-The first tab whose header row contains **"Type of partner"** (today: "Form Responses 1"). Other tabs are
-ignored, so notes or helper tabs are safe.
+The website reads **one tab, named exactly `Form Responses 1`** (capital R, as the Sheet has it), and the
+**columns named exactly as below**. Only upper/lower case and extra spaces are ignored. **Every column in
+the table must exist.** If the tab or any of these columns is renamed, deleted or appears twice, the update
+**stops**: the website keeps its last good copy, and a GitHub issue names exactly which tab or column is
+wrong. Rename it back and the next update works.
 
-## Columns
+What you **can** do safely: move columns, add new columns (they are ignored), and add other tabs (ignored).
 
-Columns are found by **header text** (start of the header, case-insensitive), not by letter, so moving
-or inserting columns is safe. Renaming a *required* header makes the sync fail loudly and publish nothing.
-
-| Col (today) | Header | Used for | Public? |
+| Col (2026-12-09) | Column name (exact) | Used for | Public? |
 |---|---|---|---|
-| A | Timestamp | turned into the anonymous id (`PA-` + 10 hex characters); never published | no |
-| B | Type of partner **(required header)** | the section (slider) the partner appears in | yes (`type`) |
-| C | Priority **(required header)** | order inside a section: Extremely high → High → Medium → Low | yes (`priority`) |
-| D | Name of the partner **(required header)** | the name under the logo | yes (`name`) |
-| E | Website (if available) | the name links here when there is a web link | yes (`website`) |
-| F | Logo **(required header)** | the logo (Drive upload → self-hosted WebP) | yes |
-| G | Column 2 | **never read** (empty on 2026-11-21) | no |
-| H | Notes for Jwalin- to remove? | **never read** — internal notes (owner decision, 2026-11-21: ignore) | no |
-| (optional) | Hide from website | a row with **Yes** here is not published | — |
+| A | `Timestamp` | turned into the anonymous id (`PA-` + 10 hex characters); never published | no |
+| B | `Type of partner` | the section (slider) the partner appears in | yes (`type`) |
+| C | `Priority` | order inside a section: Extremely high → High → Medium → Low | yes (`priority`) |
+| D | `Name of the partner` | the name under the logo | yes (`name`) |
+| E | `Website (if available)` | the name links here when there is a web link | yes (`website`) |
+| F | `Logo` | the logo (Drive upload → self-hosted WebP) | yes |
+| G | Column 2 | **not in the list: never read** | no |
+| H | Notes for Jwalin- to remove? | **not in the list: never read** — internal notes (owner decision, 2026-11-21: ignore) | no |
+
+> The list lives in `apps-script/partners/Code.gs` (`TAB_NAME`, `COLUMNS`). To change a name on purpose:
+> change it in the Sheet/Form **and** in Code.gs (paste + deploy a new version) **and** here, at the same
+> time. Before 2026-12-09 (script v1) columns were matched by the start of their text and the tab by its
+> "Type of partner" column.
 
 Note: the stakeholder brief named **C** as the name and **D** as the priority; the Sheet has them the other
 way round (C = Priority, D = Name). The script uses the headers, so this does not matter.
@@ -41,12 +45,11 @@ Owner decision (2026-11-21): no approval column — the rows come straight from 
 published when:
 
 1. it has a **Type of partner**, and
-2. it has a **Name of the partner**, and
-3. it is not marked **Yes** in an optional "Hide from website" column.
+2. it has a **Name of the partner**.
 
 So **every Form submission goes live** at the next sync (within minutes), and anyone who has the Form link can
-put a partner on the website. To take one down without deleting the response, add a column headed
-`Hide from website` and type `Yes` in that row. Deleting the row also works.
+put a partner on the website. To take one down, delete the row (or clear its type or name). (A "Hide from
+website" column was supported until 2026-12-09; the owner removed it — the Sheet never had one.)
 
 ## Type of partner → sections
 

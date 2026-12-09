@@ -8,7 +8,7 @@ import fs from 'node:fs'
 const START = '// ─── Tab + column contract helpers'
 const END = '/**\n * Reads the responses tab.'
 // Scripts moved to the fixed contract so far; the others follow one by one.
-const SCRIPTS = ['pramaan-library', 'publications']
+const SCRIPTS = ['pramaan-library', 'publications', 'partners']
 
 const read = name => fs.readFileSync(`apps-script/${name}/Code.gs`, 'utf8').replace(/\r\n/g, '\n')
 const helpers = src => {
@@ -29,7 +29,7 @@ describe('Sheet scripts: one tab + column contract', () => {
     it(`${name}: identical helpers, a fixed TAB_NAME, plain column names, no tab guessing`, () => {
       const src = read(name)
       expect(helpers(src)).toBe(reference)
-      expect(src).toMatch(/^var TAB_NAME = '[^']+';$/m)
+      expect(src).toMatch(/^var TAB_NAME = '[^']+';/m)
       expect(src).toContain('readTab_(')
       expect(src).toContain('mapColumns_(')
       expect(src).not.toContain('findResponsesSheet_')

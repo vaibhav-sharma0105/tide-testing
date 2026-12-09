@@ -8,7 +8,8 @@ const CODE = readCodeGs('apps-script/partners/Code.gs')
 const T0 = Date.parse('2026-11-21T10:00:00.000Z')
 const MIN = 60_000
 
-// The real header row of "Form Responses 1" (A–H), as read from the Sheet on 2026-11-21.
+// The real header row of "Form Responses 1" (A–H), as read from the Sheet on 2026-11-21 and again in the
+// owner's export of 2026-12-09 — the column names agreed as fixed with the TIDE team that day.
 const HEADER = [
   'Timestamp', 'Type of partner', 'Priority', 'Name of the partner', 'Website (if available)', 'Logo',
   'Column 2', 'Notes for Jwalin- to remove?',
@@ -22,10 +23,10 @@ function partner(o = {}) {
   ]
 }
 
-function makeEnv(rows) {
+function makeEnv(rows, { header = HEADER } = {}) {
   return makeAppsScriptEnv({
     code: CODE, now: T0, spreadsheetName: 'TIDE/THRIvE Partners (Responses)',
-    sheets: { 'Form Responses 1': [HEADER, ...rows], Notes: [['Anything'], ['else']] },
+    sheets: { 'Form Responses 1': [header, ...rows], Notes: [['Anything'], ['else']] },
   })
 }
 
@@ -51,12 +52,51 @@ describe('Partners Apps Script — privacy', () => {
     expect(exportWith(env).stats.rows).toBe(1)
   })
 
-  it('fails loudly (publishes nothing) when a required header is renamed', () => {
+  it('fails loudly (publishes nothing) when a column is renamed, naming it', () => {
     const env = makeEnv([partner()])
     env.sheets['Form Responses 1'][0] = HEADER.map(h => h === 'Name of the partner' ? 'Organisation' : h)
     const out = exportWith(env)
     expect(out.success).toBe(false)
-    expect(out.error).toMatch(/name/)
+    expect(out.error).toContain('"Name of the partner"')
+  })
+})
+
+describe('Partners Apps Script — fixed tab and column names (agreed 2026-12-09)', () => {
+  it('stops when the tab is renamed, naming the tabs it found', () => {
+    const env = makeEnv([partner()])
+    env.sheets['Form responses 1'] = env.sheets['Form Responses 1']
+    delete env.sheets['Form Responses 1']
+    const out = exportWith(env)
+    expect(out.success).toBe(false)
+    expect(out.error).toContain('Tab "Form Responses 1" not found')
+    expect(out.error).toContain('"Form responses 1"')
+  })
+
+  it('stops when ANY agreed column is missing — the optional Website too — naming each', () => {
+    const out = exportWith(makeEnv([partner()], { header: HEADER.map(h => (h === 'Website (if available)' ? 'Website' : h)) }))
+    expect(out.success).toBe(false)
+    expect(out.error).toContain('"Website (if available)"')
+  })
+
+  it('stops when an agreed column appears twice', () => {
+    const out = exportWith(makeEnv([[...partner(), 'x']], { header: [...HEADER, 'Logo'] }))
+    expect(out.error).toMatch(/more than once: "Logo"/)
+  })
+
+  it('no longer has a "Hide from website" column (removed 2026-12-09): a column with that name is ignored', () => {
+    const out = exportWith(makeEnv([[...partner({ name: 'Kept' }), 'Yes']], { header: [...HEADER, 'Hide from website'] }))
+    expect(out.resources.map(r => r.name)).toEqual(['Kept'])
+  })
+
+  it('gives the same result whatever the column order (moved and added columns are fine)', () => {
+    const rows = [partner(), partner({ ts: '', name: 'Typed in' }), partner({ type: '' }), partner({ website: 'www.example.com' })]
+    const base = exportWith(makeEnv(rows))
+    const order = HEADER.map((_, i) => i).reverse()
+    const shuffle = r => { const out = order.map(i => r[i]); out.splice(3, 0, 'extra'); return out }
+    const moved = exportWith(makeEnv(rows.map(shuffle), { header: shuffle(HEADER).map((h, i) => (i === 3 ? 'A new question' : h)) }))
+    expect(moved.success).toBe(true)
+    expect(moved.resources).toEqual(base.resources)
+    expect(moved.stats).toEqual(base.stats)
   })
 })
 
@@ -69,19 +109,13 @@ describe('Partners Apps Script — which rows and which columns', () => {
     expect(exportWith(env).photos.map(p => p.fileId)).toEqual(['logoFile00001'])
   })
 
-  it('publishes rows with a type and a name, and honours "Hide from website"', () => {
+  it('publishes rows with a type and a name', () => {
     const env = makeEnv([partner(), partner({ type: '' }), partner({ name: '' }), partner({ logo: '' })])
     const out = exportWith(env)
     expect(out.resources).toHaveLength(2)
     expect(out.stats).toMatchObject({ rows: 4, published: 2, noType: 1, noName: 1, noLogo: 1 })
     expect(out.problems.map(p => p.kind).sort()).toEqual(['missing-name', 'missing-type'])
 
-    const hidden = makeEnv([partner(), partner({ name: 'Hidden one' })])
-    hidden.sheets['Form Responses 1'][0] = [...HEADER, 'Hide from website']
-    hidden.sheets['Form Responses 1'][2].push('Yes')
-    const out2 = exportWith(hidden)
-    expect(out2.resources.map(r => r.name)).toEqual(['Example Foundation'])
-    expect(out2.stats.hidden).toBe(1)
   })
 
   it('keeps only a web link for the website, completing www.…', () => {

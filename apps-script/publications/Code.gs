@@ -534,7 +534,7 @@ function showStatus() {
     'Publications Apps Script v' + SCRIPT_VERSION,
     'SYNC_TOKEN: ' + has('SYNC_TOKEN') + '   GITHUB_PAT: ' + has('GITHUB_PAT') + '   GITHUB_REPO: ' + (p.getProperty('GITHUB_REPO') || 'MISSING'),
     'GITHUB_WORKFLOW: ' + (p.getProperty('GITHUB_WORKFLOW') || 'sync-publications.yml (default)') + '   ALERT_EMAIL: ' + has('ALERT_EMAIL'),
-    'Sheet: ' + getSpreadsheet_().getName(),
+    'Sheet: ' + getSpreadsheet_().getName() + '   tab: "' + TAB_NAME + '"',
     'Rows: ' + counts,
     'Token expires: ' + (p.getProperty('PAT_EXPIRES_AT') || 'unknown until the first successful update'),
     'Last update request: ' + (p.getProperty('LAST_DISPATCH_STATUS') || 'none yet'),

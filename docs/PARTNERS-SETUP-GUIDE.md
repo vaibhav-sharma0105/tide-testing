@@ -18,9 +18,13 @@ whenever something goes wrong. Nothing fails silently.
 > within minutes. **Anyone who has the Form link can put a partner on the website**, so share the Form
 > link only with people you trust.
 >
-> **To take a row off the website without deleting it:** add a column to the Sheet with the header
-> `Hide from website`, and type `Yes` in that row. The row disappears at the next update. Deleting the
-> row also works. (The column is optional; until you add it, nothing is hidden.)
+> **To take a row off the website:** delete the row (or clear its type or name). It disappears at the
+> next update.
+>
+> **Don't rename the tab or the columns.** The tab must stay `Form Responses 1` and every column name
+> listed in `docs/PARTNERS-SHEET-SCHEMA.md` ("Fixed names") must stay as it is (agreed with the TIDE
+> team, 2026-12-09). A renamed one stops the updates until it is renamed back; the website keeps its
+> last good copy meanwhile.
 
 ## How it works (one picture)
 
@@ -150,7 +154,7 @@ submit) and `tick` (every 5 minutes).
 Then, for each trigger: pencil → **Failure notification settings → Notify me immediately → Save**.
 
 > **Fewer rows "would be published" than you expected?** The same line says why: rows without a type,
-> rows without a name, rows marked "Hide from website".
+> rows without a name.
 
 ## Step 8: First update
 
@@ -204,12 +208,11 @@ starts by itself. When it and the deploy are green, the partner has moved in its
 
 | What you see | Fix |
 |---|---|
-| Error "Required column(s) not found in the header row: …" | One of the four required questions was renamed: **Type of partner**, **Priority**, **Name of the partner**, **Logo**. Restore the start of its header, or ask the developer to update `COLUMNS` in `Code.gs` |
-| Error "No tab has the "Type of partner" header" | The Type of partner question was renamed or its column deleted. Restore the header |
-| A partner is missing from the page | Does the row have a type and a name? Is it marked `Yes` under "Hide from website"? Does another row have the same Timestamp? The "needs attention" issue lists the reason |
+| Error `Tab "Form Responses 1": column(s) not found: "…"` (or `appearing more than once`) | A column was renamed, deleted or duplicated. The message names it: rename it back to exactly that text (the list: `docs/PARTNERS-SHEET-SCHEMA.md`, "Fixed names") |
+| Error `Tab "Form Responses 1" not found (tabs in this Sheet: …)` | The tab was renamed. Rename it back to exactly `Form Responses 1` |
+| A partner is missing from the page | Does the row have a type and a name? Does another row have the same Timestamp? The "needs attention" issue lists the reason |
 | A new, unexpected section appeared | Each different "Type of partner" value is its own section; a typo makes a new one. Fix the value in the Sheet |
 | A partner is in the wrong place in its slider | Order is Extremely high → High → Medium → Low, then A→Z. A misspelled priority (e.g. "Mediun") goes last and is listed in the "needs attention" issue |
-| A row you hid is still showing | The column header must start with `Hide from website`, and the cell must start with `Yes`. Wait for the next update |
 | A logo is missing (the name is shown in its place) | Does the logo link open for the account that runs the script? The "needs attention" issue names the row if Drive refused. A logo uploaded as an image that says "No logo available" is shown as that image — leave the Logo answer empty instead |
 | The name is not a link | The Website cell has no web link. It must start with `http://` or `https://` (a link typed as `www.…` is completed automatically) |
 | An edited Form response downloads its logo again | Normal: editing a response changes its Timestamp, which gives the row a new id |

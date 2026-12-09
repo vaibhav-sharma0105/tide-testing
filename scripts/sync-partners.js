@@ -38,7 +38,7 @@ const TOKEN = process.env.PARTNERS_SYNC_TOKEN
 const ALLOW_LARGE_CHANGE = process.env.ALLOW_LARGE_CHANGE === 'true'
 const REPORT_PATH = process.env.SYNC_REPORT_PATH || path.join(os.tmpdir(), 'partners-sync-report.md')
 
-const MIN_SCRIPT_VERSION = 1
+const MIN_SCRIPT_VERSION = 2 // v2: fixed tab + column names (2026-12-09)
 const PAT_WARN_DAYS = 21
 const SLOW_EXPORT_MS = 120_000
 
@@ -114,7 +114,7 @@ async function main() {
     codeGsPath: 'apps-script/partners/Code.gs', slowExportMs: SLOW_EXPORT_MS, report,
   })
   const s = res.stats ?? {}
-  report.notes.push(`Sheet: ${s.rows ?? '?'} filled rows → ${s.published ?? '?'} published (${s.noLogo ?? '?'} without a logo link); not published: ${s.noType ?? '?'} without a type, ${s.noName ?? '?'} without a name, ${s.hidden ?? '?'} marked "Hide from website"; ${s.idFromContent ?? 0} typed in without a Timestamp (id made from type + name).`)
+  report.notes.push(`Sheet: ${s.rows ?? '?'} filled rows → ${s.published ?? '?'} published (${s.noLogo ?? '?'} without a logo link); not published: ${s.noType ?? '?'} without a type, ${s.noName ?? '?'} without a name; ${s.idFromContent ?? 0} typed in without a Timestamp (id made from type + name).`)
   notePatExpiry(report, res.health, PAT_WARN_DAYS)
 
   const previous = await readJson(SNAPSHOT_PATH, null)

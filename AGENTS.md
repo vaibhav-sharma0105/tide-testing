@@ -120,7 +120,7 @@ Live since 2026-11-20 (first sync commit `f524770`); the snapshot and photo mani
 ```
 Google Sheet "TIDE/THRIvE Partners (Responses)" (Google Form responses; columns "Column 2" / "Notes for …" are internal)
     ↓  apps-script/partners/Code.gs — token-gated export/fetchImage only; rows with a Type of partner and a Name;
-    ↓  reads only Type, Priority, Name, Website, Logo (+ Timestamp → anonymous id PA-<10 hex>); optional "Hide from website"
+    ↓  reads only Type, Priority, Name, Website, Logo (+ Timestamp → anonymous id PA-<10 hex>); fixed tab + column names (v2)
 .github/workflows/sync-partners.yml → scripts/sync-partners.js (+ scripts/lib/partners-snapshot.js, snapshot-core.js, sync-runner.js)
     ↓  logos: scripts/lib/partners-images.js (trim margins, transparency kept, never cropped, ≤ 400×400 WebP + pixel size in the manifest)
     ↓  commits src/data/sheets/partners.json + src/data/partners-photos.json + public/assets/images/partners/
@@ -1087,14 +1087,15 @@ Snapshot: `{ schemaVersion: 1, section: "publications", success, lastUpdated, co
 
 ### Partners (third Sheet integration)
 
-Same snapshot mode as Publications. **Sync not connected yet:** until the owner's setup (`docs/PARTNERS-SETUP-GUIDE.md`) a **static preview** is published (owner decision, 2026-11-23): 113 partners and 112 logos built locally from the Sheet's public export, with manifest `fileId: "preview"`. The sync workflow's setup check treats a manifest whose every entry is `"preview"` as not yet published, so without secrets it skips with a notice (no alert). The preview's ids come from the CSV Timestamp text, the Apps Script's from the Timestamp date (`toISOString()`), so they differ: the **first real sync must be run once with `allow_large_change`** (the setup guide, Step 8). Apart from this decision, never commit partners data made locally.
+Same snapshot mode as Publications. **Live via the sync since 2026-11-28** (first sync commits `da431c4`, `210fe9f`; on 2026-12-09 the manifest has no `"preview"` entries left and the scheduled syncs succeed). Before that a static preview (manifest `fileId: "preview"`, owner decision 2026-11-23) was published; the setup check still treats an all-`"preview"` manifest as not yet published. Never commit partners data made locally.
 
 ```
 Google Sheet "TIDE/THRIvE Partners (Responses)" (one tab "Form Responses 1"; 113 rows on 2026-11-21)
-  → apps-script/partners/Code.gs v1 — token-gated export/fetchImage only. COLUMNS (by header text): Timestamp,
-    Type of partner*, Priority*, Name of the partner*, Website, Logo*, Hide from website (* = required header).
+  → apps-script/partners/Code.gs v2 — token-gated export/fetchImage only. Tab "Form Responses 1" + COLUMNS by exact
+    name (readTab_/mapColumns_, all required, 2026-12-09): Timestamp, Type of partner, Priority, Name of the partner,
+    Website (if available), Logo.
     "Column 2" and "Notes for Jwalin- to remove?" are never read; a line with only those filled is not a row.
-    Publishes a row with a type and a name unless "Hide from website" = Yes. id = "PA-" + 10 hex of SHA-256 of the
+    Publishes a row with a type and a name ("Hide from website" removed 2026-12-09). id = "PA-" + 10 hex of SHA-256 of the
     Timestamp (or of type + name for a row without one). fetchImage: PNG/JPEG/WebP/GIF ≤ 8 MB as the original
     file (transparency), else Drive's thumbnail renderer. Heartbeat 06:00 UTC.
   → .github/workflows/sync-partners.yml (every 6 h at :07; group partners-sync) → scripts/sync-partners.js (npm run content:sync-partners)
@@ -1439,11 +1440,11 @@ npm run test:ui        # Vitest UI
 | `scripts/snapshotCore.test.js` | 18 | shared sync rules: hash, photo plan (never deletes on a Drive failure), deletion cap, helpers (both Drive-link readers, `photoFileBase`, `cleanString` vs `cleanStringCollapseSpaces`, `planListPhotos`) |
 | `scripts/syncRunner.test.js` | 6 | shared sync plumbing (`sync-runner.js`): token redaction, delete guard, `.env.development` loader (prefix only, never overrides), report texts, `readJson` fallback |
 | `scripts/libraryAppsScript.test.js` | 20 | the Resource Centre Apps Script in a simulated Google environment (sandbox + fake Google services: `src/test/scripts/helpers/fakeAppsScript.js`, shared with the Publications test); fixed tab + column names, column order |
-| `scripts/sheetContract.test.js` | 5 | every Sheet script moved to the fixed tab + column contract has the identical `readTab_` / `mapColumns_` helper block, a `TAB_NAME`, and no tab guessing or start-of-text column regexes (list grows sheet by sheet) |
+| `scripts/sheetContract.test.js` | 6 | every Sheet script moved to the fixed tab + column contract has the identical `readTab_` / `mapColumns_` helper block, a `TAB_NAME`, and no tab guessing or start-of-text column regexes (list grows sheet by sheet) |
 | `scripts/publicationsSnapshot.test.js` | 13 | Publications sync rules (Field of Work splitting, allowlist, email scrub, org spelling, links/dates, `www.`/`doi.org` completion, `possible-duplicate`, order, per-page limits, photo plan) |
 | `scripts/publicationsImages.test.js` | 6 | thumbnail rendering (`publications-images.js`): trims black bars, TIDE cover kept whole, tall THRIvE image cropped to exactly 3:4, 16:10 slide kept in its shape, wide logo strip cropped to 16:9, an all-border image left unchanged, non-image bytes throw |
 | `scripts/publicationsAppsScript.test.js` | 18 | the Publications Apps Script in a simulated Google environment (no public listing, never outputs email/Timestamp, publish gate, fixed tab + column names, column order, link completion, ids incl. rows without a Timestamp, triggers, dispatch) |
-| `scripts/partnersAppsScript.test.js` | 15 | the Partners Apps Script in a simulated Google environment (no public listing, notes columns and Timestamp never output, a notes-only line is not a row, columns by header, publish gate + "Hide from website", website links, ids, Drive errors, fetchImage: unknown id refused, PNG sent as the original, SVG not sent as-is; triggers, dispatch) |
+| `scripts/partnersAppsScript.test.js` | 20 | the Partners Apps Script in a simulated Google environment (no public listing, notes columns and Timestamp never output, a notes-only line is not a row, fixed tab + column names, column order, publish gate, website links, ids, Drive errors, fetchImage: unknown id refused, PNG sent as the original, SVG not sent as-is; triggers, dispatch) |
 | `scripts/partnersSnapshot.test.js` | 15 | Partners sync rules (priority matching, allowlist, email scrub, skipped rows, unknown priority reported, links, missing logo, name-is-link, duplicates per section, order, removal limits, logo plan, shared-logo placeholders) |
 | `scripts/partnersImages.test.js` | 4 | logo rendering: margin trimmed + whole fit, transparency kept, small logo not enlarged, non-image bytes throw |
 | `pages/ourPartners.test.jsx` | 10 | `partnerFilters` (priority rank, grouping + order, search, tiers, domains, initials) and the page (hero figures, tabs + one marked, sections + counts + website links with domain, rows start paused, `?search=` → one grid with section captions, typed search → URL → no-match → clear, invitation band, empty state) |

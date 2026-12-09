@@ -1,5 +1,5 @@
 /**
- * TIDE / THRIvE Partners — Google Apps Script, version 1.
+ * TIDE / THRIvE Partners — Google Apps Script, version 2.
  *
  * THIS FILE IS THE SOURCE OF TRUTH. It belongs to the Sheet
  * "TIDE/THRIvE Partners (Responses)" (the responses of the partners Google Form).
@@ -10,8 +10,8 @@
  * public listing at all — every action needs the SYNC_TOKEN.
  *
  * Which rows are published (owner decision, 2026-11-21): every response with a "Type of partner"
- * and a "Name of the partner". To take a row off the website without deleting the response, add a
- * column headed "Hide from website" and type Yes in it.
+ * and a "Name of the partner". To take a row off the website, delete the row or clear its type or
+ * name (the "Hide from website" column was removed — owner decision 2026-12-09).
  *
  * What it does
  *  - doGet (Web App, "Execute as: Me", "Who has access: Anyone" — the token is the lock):
@@ -38,7 +38,8 @@
  */
 
 // ─── Configuration ───────────────────────────────────────────────────────────
-var SCRIPT_VERSION = 1;          // the sync refuses to run against an older version
+var SCRIPT_VERSION = 2;          // the sync refuses to run against an older version
+                                 // v2 (2026-12-09): exact tab name + exact column names, all required
 var SCHEMA_VERSION = 1;
 
 var DEBOUNCE_MS = 2 * 60 * 1000;  // quiet time after the last edit before the final update
@@ -53,19 +54,23 @@ var PHOTO_CACHE_S = 1800;
 var ORIGINAL_MAX_BYTES = 8 * 1024 * 1024;
 var ORIGINAL_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
 
-// Columns are found by their header TEXT (case-insensitive, start of the header), never by
-// letter, so inserting or moving a column is safe. If a REQUIRED header can't be found, export
-// fails loudly and nothing is published. Columns not listed here are never read.
+// ─── The Sheet contract: tab name and column names ───────────────────────────
+// Agreed with the TIDE team (2026-12-09): the tab and the column names below are FIXED. They are
+// matched exactly — only upper/lower case and extra spaces are ignored — and EVERY one must exist,
+// so a renamed tab or question stops the export with a message naming it (the website keeps its
+// last good copy and a GitHub issue is opened) instead of quietly blanking a field on the site.
+// Columns may be moved or added freely; columns not listed here are never read ("Column 2" and
+// "Notes for Jwalin- to remove?" are deliberately absent).
+// The same list: docs/PARTNERS-SHEET-SCHEMA.md. Change both together.
+var TAB_NAME = 'Form Responses 1';   // capital R, as the Sheet has it (the other Sheets: "Form responses 1")
 var COLUMNS = {
-  timestamp: { re: /^timestamp$/i },  // used ONLY to make an anonymous id; never output
-  type:      { re: /^type of partner/i, required: true },
-  priority:  { re: /^priority/i, required: true },
-  name:      { re: /^name of the partner/i, required: true },
-  website:   { re: /^website/i },
-  logo:      { re: /^logo/i, required: true },
-  hide:      { re: /^hide from (the )?website/i },
+  timestamp: 'Timestamp',   // used ONLY to make an anonymous id; never output
+  type:      'Type of partner',
+  priority:  'Priority',
+  name:      'Name of the partner',
+  website:   'Website (if available)',
+  logo:      'Logo',
 };
-var YES = /^\s*yes\b/i;
 
 function props_() { return PropertiesService.getScriptProperties(); }
 
@@ -198,58 +203,73 @@ function getSpreadsheet_() {
 }
 
 /** The responses tab is the one whose header row has the "Type of partner" question. */
-function findResponsesSheet_(ss) {
-  var sheets = ss.getSheets();
-  for (var i = 0; i < sheets.length; i++) {
-    var values = sheets[i].getDataRange().getValues();
-    if (!values.length) continue;
-    var headers = values[0].map(function (h) { return h ? String(h).trim() : ''; });
-    if (headers.some(function (h) { return COLUMNS.type.re.test(h); })) return { name: sheets[i].getName(), values: values };
+// ─── Tab + column contract helpers (identical in every site Sheet script; a test compares them) ──
+function normHeader_(h) { return String(h === null || h === undefined ? '' : h).replace(/\s+/g, ' ').trim().toLowerCase(); }
+
+/** The rows of the tab named exactly `name` (case and spaces as typed). Throws, listing the tabs, if absent. */
+function readTab_(ss, name) {
+  var sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    var tabs = ss.getSheets().map(function (s) { return '"' + s.getName() + '"'; }).join(', ');
+    throw new Error('Tab "' + name + '" not found (tabs in this Sheet: ' + tabs + '). The tab must be named exactly "' + name + '" — rename it back.');
   }
-  throw new Error('No tab has the "Type of partner" header. Was the question renamed?');
+  var values = sheet.getDataRange().getValues();
+  if (!values.length) throw new Error('Tab "' + name + '" is empty — its first row must be the column names.');
+  return values;
+}
+
+/**
+ * Finds each column of `columns` ({ key: 'Column name' }) in the header row by its exact name
+ * (case and extra spaces ignored). Every listed column must exist exactly once, else this throws
+ * one message naming all missing / doubled columns. Returns { key: column index }.
+ */
+function mapColumns_(headerRow, columns, tabName) {
+  var at = {};
+  headerRow.forEach(function (h, c) { var k = normHeader_(h); if (k) (at[k] = at[k] || []).push(c); });
+  var col = {}, missing = [], doubled = [];
+  Object.keys(columns).forEach(function (key) {
+    var found = at[normHeader_(columns[key])] || [];
+    if (!found.length) missing.push('"' + columns[key] + '"');
+    else if (found.length > 1) doubled.push('"' + columns[key] + '"');
+    else col[key] = found[0];
+  });
+  var msg = [];
+  if (missing.length) msg.push('column(s) not found: ' + missing.join(', '));
+  if (doubled.length) msg.push('column(s) appearing more than once: ' + doubled.join(', '));
+  if (msg.length) throw new Error('Tab "' + tabName + '": ' + msg.join('; ') + '. Column names must stay exactly as agreed — rename them back (nothing was published).');
+  return col;
 }
 
 /**
  * Reads the responses tab. Returns { resources, stats, problems }.
- * A row is published when it has a type and a name and is not marked "Hide from website".
+ * A row is published when it has a type and a name.
  * Only the cells of the columns in COLUMNS are looked at.
  */
 function readSheet_() {
   var ss = getSpreadsheet_();
-  var tab = findResponsesSheet_(ss);
-  var data = tab.values;
-  var headers = data[0].map(function (h) { return h ? String(h).trim() : ''; });
-
-  var col = {};
-  var missing = [];
-  Object.keys(COLUMNS).forEach(function (key) {
-    col[key] = -1;
-    for (var c = 0; c < headers.length; c++) { if (COLUMNS[key].re.test(headers[c])) { col[key] = c; break; } }
-    if (col[key] === -1 && COLUMNS[key].required) missing.push(key);
-  });
-  if (missing.length) throw new Error('Required column(s) not found in the header row: ' + missing.join(', ') + '. Was a question renamed?');
-  var used = Object.keys(col).map(function (k) { return col[k]; }).filter(function (c) { return c !== -1; });
+  var data = readTab_(ss, TAB_NAME);
+  var col = mapColumns_(data[0], COLUMNS, TAB_NAME);
+  var used = Object.keys(col).map(function (k) { return col[k]; });
 
   var resources = [];
   var problems = [];
-  var stats = { rows: 0, published: 0, noType: 0, noName: 0, hidden: 0, noLogo: 0, idFromContent: 0 };
+  var stats = { rows: 0, published: 0, noType: 0, noName: 0, noLogo: 0, idFromContent: 0 };
   var seen = {};
 
   for (var i = 1; i < data.length; i++) {
     var row = data[i];
-    var cell = function (key) { return col[key] === -1 ? null : str(row[col[key]]); };
+    var cell = function (key) { return str(row[col[key]]); };
     // A line with nothing in the columns we use is not a submission (notes columns are not looked at).
     if (!used.some(function (c) { return str(row[c]); })) continue;
     stats.rows++;
     var rowNo = i + 1;
 
-    if (col.hide !== -1 && YES.test(cell('hide') || '')) { stats.hidden++; continue; }
     var type = cell('type');
     if (!type) { stats.noType++; problems.push({ kind: 'missing-type', row: rowNo, message: 'row ' + rowNo + ' has no "Type of partner" — not published' }); continue; }
     var name = cell('name');
     if (!name) { stats.noName++; problems.push({ kind: 'missing-name', row: rowNo, message: 'row ' + rowNo + ' (' + type + ') has no partner name — not published' }); continue; }
 
-    var ts = col.timestamp === -1 ? null : row[col.timestamp];
+    var ts = row[col.timestamp];
     var id;
     if (ts) {
       id = 'PA-' + shortHash_(isDate_(ts) ? ts.toISOString() : String(ts));
@@ -490,7 +510,7 @@ function showStatus() {
   var counts;
   try {
     var s = readSheet_().stats;
-    counts = s.rows + ' filled rows → ' + s.published + ' would be published (' + s.noLogo + ' of them without a logo link); ' + s.noType + ' without a type, ' + s.noName + ' without a name, ' + s.hidden + ' hidden; ' + s.idFromContent + ' typed in without a Timestamp (id made from type + name)';
+    counts = s.rows + ' filled rows → ' + s.published + ' would be published (' + s.noLogo + ' of them without a logo link); ' + s.noType + ' without a type, ' + s.noName + ' without a name; ' + s.idFromContent + ' typed in without a Timestamp (id made from type + name)';
   } catch (err) {
     counts = 'ERROR reading the Sheet: ' + (err && err.message);
   }
@@ -498,7 +518,7 @@ function showStatus() {
     'Partners Apps Script v' + SCRIPT_VERSION,
     'SYNC_TOKEN: ' + has('SYNC_TOKEN') + '   GITHUB_PAT: ' + has('GITHUB_PAT') + '   GITHUB_REPO: ' + (p.getProperty('GITHUB_REPO') || 'MISSING'),
     'GITHUB_WORKFLOW: ' + (p.getProperty('GITHUB_WORKFLOW') || 'sync-partners.yml (default)') + '   ALERT_EMAIL: ' + has('ALERT_EMAIL'),
-    'Sheet: ' + getSpreadsheet_().getName(),
+    'Sheet: ' + getSpreadsheet_().getName() + '   tab: "' + TAB_NAME + '"',
     'Rows: ' + counts,
     'Token expires: ' + (p.getProperty('PAT_EXPIRES_AT') || 'unknown until the first successful update'),
     'Last update request: ' + (p.getProperty('LAST_DISPATCH_STATUS') || 'none yet'),
