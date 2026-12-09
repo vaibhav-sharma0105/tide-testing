@@ -23,7 +23,7 @@ export default function PageHero({ badge, badgeClassName = 'bg-white/15 text-whi
               {badge}
             </span>
           )}
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight text-balance text-white">
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight text-balance break-words text-white">
             {title}
           </h1>
           {subtitle && (

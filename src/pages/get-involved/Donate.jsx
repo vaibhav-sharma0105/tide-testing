@@ -62,7 +62,7 @@ export default function Donate() {
 
       <section className="bg-tide-bg py-10 md:py-14 px-4 md:px-8 lg:px-16">
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-start">
 
             <motion.div {...fadeUp()}>
               <h2 className="font-display text-2xl md:text-3xl font-semibold text-tide-text mb-4">
@@ -73,7 +73,7 @@ export default function Donate() {
                 {data.hero.body}
               </p>
 
-              <div className="mt-10 flex items-end gap-4">
+              <div className="mt-10 flex flex-wrap items-end gap-x-4 gap-y-1">
                 <span className="font-display text-5xl md:text-6xl font-semibold leading-none text-primary-dark">{data.hero.impactValue}</span>
                 <span className="font-body text-sm text-tide-muted pb-1">{data.hero.impactLabel}</span>
               </div>

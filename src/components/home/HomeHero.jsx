@@ -101,7 +101,9 @@ export default function HomeHero({ hero, site }) {
 
           <h1 className="font-display text-[2.25rem] min-[360px]:text-[2.6rem] font-bold leading-[1.04] tracking-tight text-white text-balance sm:text-6xl lg:text-[5.25rem]">
             {hero.tagline}{' '}
-            <span className="relative inline-block whitespace-nowrap text-accent">
+            {/* The highlighted words stay together as one block but may wrap inside it when they don't fit
+                (e.g. a fallback font while web fonts fail to load), instead of running out of the heading. */}
+            <span className="relative inline-block max-w-full text-accent">
               {hero.taglineHighlight}
               {/* A hand-drawn stroke under the key words, drawing itself once. */}
               <svg aria-hidden="true" viewBox="0 0 300 18" preserveAspectRatio="none" className="absolute -bottom-[0.32em] left-0 h-[0.28em] w-full overflow-visible">
