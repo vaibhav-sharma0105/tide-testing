@@ -20,9 +20,13 @@ something goes wrong. Nothing fails silently.
 > usually within minutes. **Anyone who has the Form link can put a publication on the website**, so
 > share the Form link only with people you trust.
 >
-> **To take a row off the website without deleting it:** add a column to the Sheet with the header
-> `Hide from website`, and type `Yes` in that row. The row disappears at the next update. Deleting the
-> row also works. (The column is optional; until you add it, nothing is hidden.)
+> **To take a row off the website:** delete the row, or clear its "TIDE / THRIvE" answer. It disappears
+> at the next update.
+>
+> **Don't rename the tab or the columns.** The tab must stay `Form responses 1` and every column name
+> listed in `docs/PUBLICATIONS-SHEET-SCHEMA.md` ("Fixed names") must stay as it is (agreed with the TIDE
+> team, 2026-12-09). A renamed one stops the updates until it is renamed back; the website keeps its
+> last good copy meanwhile.
 
 ## How it works (one picture)
 
@@ -151,7 +155,7 @@ the **Triggers** (clock icon) page shows exactly **three** rows: `onSheetChange`
 Then, for each trigger: pencil → **Failure notification settings → Notify me immediately → Save**.
 
 > **Fewer rows "would be published" than you expected?** The same line says why: rows without
-> TIDE/THRIvE, rows without a title for their choice, rows marked "Hide from website". Rows typed into
+> TIDE/THRIvE, rows without a title for their choice. Rows typed into
 > the Sheet by hand (no Timestamp) **are** published; the line counts them as "typed in without a
 > Timestamp (id made from title + date)". There is no consent or approval column to fill in.
 
@@ -202,11 +206,10 @@ run starts by itself. When it and the deploy are green, the page shows the new t
 
 | What you see | Fix |
 |---|---|
-| Error "Required column(s) not found in the header row: …" | One of the four required questions was renamed: **Date of publication**, **TIDE / THRIvE**, **Title of TIDE publication**, **Title of THRIvE publication**. Restore the start of its header, or ask the developer to update `COLUMNS` in `Code.gs` |
-| Error "No tab has the "TIDE / THRIvE" header" | The TIDE / THRIvE question was renamed or its column deleted. Restore the header |
-| A publication is missing from the page | Does the row say TIDE or THRIvE? Does it have a title in **that** choice's title column? Is it marked `Yes` under "Hide from website"? Does another row have the same Timestamp (or, for rows typed in by hand, the same title and date)? The "needs attention" issue lists the reason |
+| Error `Tab "Form responses 1": column(s) not found: "…"` (or `appearing more than once`) | A column was renamed, deleted or duplicated. The message names it: rename it back to exactly that text (the list: `docs/PUBLICATIONS-SHEET-SCHEMA.md`, "Fixed names") |
+| Error `Tab "Form responses 1" not found (tabs in this Sheet: …)` | The tab was renamed. Rename it back to exactly `Form responses 1` |
+| A publication is missing from the page | Does the row say TIDE or THRIvE? Does it have a title in **that** choice's title column? Does another row have the same Timestamp (or, for rows typed in by hand, the same title and date)? The "needs attention" issue lists the reason |
 | A publication is on the wrong page | The row's TIDE / THRIvE answer decides the page. Change the answer in the Sheet |
-| A row you hid is still showing | The column header must start with `Hide from website`, and the cell must start with `Yes`. Wait for the next update |
 | A thumbnail is missing | Does the thumbnail link open for the **owner** account (the account that owns the script)? The "needs attention" issue names the row if Drive refused. Until a thumbnail is synced, the page shows a plain stand-in (the latest annual report at the top of the TIDE page: a dark cover with the period and title printed on it; every other entry: the type's icon on a light tinted, dotted frame) |
 | A thumbnail looks cropped, or its border is gone | Expected: plain borders are trimmed, and a THRIvE image taller than 3:4 or wider than 16:9 is cropped to that shape (TIDE covers are never cropped). See "Thumbnails" in `docs/PUBLICATIONS-SHEET-SCHEMA.md`. Upload the cover or first slide itself rather than a screenshot of a browser |
 | No "Read" / "Read report" / "Open" button on a publication | The link cell has no web link. A link typed as `www.…` or `doi.org/…` is completed with `https://` automatically; anything else must start with `http://` or `https://`. Put the publication's web address there. Avoid signed/temporary links (for example a `pdf.sciencedirectassets.com` link with `X-Amz-Security-…` in it) — they stop working; use the publisher's permanent page or DOI |

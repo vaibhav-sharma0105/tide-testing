@@ -1,5 +1,5 @@
 /**
- * TIDE / THRIvE Publications — Google Apps Script, version 1.
+ * TIDE / THRIvE Publications — Google Apps Script, version 2.
  *
  * THIS FILE IS THE SOURCE OF TRUTH. It belongs to the Sheet
  * "TIDE THRIvE Publications (Responses)" (the responses of the publications Google Form).
@@ -13,8 +13,8 @@
  *
  * Which rows are published (owner decision, 2026-11-20): every response whose "TIDE / THRIvE"
  * answer is TIDE or THRIvE and that has a title for that choice (rows typed in by hand, with no
- * Timestamp, are published too). To take a row off the website
- * without deleting the response, add a column headed "Hide from website" and type Yes in it.
+ * Timestamp, are published too). To take a row off the website, delete the row or clear its
+ * "TIDE / THRIvE" answer (the "Hide from website" column was removed — owner decision 2026-12-09).
  *
  * What it does
  *  - doGet (Web App, "Execute as: Me", "Who has access: Anyone" — the token is the lock):
@@ -41,7 +41,8 @@
  */
 
 // ─── Configuration ───────────────────────────────────────────────────────────
-var SCRIPT_VERSION = 1;          // the sync refuses to run against an older version
+var SCRIPT_VERSION = 2;          // the sync refuses to run against an older version
+                                 // v2 (2026-12-09): exact tab name + exact column names, all required
 var SCHEMA_VERSION = 1;
 
 var DEBOUNCE_MS = 2 * 60 * 1000;  // quiet time after the last edit before the final update
@@ -52,29 +53,33 @@ var HEARTBEAT_UTC_HOUR = 5;       // the Pramaan Library script uses 04:00
 var PHOTO_CACHE_KEY = 'publications_photos_v1';
 var PHOTO_CACHE_S = 1800;
 
-// Columns are found by their header TEXT (case-insensitive, start of the header), never by
-// letter, so inserting or moving a column is safe. If a REQUIRED header can't be found, export
-// fails loudly and nothing is published. The "Email address" column is deliberately NOT here.
+// ─── The Sheet contract: tab name and column names ───────────────────────────
+// Agreed with the TIDE team (2026-12-09): the tab and the column names below are FIXED. They are
+// matched exactly — only upper/lower case and extra spaces are ignored — and EVERY one must exist,
+// so a renamed tab or question stops the export with a message naming it (the website keeps its
+// last good copy and a GitHub issue is opened) instead of quietly blanking a field on the site.
+// Columns may be moved or added freely; columns not listed here are never read ("Email address"
+// and "Internal for Jwalin Only" are deliberately absent).
+// The same list: docs/PUBLICATIONS-SHEET-SCHEMA.md. Change both together.
+var TAB_NAME = 'Form responses 1';
 var COLUMNS = {
-  timestamp:         { re: /^timestamp$/i },  // used ONLY to make an anonymous id; never output
-  date:              { re: /^date of publication/i, required: true },
-  org:               { re: /^tide\s*\/\s*thrive\b/i, required: true },
-  hide:              { re: /^hide from (the )?website/i },
-  tideTitle:         { re: /^title of tide publication/i, required: true },
-  tideType:          { re: /^type of material/i },
-  tideDescription:   { re: /^short description/i },
-  tideLink:          { re: /^tide link to the publication/i },
-  tidePhoto:         { re: /^thumbnail/i },
-  thriveTitle:       { re: /^title of thrive publication/i, required: true },
-  thriveType:        { re: /^thrive type of material/i },
-  thriveFields:      { re: /^thrive field of work/i },
-  thriveDescription: { re: /^thrive short description/i },
-  citation:          { re: /^apa style reference/i },
-  thriveLink:        { re: /^thrive link to the publication/i },
-  thrivePhoto:       { re: /^thrive thumbnail/i },
+  timestamp:         'Timestamp',   // used ONLY to make an anonymous id; never output
+  date:              'Date of publication',
+  org:               'TIDE / THRIvE',
+  tideTitle:         'Title of TIDE publication',
+  tideType:          'Type of material',
+  tideDescription:   'Short description',
+  tideLink:          'TIDE Link to the publication',
+  tidePhoto:         'Thumbnail / cover image',
+  thriveTitle:       'Title of THRIvE publication',
+  thriveType:        'THRIvE Type of material',
+  thriveFields:      'THRIvE Field of Work',
+  thriveDescription: 'THRIvE Short description',
+  citation:          'APA Style Reference',
+  thriveLink:        'THRIvE Link to the publication',
+  thrivePhoto:       'THRIvE Thumbnail / cover image',
 };
 var ORGS = { tide: 'TIDE', thrive: 'THRIvE' };
-var YES = /^\s*yes\b/i;
 
 function props_() { return PropertiesService.getScriptProperties(); }
 
@@ -200,47 +205,61 @@ function getSpreadsheet_() {
   return ss;
 }
 
-/** The responses tab is the one whose header row has the "TIDE / THRIvE" question. */
-function findResponsesSheet_(ss) {
-  var sheets = ss.getSheets();
-  for (var i = 0; i < sheets.length; i++) {
-    var values = sheets[i].getDataRange().getValues();
-    if (!values.length) continue;
-    var headers = values[0].map(function (h) { return h ? String(h).trim() : ''; });
-    if (headers.some(function (h) { return COLUMNS.org.re.test(h); })) return { name: sheets[i].getName(), values: values };
+// ─── Tab + column contract helpers (identical in every site Sheet script; a test compares them) ──
+function normHeader_(h) { return String(h === null || h === undefined ? '' : h).replace(/\s+/g, ' ').trim().toLowerCase(); }
+
+/** The rows of the tab named exactly `name` (case and spaces as typed). Throws, listing the tabs, if absent. */
+function readTab_(ss, name) {
+  var sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    var tabs = ss.getSheets().map(function (s) { return '"' + s.getName() + '"'; }).join(', ');
+    throw new Error('Tab "' + name + '" not found (tabs in this Sheet: ' + tabs + '). The tab must be named exactly "' + name + '" — rename it back.');
   }
-  throw new Error('No tab has the "TIDE / THRIvE" header. Was the question renamed?');
+  var values = sheet.getDataRange().getValues();
+  if (!values.length) throw new Error('Tab "' + name + '" is empty — its first row must be the column names.');
+  return values;
+}
+
+/**
+ * Finds each column of `columns` ({ key: 'Column name' }) in the header row by its exact name
+ * (case and extra spaces ignored). Every listed column must exist exactly once, else this throws
+ * one message naming all missing / doubled columns. Returns { key: column index }.
+ */
+function mapColumns_(headerRow, columns, tabName) {
+  var at = {};
+  headerRow.forEach(function (h, c) { var k = normHeader_(h); if (k) (at[k] = at[k] || []).push(c); });
+  var col = {}, missing = [], doubled = [];
+  Object.keys(columns).forEach(function (key) {
+    var found = at[normHeader_(columns[key])] || [];
+    if (!found.length) missing.push('"' + columns[key] + '"');
+    else if (found.length > 1) doubled.push('"' + columns[key] + '"');
+    else col[key] = found[0];
+  });
+  var msg = [];
+  if (missing.length) msg.push('column(s) not found: ' + missing.join(', '));
+  if (doubled.length) msg.push('column(s) appearing more than once: ' + doubled.join(', '));
+  if (msg.length) throw new Error('Tab "' + tabName + '": ' + msg.join('; ') + '. Column names must stay exactly as agreed — rename them back (nothing was published).');
+  return col;
 }
 
 /**
  * Reads the responses tab. Returns { resources, stats, problems }.
- * A row is published when "TIDE / THRIvE" is TIDE or THRIvE, it has a title for that choice, and
- * it is not marked "Hide from website".
+ * A row is published when "TIDE / THRIvE" is TIDE or THRIvE and it has a title for that choice.
  */
 function readSheet_() {
   var ss = getSpreadsheet_();
   var tz = ss.getSpreadsheetTimeZone();
-  var tab = findResponsesSheet_(ss);
-  var data = tab.values;
-  var headers = data[0].map(function (h) { return h ? String(h).trim() : ''; });
-
-  var col = {};
-  var missing = [];
-  Object.keys(COLUMNS).forEach(function (key) {
-    col[key] = -1;
-    for (var c = 0; c < headers.length; c++) { if (COLUMNS[key].re.test(headers[c])) { col[key] = c; break; } }
-    if (col[key] === -1 && COLUMNS[key].required) missing.push(key);
-  });
-  if (missing.length) throw new Error('Required column(s) not found in the header row: ' + missing.join(', ') + '. Was a question renamed?');
+  var data = readTab_(ss, TAB_NAME);
+  var col = mapColumns_(data[0], COLUMNS, TAB_NAME);
 
   var resources = [];
   var problems = [];
-  var stats = { rows: 0, published: 0, tide: 0, thrive: 0, noOrg: 0, noTitle: 0, hidden: 0, idFromContent: 0 };
+  var stats = { rows: 0, published: 0, tide: 0, thrive: 0, noOrg: 0, noTitle: 0, idFromContent: 0 };
   var seen = {};
 
   for (var i = 1; i < data.length; i++) {
     var row = data[i];
-    var cell = function (key) { return col[key] === -1 ? null : str(row[col[key]]); };
+    var cell = function (key) { return str(row[col[key]]); };
     if (!row.some(function (v) { return str(v); })) continue; // a blank line is not a submission
     stats.rows++;
     var rowNo = i + 1;
@@ -248,13 +267,12 @@ function readSheet_() {
     var orgKey = String(cell('org') || '').toLowerCase().replace(/\s+/g, '');
     var org = ORGS[orgKey];
     if (!org) { stats.noOrg++; problems.push({ kind: 'bad-org', row: rowNo, message: 'row ' + rowNo + ': "TIDE / THRIvE" is empty or not TIDE/THRIvE — not published' }); continue; }
-    if (col.hide !== -1 && YES.test(cell('hide') || '')) { stats.hidden++; continue; }
     var isTide = org === 'TIDE';
     var title = cell(isTide ? 'tideTitle' : 'thriveTitle');
     if (!title) { stats.noTitle++; problems.push({ kind: 'missing-title', row: rowNo, message: 'row ' + rowNo + ' (' + org + ') has no title — not published' }); continue; }
 
-    var dateValue = col.date === -1 ? null : row[col.date];
-    var ts = col.timestamp === -1 ? null : row[col.timestamp];
+    var dateValue = row[col.date];
+    var ts = row[col.timestamp];
     var id;
     if (ts) {
       id = 'P-' + shortHash_(isDate_(ts) ? ts.toISOString() : String(ts));
@@ -508,7 +526,7 @@ function showStatus() {
   var counts;
   try {
     var s = readSheet_().stats;
-    counts = s.rows + ' filled rows → ' + s.published + ' would be published (' + s.tide + ' TIDE, ' + s.thrive + ' THRIvE); ' + s.noOrg + ' without TIDE/THRIvE, ' + s.noTitle + ' without a title, ' + s.hidden + ' hidden; ' + s.idFromContent + ' typed in without a Timestamp (id made from title + date)';
+    counts = s.rows + ' filled rows → ' + s.published + ' would be published (' + s.tide + ' TIDE, ' + s.thrive + ' THRIvE); ' + s.noOrg + ' without TIDE/THRIvE, ' + s.noTitle + ' without a title; ' + s.idFromContent + ' typed in without a Timestamp (id made from title + date)';
   } catch (err) {
     counts = 'ERROR reading the Sheet: ' + (err && err.message);
   }

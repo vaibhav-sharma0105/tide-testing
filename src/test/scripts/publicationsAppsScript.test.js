@@ -8,19 +8,20 @@ const CODE = readCodeGs('apps-script/publications/Code.gs')
 const T0 = Date.parse('2026-11-20T10:00:00.000Z')
 const MIN = 60_000
 
-// The real header row of "Form responses 1" (A–P), as read from the Sheet on 2026-11-20.
+// The real header row of "Form responses 1" (A–R; Q has no name) from the owner's export of
+// 2026-12-09 — the column names agreed as fixed with the TIDE team that day.
 const HEADER = [
   'Timestamp', 'Email address', 'Date of publication', 'TIDE / THRIvE', 'Title of TIDE publication',
   'Type of material', 'Short description', 'TIDE Link to the publication', 'Thumbnail / cover image',
   'Title of THRIvE publication', 'THRIvE Type of material', 'THRIvE Field of Work', 'THRIvE Short description',
-  'APA Style Reference', 'THRIvE Link to the publication', 'THRIvE Thumbnail / cover image',
+  'APA Style Reference', 'THRIvE Link to the publication', 'THRIvE Thumbnail / cover image', '', 'Internal for Jwalin Only',
 ]
 let tsCounter = 0
 function tide(o = {}) {
   return [
     o.ts ?? new Date(Date.UTC(2026, 5, 19, 9, 0, tsCounter++)), 'person@example.com', o.date ?? new Date(Date.UTC(2025, 11, 6, 0, 0, 0)), o.org ?? 'TIDE',
     o.title ?? 'Annual report', o.type ?? 'Report', o.desc ?? 'What we did', o.link ?? 'https://example.org/report.pdf', o.photo ?? '',
-    '', '', '', '', '', '', '',
+    '', '', '', '', '', '', '', '', o.internal ?? 'internal note',
   ]
 }
 function thrive(o = {}) {
@@ -29,13 +30,14 @@ function thrive(o = {}) {
     '', '', '', '', '',
     o.title ?? 'Teaching against the odds', o.type ?? 'Blog', o.fields ?? 'People with disability', o.desc ?? 'A study',
     o.citation ?? 'Author, A. (2026). Teaching against the odds.', o.link ?? 'https://example.org/blog', o.photo ?? '',
+    '', o.internal ?? 'internal note',
   ]
 }
 
-function makeEnv(rows) {
+function makeEnv(rows, { header = HEADER } = {}) {
   return makeAppsScriptEnv({
     code: CODE, now: T0, spreadsheetName: 'TIDE THRIvE Publications (Responses)', timeZone: 'UTC',
-    sheets: { 'Form responses 1': [HEADER, ...rows], Notes: [['Anything'], ['else']] },
+    sheets: { 'Form responses 1': [header, ...rows], Notes: [['Anything'], ['else']] },
   })
 }
 
@@ -48,21 +50,62 @@ describe('Publications Apps Script — privacy', () => {
     expect(env.ctx.doGet({ parameter: { action: 'fetchImage', id: 'x' } }).success).toBe(false)
   })
 
-  it('never outputs the email address or the Timestamp', () => {
+  it('never outputs the email address, the Timestamp or the "Internal for Jwalin Only" column', () => {
     const env = makeEnv([tide({ ts: new Date('2026-06-19T15:04:18Z') }), thrive({ ts: '19/06/2026 15:53:00' })])
     const out = exportWith(env)
     const text = JSON.stringify(out)
-    for (const secret of ['person@example.com', '2026-06-19', '19/06/2026', '15:04', '15:53']) expect(text).not.toContain(secret)
+    for (const secret of ['person@example.com', '2026-06-19', '19/06/2026', '15:04', '15:53', 'internal note']) expect(text).not.toContain(secret)
     expect(Object.keys(out.resources[0]).sort()).toEqual(
       ['citation', 'date', 'description', 'fields', 'id', 'link', 'org', 'photoUrl', 'title', 'type'])
   })
 
-  it('fails loudly (publishes nothing) when a required header is renamed', () => {
+  it('fails loudly (publishes nothing) when a column is renamed, naming it', () => {
     const env = makeEnv([tide()])
     env.sheets['Form responses 1'][0] = HEADER.map(h => h === 'Title of THRIvE publication' ? 'Name' : h)
     const out = exportWith(env)
     expect(out.success).toBe(false)
-    expect(out.error).toMatch(/thriveTitle/)
+    expect(out.error).toContain('"Title of THRIvE publication"')
+  })
+})
+
+describe('Publications Apps Script — fixed tab and column names (agreed 2026-12-09)', () => {
+  it('stops when the tab is renamed, naming the tabs it found', () => {
+    const env = makeEnv([tide()])
+    env.sheets['Responses'] = env.sheets['Form responses 1']
+    delete env.sheets['Form responses 1']
+    const out = exportWith(env)
+    expect(out.success).toBe(false)
+    expect(out.error).toContain('Tab "Form responses 1" not found')
+    expect(out.error).toContain('"Responses"')
+  })
+
+  it('stops when ANY agreed column is missing — the optional ones too — naming each', () => {
+    const env = makeEnv([tide()], { header: HEADER.map(h => (h === 'APA Style Reference' ? 'APA' : h === 'Thumbnail / cover image' ? 'Cover' : h)) })
+    const out = exportWith(env)
+    expect(out.success).toBe(false)
+    expect(out.error).toContain('"APA Style Reference"')
+    expect(out.error).toContain('"Thumbnail / cover image"')
+  })
+
+  it('stops when an agreed column appears twice', () => {
+    const env = makeEnv([[...tide(), 'x']], { header: [...HEADER, 'TIDE / THRIvE'] })
+    expect(exportWith(env).error).toMatch(/more than once: "TIDE \/ THRIvE"/)
+  })
+
+  it('no longer has a "Hide from website" column (removed 2026-12-09): a column with that name is ignored', () => {
+    const env = makeEnv([[...tide({ title: 'Kept' }), 'Yes']], { header: [...HEADER, 'Hide from website'] })
+    expect(exportWith(env).resources.map(r => r.title)).toEqual(['Kept'])
+  })
+
+  it('gives the same result whatever the column order (moved and added columns are fine)', () => {
+    const rows = [tide({ photo: 'https://drive.google.com/open?id=photoFile0001' }), thrive({ fields: 'A, B' }), tide({ ts: '', title: 'Typed in' }), tide({ org: '' })]
+    const base = exportWith(makeEnv(rows))
+    const order = HEADER.map((_, i) => i).reverse()
+    const shuffle = r => { const out = order.map(i => r[i]); out.splice(5, 0, 'extra'); return out }
+    const moved = exportWith(makeEnv(rows.map(shuffle), { header: shuffle(HEADER).map((h, i) => (i === 5 ? 'A new question' : h)) }))
+    expect(moved.success).toBe(true)
+    expect(moved.resources).toEqual(base.resources)
+    expect(moved.stats).toEqual(base.stats)
   })
 })
 
@@ -81,18 +124,12 @@ describe('Publications Apps Script — which rows and which columns', () => {
     expect(exportWith(env).photos.map(p => p.fileId)).toEqual(['photoFile0001', 'photoFile0002'])
   })
 
-  it('publishes only TIDE/THRIvE rows with a title, and honours "Hide from website"', () => {
+  it('publishes only TIDE/THRIvE rows with a title', () => {
     const env = makeEnv([tide(), tide({ org: '' }), tide({ org: 'Other' }), thrive({ title: '' }), thrive({ org: ' thrive ' })])
     const out = exportWith(env)
     expect(out.resources.map(r => r.org)).toEqual(['TIDE', 'THRIvE'])
     expect(out.stats).toMatchObject({ rows: 5, published: 2, tide: 1, thrive: 1, noOrg: 2, noTitle: 1 })
 
-    const hidden = makeEnv([tide(), tide({ title: 'Hidden one' })])
-    hidden.sheets['Form responses 1'][0] = [...HEADER, 'Hide from website']
-    hidden.sheets['Form responses 1'][2].push('Yes')
-    const out2 = exportWith(hidden)
-    expect(out2.resources.map(r => r.title)).toEqual(['Annual report'])
-    expect(out2.stats.hidden).toBe(1)
   })
 
   it('keeps only a web link: text without one becomes null', () => {

@@ -6,35 +6,42 @@ Script: `apps-script/publications/Code.gs`. Sync: `scripts/sync-publications.js`
 Structure below was read from the Sheet's header row on 2026-11-20 (range A1:P66); the selection and
 ordering rules come from the stakeholder's brief (passed on by the owner, 2026-11-20).
 
-## Which tab is read
+## Fixed names: the tab and the columns (agreed with the TIDE team, 2026-12-09)
 
-The first tab whose header row contains **"TIDE / THRIvE"** (today: "Form responses 1"). Other tabs are
-ignored, so notes or helper tabs are safe.
+The website reads **one tab, named exactly `Form responses 1`**, and the **columns named exactly as
+below**. Only upper/lower case and extra spaces are ignored. **Every column in the table must exist.**
+If the tab or any of these columns is renamed, deleted or appears twice, the update **stops**: the
+website keeps its last good copy, and a GitHub issue names exactly which tab or column is wrong. Rename
+it back and the next update works.
 
-## Columns
+What you **can** do safely: move columns, add new columns (they are ignored), and add other tabs
+(ignored). Columns not in this table are never read, including the unnamed column Q and
+"Internal for Jwalin Only" (R).
 
-Columns are found by **header text** (start of the header, case-insensitive), not by letter, so moving
-or inserting columns is safe. Renaming a *required* header makes the sync fail loudly and publish nothing.
-
-| Col (today) | Header | Used for | Public? |
+| Col (2026-12-09) | Column name (exact) | Used for | Public? |
 |---|---|---|---|
-| A | Timestamp | turned into the anonymous id (`P-` + 10 hex characters); never published. Rows typed in by hand have none — see IDs | no |
-| B | Email address | **never read by the script** | **no — personal** |
-| C | Date of publication **(required header)** | `date` — both pages sort by it, newest first | yes |
-| D | TIDE / THRIvE **(required header)** | which page the row goes to | yes (`org`) |
-| E | Title of TIDE publication **(required header)** | TIDE `title` | yes |
-| F | Type of material | TIDE `type` — filter tag | yes |
-| G | Short description | TIDE `description` | yes |
-| H | TIDE Link to the publication | TIDE `link` (first web link in the cell) | yes |
-| I | Thumbnail / cover image | TIDE thumbnail (Drive upload → self-hosted WebP) | yes |
-| J | Title of THRIvE publication **(required header)** | THRIvE `title` | yes |
-| K | THRIvE Type of material | THRIvE `type` — filter tag | yes |
-| L | THRIvE Field of Work | THRIvE `fields` (several allowed) — filter tag | yes |
-| M | THRIvE Short description | THRIvE `description` | yes |
-| N | APA Style Reference | THRIvE `citation`, shown under the title | yes |
-| O | THRIvE Link to the publication | THRIvE `link` (first web link in the cell) | yes |
-| P | THRIvE Thumbnail / cover image | THRIvE thumbnail | yes |
-| (optional) | Hide from website | a row with **Yes** here is not published | — |
+| A | `Timestamp` | turned into the anonymous id (`P-` + 10 hex characters); never published. Rows typed in by hand have none — see IDs | no |
+| B | Email address | **not in the list: never read** | **no — personal** |
+| C | `Date of publication` | `date` — both pages sort by it, newest first | yes |
+| D | `TIDE / THRIvE` | which page the row goes to | yes (`org`) |
+| E | `Title of TIDE publication` | TIDE `title` | yes |
+| F | `Type of material` | TIDE `type` — filter tag | yes |
+| G | `Short description` | TIDE `description` | yes |
+| H | `TIDE Link to the publication` | TIDE `link` (first web link in the cell) | yes |
+| I | `Thumbnail / cover image` | TIDE thumbnail (Drive upload → self-hosted WebP) | yes |
+| J | `Title of THRIvE publication` | THRIvE `title` | yes |
+| K | `THRIvE Type of material` | THRIvE `type` — filter tag | yes |
+| L | `THRIvE Field of Work` | THRIvE `fields` (several allowed) — filter tag | yes |
+| M | `THRIvE Short description` | THRIvE `description` | yes |
+| N | `APA Style Reference` | THRIvE `citation`, shown under the title | yes |
+| O | `THRIvE Link to the publication` | THRIvE `link` (first web link in the cell) | yes |
+| P | `THRIvE Thumbnail / cover image` | THRIvE thumbnail | yes |
+| Q, R | (no name), Internal for Jwalin Only | **not in the list: never read** | no |
+
+> The list lives in `apps-script/publications/Code.gs` (`TAB_NAME`, `COLUMNS`). To change a name on
+> purpose: change it in the Sheet/Form **and** in Code.gs (paste + deploy a new version) **and** here,
+> at the same time. Before 2026-12-09 (script v1) columns were matched by the start of their text and
+> the tab by its "TIDE / THRIvE" column.
 
 Note: the stakeholder brief named **F** as the THRIvE thumbnail; the Sheet has it in **P**
 ("THRIvE Thumbnail / cover image"). The script uses the header, so this does not matter.
@@ -44,12 +51,11 @@ Note: the stakeholder brief named **F** as the THRIvE thumbnail; the Sheet has i
 Owner decision (2026-11-20): there is no separate approval column. A row is published when:
 
 1. "TIDE / THRIvE" is **TIDE** or **THRIvE** (any capitalisation), and
-2. it has a title in that choice's title column, and
-3. it is not marked **Yes** in an optional "Hide from website" column.
+2. it has a title in that choice's title column.
 
 So **every Form submission goes live** at the next sync (within minutes). Anyone who has the Form link can
-therefore put a row on the website. To take one down without deleting the response, add a column headed
-`Hide from website` and type `Yes` in that row. Deleting the row also works.
+therefore put a row on the website. To take one down, delete the row or clear its "TIDE / THRIvE" answer.
+(A "Hide from website" column was supported until 2026-12-09; the owner removed it — the Sheet never had one.)
 
 ## Field of Work (several answers per row)
 

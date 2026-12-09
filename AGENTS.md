@@ -108,7 +108,7 @@ No page reads a Sheet in the browser. (The former live read — `useABLData` →
 Google Sheet "TIDE THRIvE Publications (Responses)" (Google Form responses; private, has an "Email address" column)
     ↓  apps-script/publications/Code.gs — token-gated export/fetchImage only; rows answered TIDE/THRIvE with a title;
     ↓  never reads the email column; Timestamp → anonymous id P-<10 hex> (rows typed in by hand without a Timestamp:
-    ↓  id from org + title + date); "www.…"/"doi.org/…" links get https:// added; optional "Hide from website" column
+    ↓  id from org + title + date); "www.…"/"doi.org/…" links get https:// added; fixed tab + column names (v2)
 .github/workflows/sync-publications.yml → scripts/sync-publications.js (+ scripts/lib/publications-snapshot.js, scripts/lib/snapshot-core.js, scripts/lib/sync-runner.js)
     ↓  thumbnails: scripts/lib/publications-images.js (trim borders; TIDE covers whole; THRIvE kept between 3:4 and 16:9) → 2 WebPs + pixel sizes in the manifest
     ↓  commits src/data/sheets/publications.json + src/data/publications-photos.json + public/assets/images/publications/
@@ -1065,9 +1065,10 @@ Each page has its own layout (§4 "Publications components"). TIDE (`TideCollect
 
 ```
 Google Sheet "TIDE THRIvE Publications (Responses)" (Google Form responses; "Email address" column is personal)
-  → apps-script/publications/Code.gs v1 — token-gated export/fetchImage only. Publishes a row when "TIDE / THRIvE" is
-    TIDE or THRIvE, it has a title for that choice, and it is not "Yes" in an optional "Hide from website"
-    column. No approval column (owner decision, 2026-11-20) — every Form answer goes live.
+  → apps-script/publications/Code.gs v2 — token-gated export/fetchImage only. Reads only the tab "Form responses 1"
+    and the columns named exactly in COLUMNS (readTab_/mapColumns_, all required, 2026-12-09). Publishes a row when
+    "TIDE / THRIvE" is TIDE or THRIvE and it has a title for that choice ("Hide from website" removed 2026-12-09).
+    No approval column (owner decision, 2026-11-20) — every Form answer goes live.
     Never reads the email column; id = "P-" + 10 hex chars of a SHA-256 of the Timestamp — or, for a row typed
     in by hand without a Timestamp, of org + title + date (counted in stats.idFromContent). A link typed as
     "www.…" or "doi.org/…" gets https:// added (script and sync). Heartbeat 05:00 UTC.
@@ -1437,10 +1438,11 @@ npm run test:ui        # Vitest UI
 | `scripts/librarySnapshot.test.js` | 12 | Resource Centre sync rules (allowlist, email scrub, limits) |
 | `scripts/snapshotCore.test.js` | 18 | shared sync rules: hash, photo plan (never deletes on a Drive failure), deletion cap, helpers (both Drive-link readers, `photoFileBase`, `cleanString` vs `cleanStringCollapseSpaces`, `planListPhotos`) |
 | `scripts/syncRunner.test.js` | 6 | shared sync plumbing (`sync-runner.js`): token redaction, delete guard, `.env.development` loader (prefix only, never overrides), report texts, `readJson` fallback |
-| `scripts/libraryAppsScript.test.js` | 12 | the Resource Centre Apps Script in a simulated Google environment (sandbox + fake Google services: `src/test/scripts/helpers/fakeAppsScript.js`, shared with the Publications test) |
+| `scripts/libraryAppsScript.test.js` | 20 | the Resource Centre Apps Script in a simulated Google environment (sandbox + fake Google services: `src/test/scripts/helpers/fakeAppsScript.js`, shared with the Publications test); fixed tab + column names, column order |
+| `scripts/sheetContract.test.js` | 5 | every Sheet script moved to the fixed tab + column contract has the identical `readTab_` / `mapColumns_` helper block, a `TAB_NAME`, and no tab guessing or start-of-text column regexes (list grows sheet by sheet) |
 | `scripts/publicationsSnapshot.test.js` | 13 | Publications sync rules (Field of Work splitting, allowlist, email scrub, org spelling, links/dates, `www.`/`doi.org` completion, `possible-duplicate`, order, per-page limits, photo plan) |
 | `scripts/publicationsImages.test.js` | 6 | thumbnail rendering (`publications-images.js`): trims black bars, TIDE cover kept whole, tall THRIvE image cropped to exactly 3:4, 16:10 slide kept in its shape, wide logo strip cropped to 16:9, an all-border image left unchanged, non-image bytes throw |
-| `scripts/publicationsAppsScript.test.js` | 13 | the Publications Apps Script in a simulated Google environment (no public listing, never outputs email/Timestamp, publish gate + "Hide from website", link completion, ids incl. rows without a Timestamp, triggers, dispatch) |
+| `scripts/publicationsAppsScript.test.js` | 18 | the Publications Apps Script in a simulated Google environment (no public listing, never outputs email/Timestamp, publish gate, fixed tab + column names, column order, link completion, ids incl. rows without a Timestamp, triggers, dispatch) |
 | `scripts/partnersAppsScript.test.js` | 15 | the Partners Apps Script in a simulated Google environment (no public listing, notes columns and Timestamp never output, a notes-only line is not a row, columns by header, publish gate + "Hide from website", website links, ids, Drive errors, fetchImage: unknown id refused, PNG sent as the original, SVG not sent as-is; triggers, dispatch) |
 | `scripts/partnersSnapshot.test.js` | 15 | Partners sync rules (priority matching, allowlist, email scrub, skipped rows, unknown priority reported, links, missing logo, name-is-link, duplicates per section, order, removal limits, logo plan, shared-logo placeholders) |
 | `scripts/partnersImages.test.js` | 4 | logo rendering: margin trimmed + whole fit, transparency kept, small logo not enlarged, non-image bytes throw |
