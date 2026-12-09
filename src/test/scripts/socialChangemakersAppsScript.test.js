@@ -8,7 +8,8 @@ import { readCodeGs, makeAppsScriptEnv, exportWith } from './helpers/fakeAppsScr
 const CODE = readCodeGs('apps-script/social-changemakers/Code.gs')
 const T0 = Date.parse('2026-11-23T10:00:00.000Z')
 
-// The real header row of "Form responses 1" (A–V), as read from the Sheet on 2026-11-23.
+// The real header row of "Form responses 1" (A–V), as read from the Sheet on 2026-11-23 and again in the
+// owner's export of 2026-12-09 — the column names agreed as fixed with the TIDE team that day.
 const HEADER = [
   'Timestamp', 'Email address', 'Order to post within batch', 'SCF Batch', 'Name', 'Project name',
   'Write 50-100 words summary about your project that you would like displayed on the website',
@@ -44,9 +45,9 @@ function fellow(o = {}) {
   r[21] = 'https://drive.google.com/open?id=morePhotos0001'
   return r
 }
-const makeEnv = rows => makeAppsScriptEnv({
+const makeEnv = (rows, { header = HEADER } = {}) => makeAppsScriptEnv({
   code: CODE, now: T0, spreadsheetName: "Social Changemakers' Fellowship Completion Form (Responses)",
-  sheets: { 'Form responses 1': [HEADER, ...rows] },
+  sheets: { 'Form responses 1': [header, ...rows] },
 })
 
 describe('Social Changemakers Apps Script — privacy', () => {
@@ -82,13 +83,10 @@ describe('Social Changemakers Apps Script — rows', () => {
     expect(out.resources[0].id).toMatch(/^SC-[0-9a-f]{10}$/)
   })
 
-  it('skips rows without a name or batch and reports them; honours "Hide from website"', () => {
-    const header = [...HEADER, 'Hide from website']
-    const hidden = [...fellow({ name: 'Hidden One' }), 'Yes']
-    const env = makeAppsScriptEnv({ code: CODE, now: T0, spreadsheetName: 'x', sheets: { 'Form responses 1': [header, [...fellow({ name: '' }), ''], [...fellow({ batch: '' }), ''], hidden, [...fellow(), '']] } })
-    const out = exportWith(env)
+  it('skips rows without a name or batch and reports them', () => {
+    const out = exportWith(makeEnv([fellow({ name: '' }), fellow({ batch: '' }), fellow()]))
     expect(out.resources).toHaveLength(1)
-    expect(out.stats).toMatchObject({ rows: 4, published: 1, noName: 1, noBatch: 1, hidden: 1 })
+    expect(out.stats).toMatchObject({ rows: 3, published: 1, noName: 1, noBatch: 1 })
     expect(out.problems.map(p => p.kind).sort()).toEqual(['missing-batch', 'missing-name'])
   })
 
@@ -135,10 +133,49 @@ describe('Social Changemakers Apps Script — rows', () => {
     expect(out.problems.map(p => p.kind)).toContain('writeup-not-public')
   })
 
-  it('fails loudly when a required header is renamed', () => {
-    const header = HEADER.map(h => (h === 'SCF Batch' ? 'Batch' : h))
-    const env = makeAppsScriptEnv({ code: CODE, now: T0, spreadsheetName: 'x', sheets: { 'Form responses 1': [header, fellow()] } })
-    expect(exportWith(env).success).toBe(false)
+  it('fails loudly when a column is renamed, naming it', () => {
+    const out = exportWith(makeEnv([fellow()], { header: HEADER.map(h => (h === 'SCF Batch' ? 'Batch' : h)) }))
+    expect(out.success).toBe(false)
+    expect(out.error).toContain('"SCF Batch"')
+  })
+})
+
+describe('Social Changemakers Apps Script — fixed tab and column names (agreed 2026-12-09)', () => {
+  it('stops when the tab is renamed, naming the tabs it found', () => {
+    const env = makeEnv([fellow()])
+    env.sheets['Responses'] = env.sheets['Form responses 1']
+    delete env.sheets['Form responses 1']
+    const out = exportWith(env)
+    expect(out.success).toBe(false)
+    expect(out.error).toContain('Tab "Form responses 1" not found')
+    expect(out.error).toContain('"Responses"')
+  })
+
+  it('stops when ANY agreed column is missing — the optional ones too — naming each', () => {
+    const out = exportWith(makeEnv([fellow()], { header: HEADER.map(h => (h === 'Upload your testimonial video' ? 'Testimonial' : h)) }))
+    expect(out.success).toBe(false)
+    expect(out.error).toContain('"Upload your testimonial video"')
+  })
+
+  it('stops when an agreed column appears twice ("Name" vs the event questions is not a clash)', () => {
+    const out = exportWith(makeEnv([[...fellow(), 'x']], { header: [...HEADER, 'Name '] }))
+    expect(out.error).toMatch(/more than once: "Name"/)
+  })
+
+  it('no longer has a "Hide from website" column (removed 2026-12-09): a column with that name is ignored', () => {
+    const out = exportWith(makeEnv([[...fellow({ name: 'Kept' }), 'Yes']], { header: [...HEADER, 'Hide from website'] }))
+    expect(out.resources.map(r => r.name)).toEqual(['Kept'])
+  })
+
+  it('gives the same result whatever the column order (moved and added columns are fine)', () => {
+    const rows = [fellow({ photo: 'https://drive.google.com/open?id=photoFile0001' }), fellow({ ts: '', name: 'Typed In' }), fellow({ batch: '' })]
+    const base = exportWith(makeEnv(rows))
+    const order = HEADER.map((_, i) => i).reverse()
+    const shuffle = r => { const out = order.map(i => r[i]); out.splice(4, 0, 'extra'); return out }
+    const moved = exportWith(makeEnv(rows.map(shuffle), { header: shuffle(HEADER).map((h, i) => (i === 4 ? 'A new question' : h)) }))
+    expect(moved.success).toBe(true)
+    expect(moved.resources).toEqual(base.resources)
+    expect(moved.stats).toEqual(base.stats)
   })
 })
 

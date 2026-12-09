@@ -7,8 +7,8 @@ import fs from 'node:fs'
 
 const START = '// ─── Tab + column contract helpers'
 const END = '/**\n * Reads the responses tab.'
-// Scripts moved to the fixed contract so far; the others follow one by one.
-const SCRIPTS = ['pramaan-library', 'publications', 'partners']
+// Every site Sheet script (all four moved to the fixed contract on 2026-12-09).
+const SCRIPTS = ['pramaan-library', 'publications', 'partners', 'social-changemakers']
 
 const read = name => fs.readFileSync(`apps-script/${name}/Code.gs`, 'utf8').replace(/\r\n/g, '\n')
 const helpers = src => {
@@ -19,6 +19,10 @@ const helpers = src => {
 
 describe('Sheet scripts: one tab + column contract', () => {
   const reference = helpers(read(SCRIPTS[0]))
+
+  it('covers every script in apps-script/', () => {
+    expect(fs.readdirSync('apps-script').filter(d => fs.existsSync(`apps-script/${d}/Code.gs`)).sort()).toEqual([...SCRIPTS].sort())
+  })
 
   it('the reference script has the helper block', () => {
     expect(reference).toContain('function readTab_(')

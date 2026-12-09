@@ -1,5 +1,5 @@
 /**
- * Social Changemakers (Past SCF) — Google Apps Script, version 1.
+ * Social Changemakers (Past SCF) — Google Apps Script, version 2.
  *
  * THIS FILE IS THE SOURCE OF TRUTH. It belongs to the Sheet
  * "Social Changemakers' Fellowship Completion Form (Responses)".
@@ -12,8 +12,8 @@
  * the SYNC_TOKEN. A Drive video is exported only when the file itself is shared publicly.
  *
  * Which rows are published (owner decision, 2026-11-23): every response with a "Name" and an
- * "SCF Batch". To take a profile off the website without deleting the response, add a column
- * headed "Hide from website" and type Yes in it.
+ * "SCF Batch". To take a profile off the website, delete the row or clear its name or batch (the
+ * "Hide from website" column was removed — owner decision 2026-12-09).
  *
  * What it does
  * The write-up (a Word document) and the videos are exported only when the Drive file is shared
@@ -45,7 +45,8 @@
  */
 
 // ─── Configuration ───────────────────────────────────────────────────────────
-var SCRIPT_VERSION = 1;          // the sync refuses to run against an older version
+var SCRIPT_VERSION = 2;          // the sync refuses to run against an older version
+                                 // v2 (2026-12-09): exact tab name + exact column names, all required
 var SCHEMA_VERSION = 1;
 
 var DEBOUNCE_MS = 2 * 60 * 1000;  // quiet time after the last edit before the final update
@@ -61,25 +62,30 @@ var FIELD_SUFFIX = '__field';     // photo id of a profile's field-work photo
 var ORIGINAL_MAX_BYTES = 8 * 1024 * 1024;
 var ORIGINAL_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
 
-// Columns are found by their header TEXT (case-insensitive, start of the header), never by
-// letter, so inserting or moving a column is safe. If a REQUIRED header can't be found, export
-// fails loudly and nothing is published. Columns not listed here are never read.
+// ─── The Sheet contract: tab name and column names ───────────────────────────
+// Agreed with the TIDE team (2026-12-09): the tab and the column names below are FIXED. They are
+// matched exactly — only upper/lower case and extra spaces are ignored — and EVERY one must exist,
+// so a renamed tab or question stops the export with a message naming it (the website keeps its
+// last good copy and a GitHub issue is opened) instead of quietly blanking a field on the site.
+// Columns may be moved or added freely; columns not listed here are never read (both email
+// columns, the event / certificate / continuation questions and "Upload a few more field work
+// photos" are deliberately absent).
+// The same list: docs/SOCIAL-CHANGEMAKERS-SHEET-SCHEMA.md. Change both together.
+var TAB_NAME = 'Form responses 1';
 var COLUMNS = {
-  timestamp:   { re: /^timestamp$/i },  // used ONLY to make an anonymous id; never output
-  order:       { re: /^order to post/i, required: true },
-  batch:       { re: /^scf batch/i, required: true },
-  name:        { re: /^name$/i, required: true },
-  project:     { re: /^project name/i, required: true },
-  summary:     { re: /^write 50-100 words summary/i },
-  photo:       { re: /^upload your photo/i },
-  fieldPhoto:  { re: /^upload one photo that captures/i },
-  video:       { re: /^submit the final video/i },
-  nextSteps:   { re: /^what are the next steps/i },
-  testimonial: { re: /^upload your testimonial video/i },
-  writeup:     { re: /^upload webpage write-up/i },
-  hide:        { re: /^hide from (the )?website/i },
+  timestamp:   'Timestamp',   // used ONLY to make an anonymous id; never output
+  order:       'Order to post within batch',
+  batch:       'SCF Batch',
+  name:        'Name',
+  project:     'Project name',
+  summary:     'Write 50-100 words summary about your project that you would like displayed on the website',
+  photo:       'Upload your photo that can go onto the website; ensure that your face is clearly visible.',
+  fieldPhoto:  'Upload one photo that captures your real field work',
+  video:       'Submit the final video of your project',
+  nextSteps:   'What are the next steps in your project (150 words)',
+  testimonial: 'Upload your testimonial video',
+  writeup:     'Upload webpage write-up (word document) below',
 };
-var YES = /^\s*yes\b/i;
 
 function props_() { return PropertiesService.getScriptProperties(); }
 
@@ -276,58 +282,73 @@ function getSpreadsheet_() {
 }
 
 /** The responses tab is the one whose header row has the "SCF Batch" question. */
-function findResponsesSheet_(ss) {
-  var sheets = ss.getSheets();
-  for (var i = 0; i < sheets.length; i++) {
-    var values = sheets[i].getDataRange().getValues();
-    if (!values.length) continue;
-    var headers = values[0].map(function (h) { return h ? String(h).trim() : ''; });
-    if (headers.some(function (h) { return COLUMNS.batch.re.test(h); })) return { name: sheets[i].getName(), values: values };
+// ─── Tab + column contract helpers (identical in every site Sheet script; a test compares them) ──
+function normHeader_(h) { return String(h === null || h === undefined ? '' : h).replace(/\s+/g, ' ').trim().toLowerCase(); }
+
+/** The rows of the tab named exactly `name` (case and spaces as typed). Throws, listing the tabs, if absent. */
+function readTab_(ss, name) {
+  var sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    var tabs = ss.getSheets().map(function (s) { return '"' + s.getName() + '"'; }).join(', ');
+    throw new Error('Tab "' + name + '" not found (tabs in this Sheet: ' + tabs + '). The tab must be named exactly "' + name + '" — rename it back.');
   }
-  throw new Error('No tab has the "SCF Batch" header. Was the question renamed?');
+  var values = sheet.getDataRange().getValues();
+  if (!values.length) throw new Error('Tab "' + name + '" is empty — its first row must be the column names.');
+  return values;
+}
+
+/**
+ * Finds each column of `columns` ({ key: 'Column name' }) in the header row by its exact name
+ * (case and extra spaces ignored). Every listed column must exist exactly once, else this throws
+ * one message naming all missing / doubled columns. Returns { key: column index }.
+ */
+function mapColumns_(headerRow, columns, tabName) {
+  var at = {};
+  headerRow.forEach(function (h, c) { var k = normHeader_(h); if (k) (at[k] = at[k] || []).push(c); });
+  var col = {}, missing = [], doubled = [];
+  Object.keys(columns).forEach(function (key) {
+    var found = at[normHeader_(columns[key])] || [];
+    if (!found.length) missing.push('"' + columns[key] + '"');
+    else if (found.length > 1) doubled.push('"' + columns[key] + '"');
+    else col[key] = found[0];
+  });
+  var msg = [];
+  if (missing.length) msg.push('column(s) not found: ' + missing.join(', '));
+  if (doubled.length) msg.push('column(s) appearing more than once: ' + doubled.join(', '));
+  if (msg.length) throw new Error('Tab "' + tabName + '": ' + msg.join('; ') + '. Column names must stay exactly as agreed — rename them back (nothing was published).');
+  return col;
 }
 
 /**
  * Reads the responses tab. Returns { resources, stats, problems }.
- * A row is published when it has a name and a batch and is not marked "Hide from website".
+ * A row is published when it has a name and a batch.
  * Only the cells of the columns in COLUMNS are looked at.
  */
 function readSheet_() {
   var ss = getSpreadsheet_();
-  var tab = findResponsesSheet_(ss);
-  var data = tab.values;
-  var headers = data[0].map(function (h) { return h ? String(h).trim().replace(/\s+/g, ' ') : ''; });
-
-  var col = {};
-  var missing = [];
-  Object.keys(COLUMNS).forEach(function (key) {
-    col[key] = -1;
-    for (var c = 0; c < headers.length; c++) { if (COLUMNS[key].re.test(headers[c])) { col[key] = c; break; } }
-    if (col[key] === -1 && COLUMNS[key].required) missing.push(key);
-  });
-  if (missing.length) throw new Error('Required column(s) not found in the header row: ' + missing.join(', ') + '. Was a question renamed?');
-  var used = Object.keys(col).map(function (k) { return col[k]; }).filter(function (c) { return c !== -1; });
+  var data = readTab_(ss, TAB_NAME);
+  var col = mapColumns_(data[0], COLUMNS, TAB_NAME);
+  var used = Object.keys(col).map(function (k) { return col[k]; });
 
   var resources = [];
   var problems = [];
-  var stats = { rows: 0, published: 0, noName: 0, noBatch: 0, hidden: 0, noPhoto: 0, videos: 0, idFromContent: 0 };
+  var stats = { rows: 0, published: 0, noName: 0, noBatch: 0, noPhoto: 0, videos: 0, idFromContent: 0 };
   var seen = {};
 
   for (var i = 1; i < data.length; i++) {
     var row = data[i];
-    var cell = function (key) { return col[key] === -1 ? null : str(row[col[key]]); };
+    var cell = function (key) { return str(row[col[key]]); };
     // A line with nothing in the columns we use is not a submission.
     if (!used.some(function (c) { return str(row[c]); })) continue;
     stats.rows++;
     var rowNo = i + 1;
 
-    if (col.hide !== -1 && YES.test(cell('hide') || '')) { stats.hidden++; continue; }
     var name = cell('name');
     if (!name) { stats.noName++; problems.push({ kind: 'missing-name', row: rowNo, message: 'row ' + rowNo + ' has no Name — not published' }); continue; }
     var batch = cell('batch');
     if (!batch) { stats.noBatch++; problems.push({ kind: 'missing-batch', row: rowNo, message: 'row ' + rowNo + ' (' + name + ') has no SCF Batch — not published' }); continue; }
 
-    var ts = col.timestamp === -1 ? null : row[col.timestamp];
+    var ts = row[col.timestamp];
     var id;
     if (ts) {
       id = 'SC-' + shortHash_(isDate_(ts) ? ts.toISOString() : String(ts));
@@ -580,7 +601,7 @@ function showStatus() {
   var counts;
   try {
     var s = readSheet_().stats;
-    counts = s.rows + ' filled rows → ' + s.published + ' would be published (' + s.noPhoto + ' of them without any photo, ' + s.videos + ' with a public video); ' + s.noName + ' without a name, ' + s.noBatch + ' without a batch, ' + s.hidden + ' hidden; ' + s.idFromContent + ' typed in without a Timestamp (id made from batch + name)';
+    counts = s.rows + ' filled rows → ' + s.published + ' would be published (' + s.noPhoto + ' of them without any photo, ' + s.videos + ' with a public video); ' + s.noName + ' without a name, ' + s.noBatch + ' without a batch; ' + s.idFromContent + ' typed in without a Timestamp (id made from batch + name)';
   } catch (err) {
     counts = 'ERROR reading the Sheet: ' + (err && err.message);
   }
@@ -588,7 +609,7 @@ function showStatus() {
     'Social Changemakers Apps Script v' + SCRIPT_VERSION,
     'SYNC_TOKEN: ' + has('SYNC_TOKEN') + '   GITHUB_PAT: ' + has('GITHUB_PAT') + '   GITHUB_REPO: ' + (p.getProperty('GITHUB_REPO') || 'MISSING'),
     'GITHUB_WORKFLOW: ' + (p.getProperty('GITHUB_WORKFLOW') || 'sync-social-changemakers.yml (default)') + '   ALERT_EMAIL: ' + has('ALERT_EMAIL'),
-    'Sheet: ' + getSpreadsheet_().getName(),
+    'Sheet: ' + getSpreadsheet_().getName() + '   tab: "' + TAB_NAME + '"',
     'Rows: ' + counts,
     'Token expires: ' + (p.getProperty('PAT_EXPIRES_AT') || 'unknown until the first successful update'),
     'Last update request: ' + (p.getProperty('LAST_DISPATCH_STATUS') || 'none yet'),

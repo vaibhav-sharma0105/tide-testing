@@ -51,7 +51,7 @@ git commit, and a bad edit is refused before it reaches the site.
 | P3 | **Explicit publish gate.** A row is published only when the Sheet says so (consent/approval column(s) = "Yes"). Empty means *not* published. | `Code.gs` `YES` + `consented` check |
 | P4 | **Allowlist, never blocklist.** Only named fields leave the Sheet; personal columns are never read into the output. Checked again in the sync and again in `content:validate`. | `COLUMNS` in `Code.gs`; `RESOURCE_FIELDS` in `library-snapshot.js`; `checkLibrarySnapshot()` in `validate-content.js` |
 | P5 | **Privacy scrub.** Email addresses are removed from every published field (including nested lists); `content:validate` fails the deploy if one slips through. | `library-snapshot.js` (problem kind `personal-data`) |
-| P6 | **Columns by header text**, not letter, so inserting/moving a column is safe; a missing *required* header fails loudly. | `COLUMNS[...].re` + `required` |
+| P6 | **Fixed tab + column names** (owner decision 2026-12-09): one tab read by its exact name and every column by its exact name (case and extra spaces ignored), never by letter or position, so inserting/moving a column is safe. **Every listed column is required** and none may appear twice: a renamed tab or column stops the export with a message naming it (no silent blank fields). Agree the names with the Sheet's owners and publish them as a "Fixed names" table in the schema doc. | `TAB_NAME` + `COLUMNS` (plain names) + the shared `readTab_` / `mapColumns_` block, copied verbatim; add the script to `SCRIPTS` in `src/test/scripts/sheetContract.test.js` |
 | P7 | **Fail closed, keep the last good version.** Structural problems (empty after a publish, mass removal, size cap, mass photo deletion) publish nothing. Intended big changes go through the `allow_large_change` run input. | `validateLibrary`, `photoDeletionError` |
 | P8 | **Nothing fails silently.** Job failure → `automation-alert` issue; row problems → `sheet-needs-attention` issue; both assigned to `ALERT_ASSIGNEE` and closed automatically on the next success. Apps Script failures email `ALERT_EMAIL`. **Each integration uses its own issue titles.** | `scripts/ci/alert-issue.sh` (matches label **and** exact title) |
 | P9 | **Isolation.** Own Sheet, own Apps Script, own fine-grained GitHub token, own secrets, own workflow file, own concurrency group, own cron minute, own data/photo paths. | see §3 |
@@ -96,7 +96,7 @@ Do these in order; each step has a reference file to copy from.
    the Sheet — read the header row only.
 2. **Schema doc first** — `docs/<SLUG>-SHEET-SCHEMA.md` (copy the headings of
    `PRAMAAN-LIBRARY-SHEET-SCHEMA.md`: which tab, columns, who gets published, ids, safety rules).
-3. **Apps Script** — copy `apps-script/pramaan-library/Code.gs`; change `COLUMNS`, the publish gate,
+3. **Apps Script** — copy `apps-script/pramaan-library/Code.gs`; change `TAB_NAME`, `COLUMNS` (exact names from the real header row), the publish gate,
    the output fields, `SCRIPT_VERSION`/`SCHEMA_VERSION`, the default `GITHUB_WORKFLOW`, the photo cache
    key, the heartbeat hour and the alert-email subject. Keep: token gate, `fetchImage` resolving ids
    through publishable rows, debounce + max-wait + auth-failure backoff, `setup()`, `makeSyncToken()`,

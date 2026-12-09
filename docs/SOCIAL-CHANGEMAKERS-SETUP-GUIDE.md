@@ -19,8 +19,13 @@ whenever something goes wrong. Nothing fails silently.
 > is published as soon as it has a **Name** and an **SCF Batch** — at the next update, usually within
 > minutes. Share the Form link only with the fellows.
 >
-> **To take a profile off the website without deleting it:** add a column to the Sheet with the header
-> `Hide from website`, and type `Yes` in that row. The profile disappears at the next update.
+> **To take a profile off the website:** delete the row (or clear its name or batch). The profile
+> disappears at the next update.
+>
+> **Don't rename the tab or the columns.** The tab must stay `Form responses 1` and every column name
+> listed in `docs/SOCIAL-CHANGEMAKERS-SHEET-SCHEMA.md` ("Fixed names") must stay as it is (agreed with the
+> TIDE team, 2026-12-09). A renamed one stops the updates until it is renamed back; the website keeps its
+> last good copy meanwhile.
 >
 > **Photos must be file uploads** (through the Form, or a Drive link in the cell). A photo pasted into a
 > cell as an image can't be read. **Videos** are shown only when the Drive file is shared "Anyone with the
@@ -149,7 +154,7 @@ submit) and `tick` (every 5 minutes).
 Then, for each trigger: pencil → **Failure notification settings → Notify me immediately → Save**.
 
 > **Fewer rows "would be published" than you expected?** The same line says why: rows without a name,
-> rows without a batch, rows marked "Hide from website".
+> rows without a batch.
 
 ## Step 8: First update
 
@@ -197,9 +202,9 @@ Changemakers** run starts by itself. When it and the deploy are green, the two c
 
 | What you see | Fix |
 |---|---|
-| Error "Required column(s) not found in the header row: …" | One of the required questions was renamed: **Order to post within batch**, **SCF Batch**, **Name**, **Project name**. Restore the start of its header, or ask the developer to update `COLUMNS` in `Code.gs` |
-| Error "No tab has the "SCF Batch" header" | The SCF Batch question was renamed or its column deleted. Restore the header |
-| A fellow is missing from the page | Does the row have a name and a batch? Is it marked `Yes` under "Hide from website"? The "needs attention" issue lists the reason |
+| Error `Tab "Form responses 1": column(s) not found: "…"` (or `appearing more than once`) | A column was renamed, deleted or duplicated. The message names it: rename it back to exactly that text (the list: `docs/SOCIAL-CHANGEMAKERS-SHEET-SCHEMA.md`, "Fixed names") |
+| Error `Tab "Form responses 1" not found (tabs in this Sheet: …)` | The tab was renamed. Rename it back to exactly `Form responses 1` |
+| A fellow is missing from the page | Does the row have a name and a batch? The "needs attention" issue lists the reason |
 | A fellow is in the wrong place | Batches are newest first (by the first year written in the batch); inside a batch, by **Order to post within batch** (a whole number), then A→Z. A row without a number goes last and is listed in the "needs attention" issue |
 | Two batches that should be one | They are one batch only if their first year is the same ("23-24" and "2023-24" are; "23-24" and "Batch 2023" are not unless the year matches). Write the batch the same way on every row |
 | A photo is missing (initials are shown) | Is it a file upload (not an image pasted into the cell)? Does the link open for the account that runs the script? The "needs attention" issue names the row |
