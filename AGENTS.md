@@ -23,7 +23,7 @@ npm run dev          # auto-syncs content, then starts dev server at localhost:5
 npm run build        # auto-syncs content, then builds to dist/
 npm run content:validate   # YAML syntax, every local file path, the four Sheet snapshots, formUrl, email / lives-impacted consistency
 npm run lint         # ESLint (includes the jsx-no-literals CMS guard) — run in CI (deploy.yml)
-npm test             # Vitest unit/component tests (46 files, 532 tests) — run in CI (deploy.yml)
+npm test             # Vitest unit/component tests (50 files, 612 tests) — run in CI (deploy.yml)
 npm run test:e2e     # Playwright against the dev server (local only)
 npm run test:e2e:site  # Playwright against the built base-path dist/ (Chromium) — run in CI after the build
 ```
@@ -138,6 +138,16 @@ SocialChangemakers (/education-for-harmony/social-changemakers) — imports the 
 ```
 Live since 2026-11-23. See §8 "Social Changemakers".
 
+**7 — MCC Sessions pipeline (fifth Sheet integration, same pattern)**
+```
+Google Sheet "MCC and MCCx Overview for Website (Responses)" (Form responses; "Email address" never read)
+    ↓  apps-script/mcc-sessions/Code.gs (v2) — token-gated export/fetchImage only; every row with a session name
+.github/workflows/sync-mcc-sessions.yml → scripts/sync-mcc-sessions.js (+ scripts/lib/mcc-sessions-snapshot.js, social-changemakers-images.js, snapshot-core.js, sync-runner.js)
+    ↓  commits src/data/sheets/mcc-sessions.json + src/data/mcc-sessions-photos.json + public/assets/images/mcc-sessions/
+OrganizeMCCx (/education-for-harmony/mccx, section "Past MCC Sessions") — imports the snapshot at build time
+```
+Code only (2026-12-09): empty snapshot until the owner's setup. See §8 "MCC Sessions".
+
 **Build output.** `npm run build` = `vite build` + `scripts/prerender.mjs`: headless Chromium (Playwright) loads every address in `src/config/siteRoutes.js` (17 primary pages + one per Resource Centre row; the sitemap leaves out Social Changemakers) from `dist/` and saves the rendered HTML, plus forwarding pages for `REDIRECT_ROUTES`, `404.html` and `llms-full.txt` (§10).
 
 ### Routing
@@ -232,6 +242,7 @@ tide-new/
 │   │   │   └── PhotoStrip.jsx       ← photo strip moved by one sub-pixel transform: eased drift, drag/swipe/wheel with momentum, arrow buttons; pauses on hover; a tap or Enter opens the photo in a translucent Lightbox
 │   │   ├── home/                   ← homepage sections: HomeHero, HomeMission, HomePrograms, HomeJourney, HomePartners, HomeCta (§4)
 │   │   ├── changemakers/           ← Past SCF: FellowCard, FellowPhotos, FellowProfile (§4)
+│   │   ├── mccx/                   ← Past MCC Sessions: SessionCard, SessionDialog (§4)
 │   │   ├── library/                ← Pramaan Resource Centre (/pramaan/resource-centre)
 │   │   │   ├── LibraryFilters.jsx   ← sidebar/drawer filters: Ownership + Subject pickers (listing/PickerField), type tiles, grade pills; variant card | drawer
 │   │   │   ├── LibraryDropdown.jsx  ← rounded listbox replacing <select> (no longer rendered since the sort menu was removed 2026-11-30); exports FOCUS_PILL, used site-wide (see §11 focus note)
@@ -279,7 +290,7 @@ tide-new/
 │   │   ├── get-involved/
 │   │   │   ├── Volunteer.jsx
 │   │   │   ├── Donate.jsx             ← intro + large impact figure + bank-transfer card (icon-only copy buttons) + blue banner (WaveDivider) with Email/WhatsApp buttons
-│   │   │   └── OrganizeMCCx.jsx  ← served at /education-for-harmony/mccx
+│   │   │   └── OrganizeMCCx.jsx  ← served at /education-for-harmony/mccx; its "Past MCC Sessions" come from the MCC Sessions snapshot (waiting row when empty)
 │   │   ├── SocialChangemakers.jsx ← Past SCF profiles from the Social Changemakers snapshot (waiting grid when empty), served at /education-for-harmony/social-changemakers (linked only from Education for Harmony)
 │   │   ├── resources/            ← the Pramaan screens
 │   │   │   ├── AblHome.jsx          ← /pramaan: stats bar + type cards (from the Resource Centre snapshot), about, photo strip
@@ -308,6 +319,7 @@ tide-new/
 │   │   ├── publications.js       ← Publications thresholds (THRIVE_PAGE_SIZE 12, TIDE_PAGE_SIZE 12, NEW_BADGE_DAYS 120, LANDSCAPE_RATIO 1.2), HERO_CHART (both off), TYPE_ICON_RULES, SCHEMA_TYPE_BY_ICON, PUBLICATION_PAGES
 │   │   ├── partners.js           ← Partners rules: PRIORITY_ORDER, LAST_CATEGORIES (Others last), SLIDE_INTERVAL_MS, SLIDE_RESUME_MS (also imported by scripts/lib/partners-snapshot.js)
 │   │   ├── changemakers.js       ← FELLOWS_PAGE_SIZE (12)
+│   │   ├── mccSessions.js        ← SESSIONS_PAGE_SIZE (9), CARD_THEMES (3)
 │   │   └── siteRoutes.js         ← public addresses for the build: PRIMARY_ROUTES (sitemap: false for SCF), RESOURCE_ROUTE, REDIRECT_ROUTES (prerender + sitemap.xml)
 │   │
 │   ├── utils/
@@ -341,7 +353,9 @@ tide-new/
 │   │   ├── sheets/publications.json      ← Publications snapshot (TIDE + THRIvE rows, allowlisted fields) — from scripts/sync-publications.js
 │   │   ├── social-changemakers-photos.json ← Past SCF photo/poster paths — from scripts/sync-social-changemakers.js
 │   │   ├── sheets/partners.json          ← Partners snapshot (allowlisted fields; static preview until the owner's setup) — from scripts/sync-partners.js
-│   │   └── sheets/social-changemakers.json ← Past SCF snapshot — from scripts/sync-social-changemakers.js
+│   │   ├── sheets/social-changemakers.json ← Past SCF snapshot — from scripts/sync-social-changemakers.js
+│   │   ├── mcc-sessions-photos.json ← Past MCC Sessions photo paths — from scripts/sync-mcc-sessions.js
+│   │   └── sheets/mcc-sessions.json ← Past MCC Sessions snapshot — from scripts/sync-mcc-sessions.js
 │   │
 │   └── test/                     ← Vitest + Testing Library (see §12)
 │       ├── setup.js · utils/renderWithProviders.jsx (not used by any test; knip, P5)
@@ -353,7 +367,7 @@ tide-new/
 │
 ├── public/
 │   (no 404.html / robots.txt / sitemap.xml / llms.txt here: all generated at build — siteDataPlugin + scripts/prerender.mjs)
-│   └── assets/                   ← images; assets/images/{pramaan-library,publications,partners,social-changemakers}/ hold the synced WebPs (bot-owned); assets/images/shared/ holds the logo, banner texture (WebP + PNG) and placeholder.svg
+│   └── assets/                   ← images; assets/images/{pramaan-library,publications,partners,social-changemakers,mcc-sessions}/ hold the synced WebPs (bot-owned); assets/images/shared/ holds the logo, banner texture (WebP + PNG) and placeholder.svg
 │
 ├── scripts/
 │   ├── yaml-to-json.js          ← YAML → JSON sync (predev/prebuild hook)
@@ -374,10 +388,11 @@ tide-new/
 │   ├── lib/partners-snapshot.js ← its rules: allowlist, priority check (PRIORITY_ORDER), name-is-link, possible-duplicate per section, email scrub, removal limits
 │   ├── lib/partners-images.js   ← logo rendering (sharp): trim (trimBorders from publications-images.js), fit ≤ 400×400, transparency kept, never cropped
 │   ├── sync-social-changemakers.js · lib/social-changemakers-snapshot.js · lib/social-changemakers-images.js ← Past SCF sync, rules, photo rendering
+│   ├── sync-mcc-sessions.js · lib/mcc-sessions-snapshot.js ← Past MCC Sessions sync + rules (photos rendered by the Past SCF renderer)
 │   ├── lib/image-safety.js      ← assertSafeImage: JPEG/PNG/WebP/GIF by magic bytes, ≤ 100 MP — first step of every image pipeline (P4)
 │   ├── lib/snapshot-core.js     ← shared rules for any Sheet sync: safe ids, content hash, photo plan, removal/photo-deletion limits, Drive-link readers, photoFileBase, cleanString, isHttpUrl, withoutAccountId, reportText — tested in src/test/scripts/
 │   ├── lib/sync-runner.js       ← shared I/O for every sync script: .env.development loader (per prefix), token redaction, fetch + retry, report, GITHUB_OUTPUT, photo download/delete loops — tested in src/test/scripts/syncRunner.test.js
-│   ├── ci/alert-issue.sh        ← open/update/close the owner-alert GitHub Issues (used by all six workflows)
+│   ├── ci/alert-issue.sh        ← open/update/close the owner-alert GitHub Issues (used by all seven workflows)
 │   └── a11y-audit.cjs           ← axe-core scan across every route (manual — see §12). Scrolls the full page first so whileInView animations settle before scanning — don't shorten that wait, it was added after a confirmed false positive.
 │
 ├── docs/
@@ -408,11 +423,13 @@ tide-new/
     ├── sync-pramaan-library.yml    ← runs scripts/sync-pramaan-library.js every 6 h at :47, on Sheet change and manually; own concurrency group
     ├── sync-publications.yml       ← runs scripts/sync-publications.js every 6 h at :27, on Sheet change and manually; own concurrency group publications-sync
     ├── sync-partners.yml           ← runs scripts/sync-partners.js every 6 h at :07, on Sheet change and manually; own concurrency group partners-sync
-    └── sync-social-changemakers.yml ← runs scripts/sync-social-changemakers.js every 6 h at :17, on Sheet change and manually; group social-changemakers-sync
+    ├── sync-social-changemakers.yml ← runs scripts/sync-social-changemakers.js every 6 h at :17, on Sheet change and manually; group social-changemakers-sync
+    └── sync-mcc-sessions.yml ← runs scripts/sync-mcc-sessions.js every 6 h at :37, on Sheet change and manually; group mcc-sessions-sync
 apps-script/pramaan-library/Code.gs ← the Resource Centre Sheet's Apps Script v2 (source of truth, pasted into Google by the owner; no public listing; consent filter; fixed tab + column names via readTab_/mapColumns_, 2026-12-09)
 apps-script/publications/Code.gs    ← the Publications Sheet's Apps Script v1 (same pattern; no approval column — every TIDE/THRIvE row with a title)
 apps-script/partners/Code.gs        ← the Partners Sheet's Apps Script v1 (same pattern; no approval column — every row with a type and a name)
 apps-script/social-changemakers/Code.gs ← the Past SCF Sheet's Apps Script v2 (same pattern; every row with a Name and an SCF Batch; fixed tab + column names, 2026-12-09)
+apps-script/mcc-sessions/Code.gs ← the MCC Sessions Sheet's Apps Script v2 (same pattern; every row with a session name; fixed tab + column names from the start)
 ```
 
 ---
@@ -740,6 +757,13 @@ Search engines: the list page may be listed (old WordPress Fellowship pages forw
 - `FellowPhotos({ fellow, photos, text, frameClass })` — the card's still 4:5 photo (owner decision: no switching on cards): `photos` = `getFellowPhotos(id)` (`src/utils/changemakersPhotos.js`); the fellow H (`object-[center_25%]`), else the field work I, else an initials poster (`personInitials`, gradient `POSTERS[posterIndex(id)]`, fixed class strings). Switching H ↔ I lives in `FellowProfile`'s `Portrait` (round 44px button + tooltip).
 - `FellowProfile({ fellow, prev, next, text, onClose, onGo, onPlay, videoOpen, position })` — redesigned 2026-11-23 (see the file header for the layout by window size; `position` = `{ at, total }` → `profile.position` "3 of 10"; initial focus on the name heading; body = full-height `Portrait` panel | one column (about → work → next; short content centred); `overflow-x-hidden` on the scroll body (the sideways slide otherwise flashes the site's blue scrollbar); work = `WorkTile` (the poster stretches to the tile height whatever the label length; 1–3 per row via `WORK_COLS`, three in a row only from `lg`, labels clamped to 3 lines, 2 from `lg`, full label as `title`); the roomier type applies only on windows ≥ 1280 wide **and** ≥ 860 tall (arbitrary media variant), so 1366×768 still fits; `NextSteps` clamps to 3 lines with Read more / Show less (`profile.readMore` / `readLess`, shown only when cut, measured with a ResizeObserver); tooltips via the `peer` pattern on hover / `:focus-visible` only). Earlier description: — `role="dialog"` labelled by the name (h2); `useFocusTrap` + `useModalBehavior` (inactive while a video plays, so Escape belongs to the player; ← / → via `onKeyExtra`, ignored inside the iframe). Phones: full-screen sheet; reduced motion: fade. `<header>` at the top (batch pill, h2 name, project; `HeaderButton`s for previous / next — `aria-label` "Previous fellow: {name}", name tooltip, disabled at the ends — and close). Body: `lg:grid-cols-[15rem_1fr_1fr]` (photo + `WorkRow`s | About | What's next), `md:grid-cols-[13rem_1fr]`, stacked on phones; no footer. Sized to fit without scrolling at the longest answers the form allows (checked at 1440×900 down to 768×1024). Left (sticky md+): `Portrait` (4:3 on phones, 4:5 md+; the round 44px icon with tooltip switches H/I, cross-fading). `WorkRow`s under the photo (poster thumbnail from `getFellowPhotos(id).video` / `.testimonial` when present: film, "{firstName} in their own words"; the write-up as an `<a target="_blank">` to Drive `/view` (`profiles.work.opensInNewTab` for screen readers), "About the project" (G), "What's next" (L). Footer nav with the previous / next names.
 Helpers in `src/utils/changemakers.js`: `personInitials`, `firstName`, `posterIndex`, `fellowsInOrder`, `matchesFellow` (every word in name + project, accents ignored) (+ `batchYear`, `orderNumber`, `compareFellows`, `groupByBatch`).
+
+### Past MCC Sessions components (`src/components/mccx/`)
+
+Used by `PastSessions({ sessions })` in `src/pages/get-involved/OrganizeMCCx.jsx` (the page passes `sessionsInOrder(snapshot.resources)`; an empty list renders `PlaceholderSessions`, the former pinned-print waiting row). The section: eyebrow + h2 `past.title` + intro + figures (`withValue`, sessions · students total · since first year; no count-up), a `role="search"` panel with `SearchBox` (`matchesSession`: every text field) + a Year `FilterMenu` (only with ≥ 2 years; counts follow the search) + `ActiveFilters`, a results line (`role="status"`, `#sessions`), a 1/2/3-column grid, `SESSIONS_PAGE_SIZE` (9) per page with `PublicationsPagination` (renders nothing for one page), a no-match state, and one `SessionDialog` (`?session=<id>`; the page passes `noindex` to `SeoHead` while one is open — it names student organisers). Text: `get-involved-mccx.yaml` `past`.
+- `SessionCard({ session, text, index, onOpen })` — `motion.li` + tilt; `article.tilt-3d.tilt-lift` + `TiltGlare`, plain `onClick` (ignores clicks on its buttons); 4:3 photo (`getSessionPhoto`, `src/utils/mccSessionsPhotos.js`; `alt=""` — the heading names it) or a navy placeholder with a `Landmark` icon; MCC/MCCx badge (`sessionFormat`); date (`formatPublicationDate`) · students (`past.studentsLabel`); h3 = host (`sessionHost`) as a `<button>` (`past.openLabel`); description clamped to 3 lines; up to `CARD_THEMES` theme tags (`sessionThemes`) + "+n"; the `past.cta` cue (`aria-hidden`).
+- `SessionDialog({ session, prev, next, text, onClose, onGo, position })` — FellowProfile's pattern (`useFocusTrap`, `useModalBehavior` with ← / →, focus on the h2 host, shared-axis slide, reduced motion = fade): navy band (badge, date, students, h2 host, full name when different, prev / "n of N" / next, close), photo whole over its blurred copy, then "About", "Student proposals" (`parseProjects`: numbered list, theme as h4), "Who took part" (organisers, experts); empty parts are left out (`past.dialog.empty` when nothing is left).
+Helpers in `src/utils/mccSessions.js` (also imported by the sync rules): `sessionFormat`, `sessionHost`, `sessionYear`, `isPlaceholderText`, `studentCount`, `parseProjects`, `sessionThemes`, `sessionsInOrder`, `matchesSession`.
 
 ### Layout components
 
@@ -1113,6 +1137,10 @@ Snapshot: `{ schemaVersion: 1, section: "partners", success, lastUpdated, conten
 
 Same snapshot mode. **Live since 2026-11-23** (first sync commit `beb5ed0`; setup: `docs/SOCIAL-CHANGEMAKERS-SETUP-GUIDE.md`). `src/data/sheets/social-changemakers.json`, `social-changemakers-photos.json` and `public/assets/images/social-changemakers/` are written only by the sync bot. Pieces: `apps-script/social-changemakers/Code.gs` (v2; tab "Form responses 1" + COLUMNS by exact name, all required — timestamp, order, batch, name, project, summary, photo, fieldPhoto, video, nextSteps, testimonial, writeup; "Hide from website" removed 2026-12-09; `videoEmbed_` exports a Drive video only if `getSharingAccess()` is ANYONE / ANYONE_WITH_LINK; photo ids `<id>` and `<id>__field`), `scripts/sync-social-changemakers.js`, `scripts/lib/social-changemakers-snapshot.js` (`normalizeChangemakers` → `{ resources, photoLinks, problems }` — photo links never in the snapshot; `buildChangemakersSnapshot` → `meta { total, batches }`; `validateChangemakers`; `planChangemakersPhotos(photoLinks, …)`), `scripts/lib/social-changemakers-images.js` (`renderFellowPhoto`: rotate, fit ≤ 1200, WebP), `.github/workflows/sync-social-changemakers.yml` (:17, group `social-changemakers-sync`), `checkSocialChangemakersSnapshot()` in `scripts/validate-content.js`, `src/utils/changemakers.js` (`batchYear`, `orderNumber`, `compareFellows`, `groupByBatch` — imported by the page and the sync). Tests: `socialChangemakersAppsScript` (18), `socialChangemakersSnapshot` (13), `socialChangemakersImages` (4), `pages/socialChangemakers` (13). The write-up (T) is exported like a video: `documentEmbed_` → Drive `/preview` only when shared publicly; `writeupUrl` in the allowlist.
 
+### MCC Sessions (fifth Sheet integration)
+
+Same snapshot mode, built 2026-12-09 with an **empty** snapshot; not live until the owner's setup (`docs/MCC-SESSIONS-SETUP-GUIDE.md`). `src/data/sheets/mcc-sessions.json`, `mcc-sessions-photos.json` and `public/assets/images/mcc-sessions/` are written only by the sync bot. Pieces: `apps-script/mcc-sessions/Code.gs` (v2 from the start; tab "Form responses 1" + COLUMNS by exact name, all required — timestamp, photo, name, date, description, students, organisers, experts, projects; read from the owner's .xlsx export 2026-12-09; dates via `formatDate_` in the Sheet's time zone; photo id = the session id; publish gate = a session name; heartbeat 08:00 UTC), `scripts/sync-mcc-sessions.js` (photos rendered by `renderFellowPhoto` from `social-changemakers-images.js`), `scripts/lib/mcc-sessions-snapshot.js` (`normalizeMccSessions` → `{ resources, photoLinks, problems }`; allowlist `id, name, date, description, students, organisers, experts, projects`; placeholder text in description / organisers / experts dropped + reported ("Key project details" published as typed, owner decision 2026-12-09); `buildMccSessionsSnapshot`, `validateMccSessions`, `planMccSessionsPhotos`), `.github/workflows/sync-mcc-sessions.yml` (:37, group `mcc-sessions-sync`), `checkMccSessionsSnapshot()` in `scripts/validate-content.js`, `src/utils/mccSessions.js` (shared with the page). Both name columns are published (owner decision 2026-12-09). Tests: `mccSessionsAppsScript` (14), `mccSessionsSnapshot` (20), `pages/mccSessions` (7); the sync was run against a fake Apps Script server (publish, no-change, photo cap continuing, mass-removal refusal, token never printed).
+
 ## 9. Common Tasks
 
 ### Update page content
@@ -1421,8 +1449,10 @@ npm run test:ui        # Vitest UI
 | `scripts/cmsGuard.test.js` | 22 | the lint guard fires on 14 hard-coded-text patterns and passes 8 good ones |
 | `scripts/seoBuild.test.js` | 16 | prerender helpers: `outputFiles` (folder + decoded names), `checkPage`, forwarding pages, `relativePreloads`, robots/sitemap |
 | `scripts/securitySanitizers.test.js` | 21 | a malicious value per published Sheet field in each sync; report escaping; SVG/TIFF/pixel bomb/EXIF; `jsonLdText`; render URLs; CSP |
-| `scripts/workflowSecurity.test.js` | 9 | six workflows: no untrusted `${{ }}` in `run:`, no fork/comment triggers, boolean inputs, SHA pins, `persist-credentials: false`, permissions, token-free sync step |
+| `scripts/workflowSecurity.test.js` | 9 | seven workflows: no untrusted `${{ }}` in `run:`, no fork/comment triggers, boolean inputs, SHA pins, `persist-credentials: false`, permissions, token-free sync step |
 | `scripts/syncRunnerSafety.test.js` | 14 | sync safety paths: refuse/exit 1, retries + redaction, version gate, photo failure keeps the previous file, per-run cap, delete guard, write only on change, sorted manifests |
+| `scripts/mccSessionsAppsScript.test.js` / `…Snapshot` | 14 / 20 | the MCC Sessions Apps Script (no public listing, email never read, v2 contract, triggers) and sync rules + shared helpers (badge/host, year, numbered projects, placeholders, order, search, limits, photo plan) |
+| `pages/mccSessions.test.jsx` | 7 | Past MCC Sessions on the MCCx page: waiting row when empty, newest first, figures, Year filter + chip, search, 9 per page and page links only beyond 9, dialog with projects and people, empty parts left out |
 | `scripts/socialChangemakersAppsScript.test.js` / `…Snapshot` / `…Images` | 13 / 13 / 4 | the Past SCF Apps Script, sync rules, photo rendering |
 | `utils/listingEdgeCases.test.js` | 19 | the four listings with 0/1/500 rows, long/duplicate/Unicode titles, URL parsing, nav ↔ routes |
 | `utils/scriptLang.test.js` | 7 | Gujarati runs and `lang` for `LangText` / `textLang` |
@@ -1440,7 +1470,7 @@ npm run test:ui        # Vitest UI
 | `scripts/snapshotCore.test.js` | 18 | shared sync rules: hash, photo plan (never deletes on a Drive failure), deletion cap, helpers (both Drive-link readers, `photoFileBase`, `cleanString` vs `cleanStringCollapseSpaces`, `planListPhotos`) |
 | `scripts/syncRunner.test.js` | 6 | shared sync plumbing (`sync-runner.js`): token redaction, delete guard, `.env.development` loader (prefix only, never overrides), report texts, `readJson` fallback |
 | `scripts/libraryAppsScript.test.js` | 20 | the Resource Centre Apps Script in a simulated Google environment (sandbox + fake Google services: `src/test/scripts/helpers/fakeAppsScript.js`, shared with the Publications test); fixed tab + column names, column order |
-| `scripts/sheetContract.test.js` | 8 | every Sheet script moved to the fixed tab + column contract has the identical `readTab_` / `mapColumns_` helper block, a `TAB_NAME`, and no tab guessing or start-of-text column regexes (all four scripts; a new Code.gs must be added to the list) |
+| `scripts/sheetContract.test.js` | 7 | every Sheet script moved to the fixed tab + column contract has the identical `readTab_` / `mapColumns_` helper block, a `TAB_NAME`, and no tab guessing or start-of-text column regexes (all five scripts; a new Code.gs must be added to the list) |
 | `scripts/publicationsSnapshot.test.js` | 13 | Publications sync rules (Field of Work splitting, allowlist, email scrub, org spelling, links/dates, `www.`/`doi.org` completion, `possible-duplicate`, order, per-page limits, photo plan) |
 | `scripts/publicationsImages.test.js` | 6 | thumbnail rendering (`publications-images.js`): trims black bars, TIDE cover kept whole, tall THRIvE image cropped to exactly 3:4, 16:10 slide kept in its shape, wide logo strip cropped to 16:9, an all-border image left unchanged, non-image bytes throw |
 | `scripts/publicationsAppsScript.test.js` | 18 | the Publications Apps Script in a simulated Google environment (no public listing, never outputs email/Timestamp, publish gate, fixed tab + column names, column order, link completion, ids incl. rows without a Timestamp, triggers, dispatch) |
@@ -1465,7 +1495,7 @@ Two Playwright configs (audit P6, 2026-11-24):
 npm run test:e2e         # playwright.config.js — the dev server (starts/reuses npm run dev on :5173, or E2E_DEV_URL); chromium, workers 1; local only (62 tests)
 npm run test:all         # unit + dev-server e2e
 # built site — needs a base-path build first: $env:GITHUB_ACTIONS='true'; npm run build  (global setup refuses a dist/ without the base)
-npm run test:e2e:site    # playwright.site.config.js, Chromium, without the @matrix sizes — the CI set (170 tests)
+npm run test:e2e:site    # playwright.site.config.js, Chromium, without the @matrix sizes — the CI set (177 tests)
 npm run test:e2e:full    # Chromium + Firefox + WebKit + full responsive matrix (nightly workflow; 948 passed / 2 skipped on 2026-11-24)
 npm run test:e2e:visual  # screenshot baselines (Windows only, local; e2e/visual/README.md explains updating them)
 ```
@@ -1491,7 +1521,7 @@ Uses `@playwright/test` (Chromium) + `@axe-core/playwright` (tags wcag2a/aa, 21a
 
 ### CI
 
-Six workflows (§10): `deploy.yml` (lint, `content:validate`, unit tests, build + prerender, `check:dist`, built-site e2e incl. the axe spec, deploy), `e2e-nightly.yml` (all three browsers + the full matrix), and the four syncs. Not in CI: the dev-server e2e, the visual baselines and `scripts/a11y-audit.cjs`.
+Seven workflows (§10): `deploy.yml` (lint, `content:validate`, unit tests, build + prerender, `check:dist`, built-site e2e incl. the axe spec, deploy), `e2e-nightly.yml` (all three browsers + the full matrix), and the five syncs. Not in CI: the dev-server e2e, the visual baselines and `scripts/a11y-audit.cjs`.
 
 ---
 

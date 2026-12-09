@@ -32,10 +32,64 @@ whatIs:
     - src: "/assets/images/projects-mcc/mcc-group-chart-work.webp"
       label: "GGIS 2025"
 
-# Placeholder until the past-sessions Sheet is connected (same Sheet -> Apps Script flow as Pramaan).
+# Past MCC Sessions. The sessions themselves come from the Sheet "MCC and MCCx Overview for Website
+# (Responses)" (docs/MCC-SESSIONS-SHEET-SCHEMA.md); everything around them is written here.
 past:
   title: "Past MCC Sessions"
+  # Shown while no session has been published yet (with the "Coming soon" badge).
   body: "Photos and stories from MCC sessions at schools, colleges and organisations will be shared here."
+  # Shown above the list once sessions are published.
+  eyebrow: "Our sessions"
+  intro: "Schools, colleges and organisations that have hosted a Model City Council. Open a session to see what the students proposed."
+  # The figures under the heading; {n} = a number from the Sheet. A line is left out when its number is unknown.
+  stats:
+    sessions: "{n} sessions"
+    sessionsOne: "{n} session"
+    students: "{n} students"
+    since: "since {n}"
+  search:
+    label: "Search sessions"
+    placeholder: "School, theme or name"
+    clearLabel: "Clear search"
+    shortcutKey: ""
+  yearLabel: "Year"
+  allYears: "All years"
+  # The removable chip for the words searched; {q} = those words. {name} = a chip's label.
+  searchChip: "“{q}”"
+  removeFilter: "Remove filter: {name}"
+  clearAll: "Clear all"
+  # Above the grid. {from}–{to} = the sessions on this page, {count} = all that match.
+  results: "Showing {from}–{to} of {count} sessions"
+  resultsOne: "Showing 1 session"
+  noMatch: "No session matches your search."
+  noMatchClear: "Clear search and filters"
+  pagination:
+    label: "Pages"
+    previous: "Previous"
+    next: "Next"
+    pageLabelTemplate: "Page {n}"
+  # One card. {n} = the number of students; {more} = themes not shown on the card.
+  studentsLabel: "{n} students"
+  moreThemes: "+{more}"
+  cta: "View session"
+  # Read by screen readers for each card (the whole card opens the session). {name} = the session's host.
+  openLabel: "View session: {name}"
+  # Photo descriptions for screen readers. {name} = the session's full name.
+  photoAlt: "{name}"
+  # A session's window.
+  dialog:
+    navLabel: "Sessions"
+    prev: "Previous session"
+    next: "Next session"
+    close: "Close"
+    # {at} of {total} sessions in the list being looked at.
+    position: "{at} of {total}"
+    aboutHeading: "About"
+    projectsHeading: "Student proposals"
+    peopleHeading: "Who took part"
+    organisersLabel: "Student organisers"
+    expertsLabel: "Experts"
+    empty: "More details coming soon."
 
 steps:
   sectionBadge: "Process"

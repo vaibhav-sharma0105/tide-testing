@@ -4,15 +4,17 @@
 
 **When do I need this?** Fine-grained GitHub tokens expire on a date you chose when creating them (commonly 1 year). The Resource Centre Sheet ("Contributing to Pramaan; Educators' Resource Bank (Responses)") uses one, stored in its Apps Script as `GITHUB_PAT` (recommended name `pramaan-library-sheet`), to tell GitHub "the Sheet changed, update the website". When it expires, Sheet edits stop reaching the website quickly — they then wait for the automatic run every 6 hours. Reminders beforehand: GitHub's own email to the token's owner, and — only if GitHub reports the expiry date to the script, which is not documented — an Apps Script email **"[Pramaan Library website] GitHub token expires in N day(s)"**. **The reliable reminder is your own calendar entry** made when you create the token.
 
-> **There is one token per Sheet.** Two Sheets can update the website, each with its own token in its own Apps Script:
+> **There is one token per Sheet.** Five Sheets can update the website, each with its own token in its own Apps Script:
 >
 > | Sheet | Token name | Emails from its script start with | Its GitHub workflow |
 > |---|---|---|---|
 > | "Contributing to Pramaan; Educators' Resource Bank (Responses)" (Resource Centre) | `pramaan-library-sheet` | `[Pramaan Library website]` | **Sync Pramaan Library** |
 > | "TIDE THRIvE Publications (Responses)" (Publications pages) — set up 2026-11-20; the owner said (2026-11-21) its token has Actions read/write and a calendar reminder one year out | `publications-sheet` (recommended name; the name actually used was not recorded) | `[Publications website]` | **Sync Publications** |
-> | "TIDE/THRIvE Partners (Responses)" (Partners page) — not set up yet (2026-11-21) | `partners-sheet` (recommended name) | `[Partners website]` | **Sync Partners** |
+> | "TIDE/THRIvE Partners (Responses)" (Partners page) — live via the sync since 2026-11-28 | `partners-sheet` (recommended name) | `[Partners website]` | **Sync Partners** |
+> | "Social Changemakers' Fellowship Completion Form (Responses)" (Past SCF page) — set up 2026-11-23; token expiry about 2027-11-23 (`docs/OPERATIONS-INVENTORY.md`) | `social-changemakers-sheet` | `[Social Changemakers website]` | **Sync Social Changemakers** |
+> | "MCC and MCCx Overview for Website (Responses)" (Past MCC Sessions on the MCCx page) — not set up yet (2026-12-09) | `mcc-sessions-sheet` (recommended name) | `[MCC Sessions website]` | **Sync MCC Sessions** |
 >
-> The steps below are written for the Resource Centre Sheet. For the Publications and Partners Sheets do exactly the same in **their own** Apps Script, with that token name and workflow. Renewing one token never affects the others.
+> The steps below are written for the Resource Centre Sheet. For the other Sheets do exactly the same in **their own** Apps Script, with that token name and workflow. Renewing one token never affects the others.
 >
 > The older Pramaan Sheet's script and its token are no longer used by the website (see `docs/PRAMAAN-HARDENING-PLAN.md` §13).
 

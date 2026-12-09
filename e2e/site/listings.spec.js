@@ -1,4 +1,4 @@
-// Filters, search, pagination and the address (URL state) on the four Sheet-backed listings of the
+// Filters, search, pagination and the address (URL state) on the five Sheet-backed listings of the
 // built site. Expected numbers are counted here from the committed snapshots (read only), so a sync
 // that changes the data doesn't break the tests; labels come from the page YAML (src/data/*.json).
 import { test, expect, go, sitePath, ready } from './fixtures.js'
@@ -6,6 +6,8 @@ import library from '../../src/data/sheets/pramaan-library.json' with { type: 'j
 import publications from '../../src/data/sheets/publications.json' with { type: 'json' }
 import partners from '../../src/data/sheets/partners.json' with { type: 'json' }
 import fellows from '../../src/data/sheets/social-changemakers.json' with { type: 'json' }
+import mccSessions from '../../src/data/sheets/mcc-sessions.json' with { type: 'json' }
+import mccText from '../../src/data/get-involved-mccx.json' with { type: 'json' }
 import tideText from '../../src/data/tide-publications.json' with { type: 'json' }
 import thriveText from '../../src/data/thrive-publications.json' with { type: 'json' }
 import partnersText from '../../src/data/about-our-partners.json' with { type: 'json' }
@@ -203,5 +205,35 @@ test.describe('Social Changemakers', () => {
     await expect.poll(() => sitePath(page)).not.toMatch(/fellow=/)
     // Focus is back on a fellow's card (the one that opened it, or the one moved to), not lost to <body>.
     await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('main article'))).toBe(true)
+  })
+})
+
+test.describe('Past MCC Sessions', () => {
+  const list = mccSessions.resources
+  const SIZE = 9 // SESSIONS_PAGE_SIZE in src/config/mccSessions.js
+
+  test('without published sessions the section waits; with them, 9 per page and page links only beyond 9', async ({ page }) => {
+    await go(page, '/education-for-harmony/mccx')
+    if (list.length === 0) {
+      await expect(page.getByText(mccText.past.body)).toBeVisible()
+      return
+    }
+    await expect(page.locator('#past-sessions article')).toHaveCount(Math.min(SIZE, list.length))
+    await expect(page.getByRole('navigation', { name: mccText.past.pagination.label })).toHaveCount(list.length > SIZE ? 1 : 0)
+  })
+
+  test('a session opens as a dialog, shares ?session=, closes with Escape and returns focus', async ({ page }) => {
+    test.skip(list.length === 0, 'empty snapshot: the waiting row is shown')
+    await go(page, '/education-for-harmony/mccx')
+    const card = page.locator('#past-sessions article h3 button').first()
+    await card.focus()
+    await page.keyboard.press('Enter')
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    await expect.poll(() => sitePath(page)).toMatch(/[?&]session=/)
+    await page.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
+    await expect.poll(() => sitePath(page)).not.toMatch(/session=/)
+    await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('#past-sessions article'))).toBe(true)
   })
 })

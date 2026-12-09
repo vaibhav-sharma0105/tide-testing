@@ -23,7 +23,7 @@ npm run dev            # syncs content, then starts Vite on http://localhost:517
 
 ### Environment variables
 
-None are needed to run or build the site: every page, including the Pramaan Resource Centre, reads committed data. `.env.development` is gitignored; `.env.example` lists the only variables, which are used just to run the four Sheet syncs locally (`npm run content:sync-pramaan-library`, `npm run content:sync-publications`, `npm run content:sync-partners`, `npm run content:sync-social-changemakers`):
+None are needed to run or build the site: every page, including the Pramaan Resource Centre, reads committed data. `.env.development` is gitignored; `.env.example` lists the only variables, which are used just to run the five Sheet syncs locally (`npm run content:sync-pramaan-library`, `npm run content:sync-publications`, `npm run content:sync-partners`, `npm run content:sync-social-changemakers`, `npm run content:sync-mcc-sessions`):
 
 | Variable | Purpose |
 |---|---|
@@ -47,12 +47,13 @@ The Contribute page's Google Form link is not a variable: it is `formUrl` in `co
 | `npm run test:e2e:full` / `test:e2e:visual` | Same in Chromium, Firefox and WebKit with the full screen-size matrix (nightly CI) / screenshot baselines (local, Windows; see `e2e/visual/README.md`) |
 | `npm run test:all` | Unit tests, then dev-server e2e |
 | `npm run content:sync` | Convert `content/**/*.yaml` into `src/data/*.json` |
-| `npm run content:validate` | Check YAML syntax and that referenced image files exist (a missing image is a warning); fails if any email or lives-impacted total in `content/` differs from `content/shared/site.yaml`, if the Resource Centre, Publications, Partners or Social Changemakers snapshot or its photo list is malformed, or if the Contribute `formUrl` is not a Google Forms link |
+| `npm run content:validate` | Check YAML syntax and that referenced image files exist (a missing image is a warning); fails if any email or lives-impacted total in `content/` differs from `content/shared/site.yaml`, if the Resource Centre, Publications, Partners, Social Changemakers or MCC Sessions snapshot or its photo list is malformed, or if the Contribute `formUrl` is not a Google Forms link |
 | `npm run content:bootstrap` | Write starter navigation/footer YAML if absent (safe to re-run) |
 | `npm run content:sync-pramaan-library` | Refresh the Resource Centre snapshot and photos from its Sheet (normally run by CI; needs the two variables above) |
 | `npm run content:sync-publications` | Refresh the Publications snapshot and thumbnails from its Sheet (normally run by CI; needs `PUBLICATIONS_API_URL` and `PUBLICATIONS_SYNC_TOKEN` in `.env.development`) |
 | `npm run content:sync-partners` | Refresh the Partners snapshot and logos from its Sheet (normally run by CI; needs `PARTNERS_API_URL` and `PARTNERS_SYNC_TOKEN` in `.env.development`) |
 | `npm run content:sync-social-changemakers` | Refresh the Past Social Changemakers snapshot and photos from its Sheet (normally run by CI; needs `SOCIAL_CHANGEMAKERS_API_URL` and `SOCIAL_CHANGEMAKERS_SYNC_TOKEN`) |
+| `npm run content:sync-mcc-sessions` | Refresh the Past MCC Sessions snapshot and photos from its Sheet (normally run by CI; needs `MCC_SESSIONS_API_URL` and `MCC_SESSIONS_SYNC_TOKEN`) |
 | `node scripts/a11y-audit.cjs [port]` | axe accessibility scan of every route; needs a dev server already running on that port (default 5175, e.g. `npx vite --port 5175`); the report is written to the OS temp folder as `a11y-report.json` |
 
 ## Where content lives
@@ -94,6 +95,8 @@ Repository secrets used by the workflows:
 | `PARTNERS_SYNC_TOKEN` | `sync-partners.yml` |
 | `SOCIAL_CHANGEMAKERS_API_URL` | `sync-social-changemakers.yml` |
 | `SOCIAL_CHANGEMAKERS_SYNC_TOKEN` | `sync-social-changemakers.yml` |
+| `MCC_SESSIONS_API_URL` | `sync-mcc-sessions.yml` |
+| `MCC_SESSIONS_SYNC_TOKEN` | `sync-mcc-sessions.yml` |
 
 Deep links and reloads on GitHub Pages work because every public page is a prerendered file (`about/why-tide.html`, one per Resource Centre row); any other address gets the generated `404.html` (the NotFound page, HTTP 404), on top of which the app renders the matching route. A restore script at the top of `index.html` still handles old `/?/path` links. Serving from a domain root instead of `/tide-testing/` would need the base in `vite.config.js` changed and `SITE_ORIGIN` set for the prerender (absolute `og:image` URLs).
 

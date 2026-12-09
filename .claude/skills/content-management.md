@@ -71,7 +71,7 @@ Sixteen of the 17 page YAMLs carry `meta.breadcrumbName` (every page except `hom
 ### Pipeline C — Google Sheets
 ```
 Snapshot mode (the only Sheet pattern; Pramaan Resource Centre, /pramaan/resource-centre; Publications, /tide/publications + /thrive/publications;
-Partners, /about/our-partners (static preview until the sync is connected); Social Changemakers, /education-for-harmony/social-changemakers):
+Partners, /about/our-partners (static preview until the sync is connected); Social Changemakers, /education-for-harmony/social-changemakers; MCC Sessions, the Past MCC Sessions on /education-for-harmony/mccx):
 Google Sheet → token-gated Apps Script → GitHub Actions sync → src/data/sheets/<slug>.json (+ photos) → page (build time)
 ```
 New Sheet integrations follow `docs/SHEET-INTEGRATION-PLAYBOOK.md` (skill: `.claude/skills/sheet-integration/SKILL.md`). No page reads a Sheet in the browser (the former `useABLData` live read was retired on 2026-11-19; archived in git tag `archive/pramaan-live-read`).
@@ -122,7 +122,7 @@ The former "stranded" pages (Our Results, the six `projects-*` pages, Work With 
 | `site.yaml` | `site.json` | `ui/SeoHead.jsx`, the 18 page files that build breadcrumbs (`site.breadcrumbs.*`) and `src/utils/imagePlaceholder.js` (`placeholderImage`); also read directly by `scripts/siteDataPlugin.js` |
 | `llms.txt` | — (not synced) | Template rendered by `siteDataPlugin.js` into `/llms.txt` |
 
-`src/data/` also holds `pramaan-library-photos.json`, `publications-photos.json`, `partners-photos.json`, `social-changemakers-photos.json` and `sheets/pramaan-library.json`, `sheets/publications.json`, `sheets/partners.json`, `sheets/social-changemakers.json`, which are **not** produced by this pipeline (they come from the four Sheet syncs `sync-pramaan-library`, `sync-publications`, `sync-partners` and `sync-social-changemakers`): 26 generated JSON files (17 + 9) plus those four manifests = 30 files at the top level, and the four snapshots under `sheets/`.
+`src/data/` also holds `pramaan-library-photos.json`, `publications-photos.json`, `partners-photos.json`, `social-changemakers-photos.json`, `mcc-sessions-photos.json` and `sheets/pramaan-library.json`, `sheets/publications.json`, `sheets/partners.json`, `sheets/social-changemakers.json`, `sheets/mcc-sessions.json`, which are **not** produced by this pipeline (they come from the five Sheet syncs `sync-pramaan-library`, `sync-publications`, `sync-partners`, `sync-social-changemakers` and `sync-mcc-sessions`): 26 generated JSON files (17 + 9) plus those five manifests = 31 files at the top level, and the five snapshots under `sheets/`.
 
 ## React Component Import Pattern
 

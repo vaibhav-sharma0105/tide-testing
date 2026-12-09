@@ -74,6 +74,16 @@ Its stakeholder notes named columns by letter wrongly — always map by the real
 with header-only / aggregate queries (`gviz/tq?tq=select * limit 0`, `select count(A) group by D`) — never
 read rows. The stakeholder's letters were wrong again.
 
+**Fifth implementation (2026-12-09, code only — owner setup pending):** MCC Sessions (Past MCC Sessions) — a
+section of an existing page (`/education-for-harmony/mccx`, YAML `get-involved-mccx.yaml` → `past`) fed by
+`apps-script/mcc-sessions/Code.gs` (**v2 contract from the start**), `scripts/sync-mcc-sessions.js`,
+`scripts/lib/mcc-sessions-snapshot.js`, `.github/workflows/sync-mcc-sessions.yml`, `checkMccSessionsSnapshot()`,
+`src/components/mccx/`, `src/utils/mccSessions.js` (shared by page and sync: badge/host from the name, year,
+numbered "Key project details" parsing, placeholder text). Reuses the Past SCF photo renderer and the
+Publications toolbar + pagination (9 per page). Learn the structure from an owner's .xlsx export by reading
+only the header row and the public columns (unzip it; never print personal columns) — the export showed a
+column ("Key project details") the Form's table definition did not list.
+
 **Retired, do not reintroduce:** a browser-side Sheet read (the former `useABLData` hook, a public
 `doGet` listing, a `VITE_*` Sheet URL in the bundle). It was deleted on 2026-11-19
 (`docs/PRAMAAN-HARDENING-PLAN.md` §13); the code is only in the local git tag

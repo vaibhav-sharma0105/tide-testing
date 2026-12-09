@@ -1,0 +1,242 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { CalendarDays, ChevronLeft, ChevronRight, GraduationCap, Landmark, Lightbulb, Users, X } from 'lucide-react'
+import { useFocusTrap } from '../../hooks/useFocusTrap'
+import { useModalBehavior } from '../../hooks/useModalBehavior'
+import { getSessionPhoto } from '../../utils/mccSessionsPhotos'
+import { formatPublicationDate } from '../../utils/publicationFilters'
+import { sessionFormat, sessionHost, parseProjects } from '../../utils/mccSessions'
+
+// One Past MCC Session, opened from the list (the address keeps ?session=<id>, so a session can be
+// shared or reloaded; Escape / Back / the close button shut it and focus returns to the card).
+// Same window as the Past SCF profiles (FellowProfile), fitted to a session:
+//   a navy band on top — MCC/MCCx · date · students, the HOST (h2, the dialog's label, focused on
+//   open), the full name as written in the Sheet, previous / "3 of 10" / next (also ← / →), close;
+//   then the PHOTO shown whole over a blurred copy of itself (never cropped), and ONE reading column:
+//   "About" (F) → "Student proposals" (J, one numbered point per council, the
+//   theme in bold) → "Who took part" (H student organisers, I experts — owner decision
+//   2026-12-09 to publish both).
+// Every part is optional and simply absent when empty. Phones: a full-screen sheet, the photo on top.
+// Moving between sessions slides in that direction; reduced motion: fades only. `text` = YAML `past`.
+
+const fill = (t, vars) => Object.entries(vars).reduce((s, [k, v]) => s.replace(`{${k}}`, () => String(v ?? '')), t ?? '')
+const headingClass = 'flex items-center gap-2.5 font-display text-lg font-semibold text-tide-text'
+const EMPHASIZED_DECEL = [0.05, 0.7, 0.1, 1]
+const EMPHASIZED_ACCEL = [0.3, 0, 0.8, 0.15]
+const tipBase = 'pointer-events-none absolute z-30 whitespace-nowrap rounded-lg bg-white px-2.5 py-1.5 font-body text-xs font-semibold text-tide-text opacity-0 shadow-float ring-1 ring-black/5 transition duration-150 peer-focus-visible:opacity-100 [@media(hover:hover)]:peer-hover:opacity-100'
+
+function BandButton({ onClick, label, tip, children }) {
+  return (
+    <span className="relative flex">
+      <button type="button" onClick={onClick ?? undefined} disabled={!onClick} aria-label={label}
+        className="peer flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors duration-150 hover:bg-white/15 active:bg-white/25 disabled:cursor-default disabled:text-white/30 disabled:hover:bg-transparent">
+        {children}
+      </button>
+      {tip && <span aria-hidden="true" className={`${tipBase} right-0 top-full mt-2`}>{tip}</span>}
+    </span>
+  )
+}
+
+function Photo({ session, photo, text }) {
+  if (!photo) {
+    return (
+      <div aria-hidden="true" className="relative flex min-h-[10rem] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-navy to-primary-dark md:h-full md:min-h-[20rem]">
+        <span className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
+        <span className="absolute -bottom-12 -left-10 h-44 w-44 rounded-full bg-white/5" />
+        <Landmark className="relative h-16 w-16 text-white/70" strokeWidth={1.25} />
+      </div>
+    )
+  }
+  return (
+    <div className="relative w-full bg-navy md:h-full md:min-h-[20rem]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <img src={photo.src} alt="" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-2xl saturate-150" />
+        <span className="absolute inset-0 bg-gradient-to-b from-navy/20 via-navy/30 to-navy/50" />
+      </div>
+      <div className="relative flex justify-center p-4 md:sticky md:top-0 md:h-full md:max-h-[calc(100dvh-10rem)] md:min-h-[20rem] md:items-center md:p-5">
+        <img
+          src={photo.src}
+          width={photo.width}
+          height={photo.height}
+          alt={fill(text.photoAlt, { name: session.name })}
+          className="block h-auto max-h-[40vh] w-auto max-w-full rounded-2xl object-contain shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] ring-1 ring-white/15 md:max-h-[min(30rem,calc(100dvh-14rem))]"
+        />
+      </div>
+    </div>
+  )
+}
+
+// `position` (optional) = { at, total } — where this session is in the list being looked at.
+export default function SessionDialog({ session, prev, next, text, onClose, onGo, position }) {
+  const t = text.dialog
+  const reduce = useReducedMotion()
+  const open = !!session
+  const ref = useFocusTrap(open)
+  const headingRef = useRef(null)
+  const [dir, setDir] = useState(0)
+  const go = useCallback((target, d) => { if (target) { setDir(d); onGo(target.id) } }, [onGo])
+  const onKey = useCallback((e) => {
+    if (e.key === 'ArrowLeft') go(prev, -1)
+    if (e.key === 'ArrowRight') go(next, 1)
+  }, [prev, next, go])
+  useModalBehavior({ active: open ? session.id : null, onClose, onKeyExtra: onKey })
+
+  // Start on the heading (what the window is about), not on a button whose tooltip would pop up.
+  useEffect(() => { if (open) headingRef.current?.focus({ preventScroll: true }) }, [open])
+  // At the first / last session the button just used becomes disabled and drops focus: keep it inside.
+  const id = session?.id
+  useEffect(() => {
+    const el = document.activeElement
+    if (id && ref.current && (!ref.current.contains(el) || el?.disabled)) headingRef.current?.focus({ preventScroll: true })
+  }, [id, prev, next, ref])
+
+  const titleId = 'mcc-session-title'
+  const photo = session ? getSessionPhoto(session.id) : null
+  const projects = session ? parseProjects(session.projects) : []
+  const people = session ? [[t.organisersLabel, session.organisers, GraduationCap], [t.expertsLabel, session.experts, Lightbulb]].filter(p => p[1]) : []
+  const date = session ? formatPublicationDate(session.date) : null
+  const format = session ? sessionFormat(session.name) : null
+  const host = session ? sessionHost(session.name) : ''
+  const hostLabel = (s) => (s ? sessionHost(s.name) : '')
+
+  const sheet = reduce
+    ? { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: 0.2 } }, exit: { opacity: 0, transition: { duration: 0.15 } } }
+    : {
+        initial: { opacity: 0, y: 32, scale: 0.98 },
+        animate: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.42, ease: EMPHASIZED_DECEL } },
+        exit: { opacity: 0, y: 16, scale: 0.99, transition: { duration: 0.2, ease: EMPHASIZED_ACCEL } },
+      }
+  const axis = {
+    initial: (d) => (reduce ? { opacity: 0 } : { opacity: 0, x: d * 28 }),
+    animate: { opacity: 1, x: 0, transition: { duration: reduce ? 0.15 : 0.3, ease: EMPHASIZED_DECEL } },
+    exit: (d) => (reduce ? { opacity: 0, transition: { duration: 0.1 } } : { opacity: 0, x: d * -28, transition: { duration: 0.14, ease: EMPHASIZED_ACCEL } }),
+  }
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div key="backdrop" className="fixed inset-0 z-[90] flex items-end justify-center bg-navy/70 backdrop-blur-sm sm:items-center sm:p-4"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onClick={onClose}>
+          <motion.div
+            ref={ref}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            {...sheet}
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex h-[100dvh] w-full max-w-5xl flex-col overflow-hidden bg-white shadow-2xl sm:h-auto sm:max-h-[calc(100dvh-2rem)] sm:rounded-[28px]"
+          >
+            <header className="relative grid flex-none grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 overflow-hidden bg-navy px-4 pb-5 pt-3 text-white sm:px-8 md:pt-4 lg:px-10">
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_140%_at_100%_0%,rgba(46,133,199,0.38),transparent_55%)]" />
+              <p className="relative col-start-1 row-start-1 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 self-center font-body text-xs font-semibold text-white/80 md:mt-1.5 md:self-start">
+                {format && <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold tracking-[0.08em] text-navy">{format}</span>}
+                {date && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <CalendarDays className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <time dateTime={session.date}>{date}</time>
+                  </span>
+                )}
+                {session.students && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Users className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    {fill(text.studentsLabel, { n: session.students })}
+                  </span>
+                )}
+              </p>
+              <div className="relative col-start-2 row-start-1 flex items-center gap-2 md:row-span-3">
+                <nav aria-label={t.navLabel} className="flex flex-none items-center rounded-full bg-white/10 p-0.5 ring-1 ring-white/10">
+                  <BandButton onClick={prev ? () => go(prev, -1) : null} label={prev ? `${t.prev}: ${hostLabel(prev)}` : t.prev} tip={hostLabel(prev)}>
+                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                  </BandButton>
+                  {position && position.total > 1 && (
+                    <span className="hidden min-w-[3.25rem] px-1 text-center font-body text-xs font-semibold tabular-nums text-white/80 sm:inline">
+                      {fill(t.position, { at: position.at, total: position.total })}
+                    </span>
+                  )}
+                  <BandButton onClick={next ? () => go(next, 1) : null} label={next ? `${t.next}: ${hostLabel(next)}` : t.next} tip={hostLabel(next)}>
+                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                  </BandButton>
+                </nav>
+                <BandButton onClick={onClose} label={t.close}><X className="h-5 w-5" aria-hidden="true" /></BandButton>
+              </div>
+              <h2 id={titleId} ref={headingRef} tabIndex={-1} className="relative col-span-2 row-start-2 mt-2 font-display text-[1.75rem] font-semibold leading-tight outline-none focus-visible:shadow-none focus-visible:outline-none sm:text-3xl md:col-span-1">
+                <AnimatePresence mode="wait" initial={false} custom={dir}>
+                  <motion.span key={session.id} custom={dir} variants={axis} initial="initial" animate="animate" exit="exit" className="block">
+                    {host}
+                  </motion.span>
+                </AnimatePresence>
+              </h2>
+              {host !== session.name && (
+                <p className="relative col-span-2 row-start-3 mt-1 font-body text-sm text-white/70 md:col-span-1">{session.name}</p>
+              )}
+            </header>
+
+            <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
+              <AnimatePresence mode="wait" initial={false} custom={dir}>
+                <motion.div key={session.id} custom={dir} variants={axis} initial="initial" animate="animate" exit="exit"
+                  className="md:grid md:min-h-full md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[22rem_minmax(0,1fr)]">
+                  <Photo session={session} photo={photo} text={text} />
+
+                  <div className="flex min-w-0 flex-col gap-6 px-4 py-6 sm:px-8 lg:px-10">
+                    {session.description && (
+                      <section className="min-w-0">
+                        <h3 className={headingClass}>
+                          <span aria-hidden="true" className="h-5 w-1 rounded-full bg-primary" />
+                          {t.aboutHeading}
+                        </h3>
+                        <p className="mt-2 max-w-[70ch] font-body text-[0.9375rem] leading-[1.65] text-tide-text/85">{session.description}</p>
+                      </section>
+                    )}
+
+                    {projects.length > 0 && (
+                      <section className="min-w-0">
+                        <h3 className={headingClass}>
+                          <span aria-hidden="true" className="h-5 w-1 rounded-full bg-accent-dark" />
+                          {t.projectsHeading}
+                        </h3>
+                        <ol className="mt-3 space-y-3">
+                          {projects.map((p, i) => (
+                            <li key={i} className="flex gap-3">
+                              {projects.length > 1 && (
+                                <span aria-hidden="true" className="mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-full bg-primary-faint font-body text-xs font-bold tabular-nums text-primary-dark ring-1 ring-primary/15">{i + 1}</span>
+                              )}
+                              <div className="min-w-0 max-w-[70ch]">
+                                {p.theme && <h4 className="font-body text-sm font-bold leading-snug text-tide-text">{p.theme}</h4>}
+                                <p className="mt-0.5 font-body text-sm leading-[1.65] text-tide-text/85">{p.text}</p>
+                              </div>
+                            </li>
+                          ))}
+                        </ol>
+                      </section>
+                    )}
+
+                    {people.length > 0 && (
+                      <section className="min-w-0 rounded-[20px] bg-tide-warm px-5 py-4">
+                        <h3 className={headingClass}>{t.peopleHeading}</h3>
+                        <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                          {people.map(([label, value, Icon]) => (
+                            <div key={label} className="flex min-w-0 gap-3">
+                              <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white text-accent-deeper"><Icon className="h-4 w-4" /></span>
+                              <div className="min-w-0">
+                                <h4 className="font-body text-xs font-bold uppercase tracking-[0.12em] text-accent-deeper">{label}</h4>
+                                <p className="mt-1 font-body text-sm leading-relaxed text-tide-text">{value}</p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    )}
+
+                    {!session.description && projects.length === 0 && people.length === 0 && (
+                      <p className="font-display text-lg italic text-tide-mutedOnLight">{t.empty}</p>
+                    )}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}

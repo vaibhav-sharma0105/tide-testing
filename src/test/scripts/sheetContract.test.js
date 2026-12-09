@@ -7,8 +7,8 @@ import fs from 'node:fs'
 
 const START = '// ─── Tab + column contract helpers'
 const END = '/**\n * Reads the responses tab.'
-// Every site Sheet script (all four moved to the fixed contract on 2026-12-09).
-const SCRIPTS = ['pramaan-library', 'publications', 'partners', 'social-changemakers']
+// Every site Sheet script (all four moved to the fixed contract on 2026-12-09; MCC Sessions started on it).
+const SCRIPTS = ['pramaan-library', 'publications', 'partners', 'social-changemakers', 'mcc-sessions']
 
 const read = name => fs.readFileSync(`apps-script/${name}/Code.gs`, 'utf8').replace(/\r\n/g, '\n')
 const helpers = src => {

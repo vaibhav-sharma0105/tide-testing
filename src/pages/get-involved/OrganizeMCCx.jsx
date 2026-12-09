@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { motion, useAnimation, useInView, useReducedMotion } from 'framer-motion'
 import { Mail, ArrowUpRight, Users, Vote, Lightbulb, Globe, MessagesSquare, Leaf, Landmark } from 'lucide-react'
 import SeoHead from '../../components/ui/SeoHead'
@@ -13,6 +14,15 @@ import { imgSrc } from '../../utils/imgSrc'
 import { fadeUp } from '../../utils/motionPresets'
 import TiltGlare from '../../components/ui/TiltGlare'
 import { tiltProps } from '../../utils/tilt'
+import withValue from '../../components/ui/withValue'
+import SessionCard from '../../components/mccx/SessionCard'
+import SessionDialog from '../../components/mccx/SessionDialog'
+import { SearchBox, FilterMenu, ActiveFilters } from '../../components/publications/PublicationControls'
+import PublicationsPagination from '../../components/publications/PublicationsPagination'
+import { useDebouncedSearch } from '../../hooks/usePublicationControls'
+import { sessionsInOrder, sessionYear, matchesSession } from '../../utils/mccSessions'
+import { SESSIONS_PAGE_SIZE } from '../../config/mccSessions'
+import snapshot from '../../data/sheets/mcc-sessions.json'
 const TILT = tiltProps()
 
 const STEP_ICONS = { Mail, Users, Lightbulb, Vote }
@@ -187,7 +197,9 @@ function Steps() {
   )
 }
 
-// ---- Past sessions: a placeholder until the Sheet is connected ------------------------------------
+const fill = (t, vars) => Object.entries(vars).reduce((acc, [k, v]) => acc.replace(`{${k}}`, () => String(v ?? '')), t ?? '')
+
+// ---- Past sessions: a placeholder until the Sheet has published a session -------------------------
 // A preview of what will live here: a row of pinned prints on a thread, still waiting for their
 // photos. Each carries a pictogram of a council moment and a caption to come, and swings from its
 // pin exactly like the photos above, only softer. One gentle pluck runs along the thread every few
@@ -237,7 +249,7 @@ function SessionPrint({ spec, index, beat, reduce }) {
   )
 }
 
-function PastSessions() {
+function PlaceholderSessions() {
   const { past } = data
   const reduce = useReducedMotion()
   const rowRef = useRef(null)
@@ -283,13 +295,166 @@ function PastSessions() {
   )
 }
 
+// ---- Past sessions, from the Sheet -------------------------------------------------------------------
+// Built at build time from src/data/sheets/mcc-sessions.json (written only by the sync,
+// scripts/sync-mcc-sessions.js). A heading with the section's figures (sessions, students, first year),
+// then search (school / theme / names — every text field) + a Year filter with counts (the Publications
+// toolbar pieces), removable chips, a results line, and one grid of cards, newest first,
+// SESSIONS_PAGE_SIZE (9) per page — page links appear only beyond 9. Everything is kept in the address
+// (?search=, ?year=, ?page=, ?session=), so a filtered view or an open session can be shared or reloaded.
+// A card opens the session's window (SessionDialog).
+function PastSessions({ sessions }) {
+  const text = data.past
+  const [params, setParams] = useSearchParams()
+  const searchRef = useRef(null)
+  const query = params.get('search') ?? ''
+  const commitSearch = useCallback((q) => {
+    setParams(prev => {
+      const p = new URLSearchParams(prev)
+      if (q.trim()) p.set('search', q)
+      else p.delete('search')
+      p.delete('page')
+      return p
+    }, { replace: true, preventScrollReset: true })
+  }, [setParams])
+  const [input, setInput] = useDebouncedSearch(query, commitSearch)
+  if (sessions.length === 0) return <PlaceholderSessions />
+
+  const update = (changes, { replace = false } = {}) => {
+    const p = new URLSearchParams(params)
+    for (const [k, v] of Object.entries(changes)) {
+      if (v === null || v === undefined || v === '') p.delete(k)
+      else p.set(k, String(v))
+    }
+    setParams(p, { replace, preventScrollReset: true })
+  }
+
+  // Figures: only those the Sheet gives.
+  const studentsTotal = sessions.reduce((n, s) => n + (s.students ?? 0), 0)
+  const years = [...new Set(sessions.map(sessionYear).filter(y => y !== null))].sort((a, b) => b - a)
+  const stats = [
+    withValue(sessions.length === 1 ? text.stats.sessionsOne : text.stats.sessions, 'n', sessions.length, 'text-tide-text'),
+    studentsTotal > 0 && withValue(text.stats.students, 'n', studentsTotal.toLocaleString('en-IN'), 'text-tide-text'),
+    years.length > 0 && withValue(text.stats.since, 'n', years.at(-1), 'text-tide-text'),
+  ].filter(Boolean)
+
+  // Filters: Year (options only for years that have sessions; counts follow the search).
+  const yearParam = params.get('year') ?? ''
+  const year = years.some(y => String(y) === yearParam) ? yearParam : ''
+  const searched = sessions.filter(s => matchesSession(s, query))
+  const shown = year ? searched.filter(s => String(sessionYear(s)) === year) : searched
+  const options = years.map(y => ({ value: String(y), label: String(y), count: searched.filter(s => sessionYear(s) === y).length }))
+  const pages = Math.max(1, Math.ceil(shown.length / SESSIONS_PAGE_SIZE))
+  const page = Math.min(pages, Math.max(1, Math.floor(Number(params.get('page'))) || 1))
+  const pageRows = shown.slice((page - 1) * SESSIONS_PAGE_SIZE, page * SESSIONS_PAGE_SIZE)
+  const filtering = !!(year || query.trim())
+  const chips = [
+    query.trim() && { key: 'search', label: fill(text.searchChip, { q: query.trim() }), onRemove: () => setInput('') },
+    year && { key: 'year', label: year, onRemove: () => update({ year: null, page: null }) },
+  ].filter(Boolean)
+  const clearAll = () => { setInput(''); update({ year: null, page: null, search: null }); searchRef.current?.focus() }
+
+  // The open session: previous / next follow the list being looked at.
+  const openId = params.get('session')
+  const ring = shown.some(s => s.id === openId) ? shown : sessions
+  const at = ring.findIndex(s => s.id === openId)
+  const current = at === -1 ? null : ring[at]
+  const go = (id) => update({ session: id }, { replace: !!openId && !!id })
+
+  const from = shown.length ? (page - 1) * SESSIONS_PAGE_SIZE + 1 : 0
+  const to = Math.min(page * SESSIONS_PAGE_SIZE, shown.length)
+  const resultsLine = fill(shown.length === 1 ? text.resultsOne : text.results, { from, to, count: shown.length })
+  const pageHref = (n) => {
+    const p = new URLSearchParams(params)
+    p.delete('session')
+    if (n > 1) p.set('page', String(n))
+    else p.delete('page')
+    const q = p.toString()
+    return { search: q ? '?' + q : '', hash: '#sessions' }
+  }
+
+  return (
+    <section id="past-sessions" className="section-padding border-t border-tide-border bg-tide-warm">
+      <div className="mx-auto max-w-6xl">
+        <motion.header {...fadeUp()} className="mb-8 max-w-3xl md:mb-10">
+          <p className="mb-3 flex items-center gap-3 font-body text-xs font-bold uppercase tracking-[0.18em] text-accent-deeper">
+            <span aria-hidden="true" className="h-px w-8 bg-accent-deeper" />
+            {text.eyebrow}
+          </p>
+          <h2 className="font-display text-3xl font-semibold leading-tight text-tide-text text-balance md:text-4xl lg:text-5xl">{text.title}</h2>
+          <p className="mt-4 font-body text-base leading-relaxed text-tide-muted md:text-lg">{text.intro}</p>
+          <ul className="mt-5 flex flex-wrap items-center gap-y-2 font-body text-sm text-tide-mutedOnLight md:text-base">
+            {stats.map((node, i) => (
+              <li key={i} className={i > 0 ? 'ml-4 border-l border-tide-border pl-4' : ''}>{node}</li>
+            ))}
+          </ul>
+        </motion.header>
+
+        <div role="search" className="rounded-2xl border border-tide-border bg-white p-4 shadow-card sm:p-5">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
+            <SearchBox value={input} onChange={setInput} inputRef={searchRef} labels={text.search} className="flex-1" />
+            {years.length > 1 && (
+              <FilterMenu
+                label={text.yearLabel}
+                value={year}
+                onChange={(v) => update({ year: v || null, page: null })}
+                allLabel={text.allYears}
+                total={searched.length}
+                options={options}
+                align="right"
+                className="sm:w-48"
+              />
+            )}
+          </div>
+          <ActiveFilters chips={chips} removeTemplate={text.removeFilter} clearAllLabel={text.clearAll} onClearAll={clearAll} className="mt-3" />
+        </div>
+
+        <p id="sessions" tabIndex={-1} role="status" aria-live="polite" className="mb-6 mt-6 font-body text-sm font-semibold text-tide-mutedOnLight focus:outline-none">
+          {resultsLine}
+        </p>
+
+        {shown.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-tide-border bg-white/60 px-6 py-14 text-center">
+            <p className="font-display text-xl text-tide-text">{text.noMatch}</p>
+            {filtering && (
+              <button type="button" onClick={clearAll} className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-primary-dark px-5 font-body text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                {text.noMatchClear}
+              </button>
+            )}
+          </div>
+        ) : (
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {pageRows.map((s, i) => <SessionCard key={s.id} session={s} text={text} index={i} onOpen={go} />)}
+          </ul>
+        )}
+
+        <PublicationsPagination page={page} totalPages={pages} hrefFor={pageHref} labels={text.pagination} />
+      </div>
+      <SessionDialog
+        session={current}
+        prev={at > 0 ? ring[at - 1] : null}
+        next={at !== -1 && at < ring.length - 1 ? ring[at + 1] : null}
+        text={text}
+        onClose={() => go(null)}
+        onGo={go}
+        position={at === -1 ? null : { at: at + 1, total: ring.length }}
+      />
+    </section>
+  )
+}
+
 export default function OrganizeMCCx() {
+  // An open session (?session=<id>) is never listed by search engines: it names student organisers.
+  const [searchParams] = useSearchParams()
+  const sessionOpen = searchParams.has('session')
+  const sessions = sessionsInOrder(snapshot.resources)
   return (
     <>
       <SeoHead
         title={data.meta.seoTitle}
         description={data.meta.seoDescription}
         path="/education-for-harmony/mccx"
+        noindex={sessionOpen}
         breadcrumbs={[
           { name: site.breadcrumbs.home, path: '/' },
           { name: site.breadcrumbs.educationForHarmony, path: '/education-for-harmony' },
@@ -299,7 +464,7 @@ export default function OrganizeMCCx() {
       <PageHero badge={data.meta.badge} title={data.meta.title} subtitle={data.meta.tagline} />
       <WhatIs />
       <Steps />
-      <PastSessions />
+      <PastSessions sessions={sessions} />
     </>
   )
 }

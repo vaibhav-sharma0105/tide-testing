@@ -19,6 +19,10 @@
    so a normal first run refuses) → edit test. Then update CLAUDE.md, AGENTS.md and
    `docs/STAKEHOLDER-REVIEW-2026-11-28.md` §7.5: sync live, preview gone, "never commit locally made partners
    data" applies again without exception. Until then the sync workflow skips quietly (no alerts).
+0. **MCC Sessions (Past MCC Sessions on the MCCx page) — built 2026-12-09, not connected.** Code, docs and tests
+   are in place with an **empty** snapshot (the section shows the old waiting row). The owner's setup is left:
+   `docs/MCC-SESSIONS-SETUP-GUIDE.md` Steps 1–9 (token `mcc-sessions-sheet`, secrets `MCC_SESSIONS_API_URL` /
+   `MCC_SESSIONS_SYNC_TOKEN`). Open questions: `docs/STAKEHOLDER-REVIEW-2026-11-28.md` §10.
 0. **Social Changemakers (Past SCF) sync — live since 2026-11-23** (setup Steps 1–9 done, edit test passed).
    10 fellows published, no photos yet (the Sheet's photo columns are empty; the "rows need attention" issue
    lists them). Its GitHub token expires about 2027-11-23 (`docs/OPERATIONS-INVENTORY.md`). Open

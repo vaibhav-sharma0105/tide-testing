@@ -47,7 +47,54 @@
   },
   "past": {
     "title": "Past MCC Sessions",
-    "body": "Photos and stories from MCC sessions at schools, colleges and organisations will be shared here."
+    "body": "Photos and stories from MCC sessions at schools, colleges and organisations will be shared here.",
+    "eyebrow": "Our sessions",
+    "intro": "Schools, colleges and organisations that have hosted a Model City Council. Open a session to see what the students proposed.",
+    "stats": {
+      "sessions": "{n} sessions",
+      "sessionsOne": "{n} session",
+      "students": "{n} students",
+      "since": "since {n}"
+    },
+    "search": {
+      "label": "Search sessions",
+      "placeholder": "School, theme or name",
+      "clearLabel": "Clear search",
+      "shortcutKey": ""
+    },
+    "yearLabel": "Year",
+    "allYears": "All years",
+    "searchChip": "“{q}”",
+    "removeFilter": "Remove filter: {name}",
+    "clearAll": "Clear all",
+    "results": "Showing {from}–{to} of {count} sessions",
+    "resultsOne": "Showing 1 session",
+    "noMatch": "No session matches your search.",
+    "noMatchClear": "Clear search and filters",
+    "pagination": {
+      "label": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "pageLabelTemplate": "Page {n}"
+    },
+    "studentsLabel": "{n} students",
+    "moreThemes": "+{more}",
+    "cta": "View session",
+    "openLabel": "View session: {name}",
+    "photoAlt": "{name}",
+    "dialog": {
+      "navLabel": "Sessions",
+      "prev": "Previous session",
+      "next": "Next session",
+      "close": "Close",
+      "position": "{at} of {total}",
+      "aboutHeading": "About",
+      "projectsHeading": "Student proposals",
+      "peopleHeading": "Who took part",
+      "organisersLabel": "Student organisers",
+      "expertsLabel": "Experts",
+      "empty": "More details coming soon."
+    }
   },
   "steps": {
     "sectionBadge": "Process",

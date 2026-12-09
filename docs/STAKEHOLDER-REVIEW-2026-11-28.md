@@ -209,3 +209,24 @@ target sizes, the Past SCF intro animation, link wording, video captions, the fi
 moderation of public Form content, Sheet sharing, GitHub settings, and test/deploy policy. Two overlap with this
 document: moderation of the no-approval Publications/Partners Forms (§6, §7.1) and the Social Changemakers Sheet's
 "anyone with the link can edit" sharing (§8.2 d).
+
+---
+
+## 10. Past MCC Sessions — the MCCx page (`/education-for-harmony/mccx`, added 2026-12-09)
+
+Built 2026-12-09 from the Sheet "MCC and MCCx Overview for Website (Responses)" (owned by a TIDE team member);
+not connected until the owner's setup (`docs/MCC-SESSIONS-SETUP-GUIDE.md`). Read from the owner's export of
+2026-12-09 (header row + public columns only): 5 sessions, 2024–2026.
+
+1. **Who gets published** — ~~open~~ **decided 2026-12-09 (owner):** every row with a session name (no approval
+   column, like the other Form Sheets).
+2. **Student organiser names** — ~~open~~ **decided 2026-12-09 (owner):** published as typed; the owner confirmed
+   this is fine. (An open session is still `noindex`; the names are not on the cards.)
+3. **"Key project details" of the 2026 Lakshaya International School session says "To be updated"** — it is
+   shown on the site as typed (owner decision 2026-12-09); fill it in when the details are ready.
+4. **Section wording** — ~~open~~ **rewritten simpler 2026-12-09 at the owner's request:** eyebrow "Our sessions",
+   intro "Schools, colleges and organisations that have hosted a Model City Council. Open a session to see what the
+   students proposed.", card cue "View session", window headings "About", "Student proposals", "Who took part"
+   (`content/pages/get-involved-mccx.yaml` → `past`; editable there).
+5. **Form format** — the page reads the badge (MCC / MCCx) and the school from the name, and themes from
+   "1. Theme – idea" in the project details. Ask the team to keep both formats in the Form's help text.

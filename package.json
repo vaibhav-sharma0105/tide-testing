@@ -25,7 +25,8 @@
     "content:sync-pramaan-library": "node scripts/sync-pramaan-library.js",
     "content:sync-publications": "node scripts/sync-publications.js",
     "content:sync-partners": "node scripts/sync-partners.js",
-    "content:sync-social-changemakers": "node scripts/sync-social-changemakers.js"
+    "content:sync-social-changemakers": "node scripts/sync-social-changemakers.js",
+    "content:sync-mcc-sessions": "node scripts/sync-mcc-sessions.js"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",

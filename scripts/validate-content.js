@@ -246,6 +246,41 @@ function checkSocialChangemakersSnapshot() {
 checkPartnersSnapshot()
 checkSocialChangemakersSnapshot()
 
+// The Past MCC Sessions snapshot (scripts/sync-mcc-sessions.js): shape, allowed fields only (no photo
+// link), dates as yyyy-MM-dd, student counts as whole numbers, no email address, and every photo entry
+// belonging to a session with its file on disk.
+function checkMccSessionsSnapshot() {
+  const snapFile = path.join('src', 'data', 'sheets', 'mcc-sessions.json')
+  const manFile = path.join('src', 'data', 'mcc-sessions-photos.json')
+  const allowed = new Set(['id', 'name', 'date', 'description', 'students', 'organisers', 'experts', 'projects'])
+  let snap, manifest
+  try { snap = JSON.parse(fs.readFileSync(snapFile, 'utf8')) } catch (e) { error(snapFile, `missing or not valid JSON: ${e.message}`); return }
+  try { manifest = JSON.parse(fs.readFileSync(manFile, 'utf8')) } catch (e) { error(manFile, `missing or not valid JSON: ${e.message}`); return }
+  if (snap.schemaVersion !== 1 || snap.success !== true || snap.section !== 'mcc-sessions' || !Array.isArray(snap.resources)) {
+    error(snapFile, 'unexpected shape (needs schemaVersion 1, success, section "mcc-sessions", resources[])')
+    return
+  }
+  const ids = new Set()
+  for (const r of snap.resources) {
+    if (!r || typeof r.id !== 'string' || !r.id || typeof r.name !== 'string' || !r.name) { error(snapFile, 'a row has no id or name'); continue }
+    if (ids.has(r.id)) error(snapFile, `duplicate id ${r.id}`)
+    ids.add(r.id)
+    const extra = Object.keys(r).filter(k => !allowed.has(k))
+    if (extra.length) error(snapFile, `${r.id}: field(s) not allowed in the public snapshot: ${extra.join(', ')}`)
+    if (r.date !== null && r.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(r.date))) error(snapFile, `${r.id}: date must be yyyy-MM-dd or null`)
+    if (r.students !== null && r.students !== undefined && !(Number.isInteger(r.students) && r.students > 0)) error(snapFile, `${r.id}: students must be a whole number or null`)
+    if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(JSON.stringify(r))) error(snapFile, `${r.id}: contains an email address`)
+  }
+  if (snap.meta?.total !== snap.resources.length) error(snapFile, `meta.total is ${snap.meta?.total} but there are ${snap.resources.length} rows`)
+  for (const [id, entry] of Object.entries(manifest)) {
+    if (!ids.has(id)) error(manFile, `photo entry ${id} has no matching session in the snapshot`)
+    const rel = entry?.thumb
+    if (typeof rel !== 'string' || !rel.startsWith('assets/images/mcc-sessions/') || rel.includes('..')) { error(manFile, `${id}: bad photo path ${JSON.stringify(rel)}`); continue }
+    if (!fs.existsSync(path.join(PUBLIC_DIR, rel))) error(manFile, `${id}: missing file public/${rel}`)
+  }
+}
+checkMccSessionsSnapshot()
+
 // The Contribute button's link (abl-contribute.yaml → formUrl): empty, or a Google Forms link.
 function checkContributeForm() {
   const file = path.join('content', 'pages', 'abl-contribute.yaml')
