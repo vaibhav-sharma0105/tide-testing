@@ -8,36 +8,41 @@ const CODE = readCodeGs('apps-script/pramaan-library/Code.gs')
 const T0 = Date.parse('2026-11-16T10:00:00.000Z')
 const MIN = 60_000
 
-// The real header row of "Form responses 1" (A–Y), as read from the Sheet on 2026-11-16.
+// The real header row of "Form responses 1" (A–AG), from the owner's export of 2026-11-30 —
+// the column names agreed as fixed with the TIDE team on 2026-12-09.
+const G = n => `Curricular alignment with NCERT textbook chapters [${n}]`
 const HEADER = [
   'Internal ID if any', 'Subject', 'Name of resource', 'Short description',
   'What type of resources would you like to share? ', 'Concepts captured', 'Language of materials',
-  'Upload a photo / print ready PDF of the resource',
+  'Upload a print ready PDF of the resource (or a photo)',
   'Link to explanation video (if you have a video file then upload to youtube or cloud storage platform and share the link). ',
-  'Any additional link/information', 'Organization / Person that owns the material ', 'Timestamp', 'Email address', 'Name ',
+  'Any additional link/information for Pramaan Team', 'Organization / Person that owns the material ', 'Timestamp', 'Email address', 'Name ',
   'Name of NGO/School/College/University/Other educational institution', 'Position',
   'Do you consent to share the teaching materials you are submitting with educators worldwide through an open-access platform?',
   'Do you confirm that the materials you are submitting are your original work or that you have obtained the necessary permissions to share any third-party content included?',
   'Do you confirm that the materials you are submitting are accurate, appropriate for classroom use, and align with ethical educational practices?',
-  'Curricular alignment with NCERT textbook chapters [Grade 1]', 'Curricular alignment with NCERT textbook chapters [Grade 2]',
-  'Curricular alignment with NCERT textbook chapters [Grade 3]', 'Curricular alignment with NCERT textbook chapters [Grade 4]',
-  'Curricular alignment with NCERT textbook chapters [Grade 5]', 'Curricular alignment with NCERT textbook chapters [Foundational]',
+  G('Grade 1'), G('Grade 2'), G('Grade 3'), G('Grade 4'), G('Grade 5'), G('Foundational'),
+  G('Grade 6'), G('Grade 7'), G('Grade 8'), G('Grade 9'), G('Grade 10'), G('Grade 11'), G('Grade 12'),
+  'Link to a third party website to purchase materials',
 ]
 const NO = "Doesn't fit the grade"
+// grades: [Grade 1 … Grade 5, Foundational] (columns T–Y); upper: [Grade 6 … Grade 12] (Z–AF).
 function row(o) {
   return [
     o.id ?? '', o.subject ?? 'Mathematics', o.name ?? 'Counting', o.desc ?? 'A puzzle', o.type ?? 'Worksheet', 'Addition', 'Gujarati',
     o.photo ?? '', o.video ?? '', o.extra ?? '', o.owner ?? 'TIDE Foundation', o.ts ?? '', 'person@example.com', 'A Person',
     'Some School', 'Teacher', ...(o.consent ?? ['Yes', 'Yes', 'Yes']), ...(o.grades ?? ['ch 2, ch 5', 'ch 10', NO, '', NO, '']),
+    ...(o.upper ?? ['', '', '', '', '', '', '']), o.purchase ?? '',
   ]
 }
 
-function makeEnv(rows) {
+function makeEnv(rows, { header = HEADER, extraTabs = {} } = {}) {
   return makeAppsScriptEnv({
     code: CODE, now: T0, spreadsheetName: 'Responses',
     sheets: {
-      'Form responses 1': [HEADER, ...rows],
-      'Next steps required in cleaning the ABL RC': [['Next steps required'], ['Chapter alignment']],
+      ...extraTabs,
+      'Form responses 1': [header, ...rows],
+      'Next steps required in cleaning': [['Next steps required'], ['Chapter alignment']],
     },
   })
 }
@@ -87,20 +92,15 @@ describe('Pramaan Library Apps Script — mapping the form columns', () => {
     const env = makeEnv([row({ id: 'W1', grades: ['ch 2, ch 5', 'ch 10,  ch 14', NO, '', NO, 'Number sense'] })])
     const r = exportWith(env).resources[0]
     expect(r).toMatchObject({ id: 'W1', name: 'Counting', subject: 'Mathematics', type: 'Worksheet', ownership: 'TIDE Foundation', description: 'A puzzle' })
-    expect(r.grades).toEqual(['GRADE 1', 'GRADE 2', 'FOUNDATIONAL'])
+    expect(r.grades).toEqual(['FOUNDATIONAL', 'GRADE 1', 'GRADE 2']) // the website's grade order
     expect(r.chapters).toEqual({ 'GRADE 1': ['ch 2', 'ch 5'], 'GRADE 2': ['ch 10', 'ch 14'], FOUNDATIONAL: ['Number sense'] })
   })
 
-  it('reads added grade columns, "NA" (= empty) and "No chapter" (= grade, no chapters), and the purchase link', () => {
-    // Columns added in the Sheet on 2026-11-29/30 (header text as given by the owner; check against the real Sheet).
-    const header = [...HEADER, 'Curricular alignment with NCERT textbook chapters [Grade 7]', 'Curricular alignment with NCERT textbook chapters [Grade 12]', 'Link to a third party website to purchase materials']
-    const env = makeAppsScriptEnv({
-      code: CODE, now: T0, spreadsheetName: 'Responses',
-      sheets: { 'Form responses 1': [header,
-        [...row({ id: 'W1', grades: ['No chapter', 'NA', NO, '', NO, ''] }), 'no chapters', 'ch 4', 'Buy here: https://shop.example.org/kit?x=1 thanks'],
-        [...row({ id: 'W2' }), 'NA', '', 'not a link'],
-      ] },
-    })
+  it('reads Grades 6–12, "NA" (= empty) and "No chapter" (= grade, no chapters), and the purchase link', () => {
+    const env = makeEnv([
+      row({ id: 'W1', grades: ['No chapter', 'NA', NO, '', NO, ''], upper: ['', 'no chapters', '', '', '', '', 'ch 4'], purchase: 'Buy here: https://shop.example.org/kit?x=1 thanks' }),
+      row({ id: 'W2', upper: ['', 'NA', '', '', '', '', ''], purchase: 'not a link' }),
+    ])
     const [a, b] = exportWith(env).resources
     expect(a.grades).toEqual(['GRADE 1', 'GRADE 7', 'GRADE 12'])
     expect(a.chapters).toEqual({ 'GRADE 1': [], 'GRADE 7': [], 'GRADE 12': ['ch 4'] })
@@ -109,33 +109,72 @@ describe('Pramaan Library Apps Script — mapping the form columns', () => {
     expect(b.purchaseUrl).toBeNull()
   })
 
-  it('reads the Sheet as it is on 2026-11-30: renamed photo + extra-info questions, Grades 6–12, purchase link, older copy tab first', () => {
-    // Header row of "Form responses 1" as exported by the owner on 2026-11-30 (columns A–AG).
-    const now = [...HEADER]
-    now[7] = 'Upload a print ready PDF of the resource (or a photo)'
-    now[9] = 'Any additional link/information for Pramaan Team'
-    now.push(...[6, 7, 8, 9, 10, 11, 12].map(n => `Curricular alignment with NCERT textbook chapters [Grade ${n}]`), 'Link to a third party website to purchase materials')
-    const env = makeAppsScriptEnv({
-      code: CODE, now: T0, spreadsheetName: 'Responses',
-      sheets: {
-        // The older copy also has the consent question and comes FIRST in tab order.
-        'Drive Video Links Form response': [HEADER, row({ id: 'OLD1' })],
-        'Form responses 1': [now,
-          [...row({ id: 'W1', photo: 'https://drive.google.com/open?id=photoFile0001', extra: 'See https://example.org', grades: ['ch 1', NO, NO, NO, NO, 'No chapter'] }),
-            'NA', 'Ch 2', 'NA', '', '', '', 'No chapter', 'dfsdil'],
-        ],
-      },
-    })
-    const out = exportWith(env)
-    expect(out.resources.map(r => r.id)).toEqual(['W1'])
-    const r = out.resources[0]
+  it('maps the photo and extra-information columns by their agreed names', () => {
+    const env = makeEnv([row({ id: 'W1', photo: 'https://drive.google.com/open?id=photoFile0001', extra: 'See https://example.org', grades: ['ch 1', NO, NO, NO, NO, 'No chapter'] })])
+    const r = exportWith(env).resources[0]
     expect(r.photoUrl).toBe('https://drive.google.com/open?id=photoFile0001')
     expect(r.additionalInfo).toBe('See https://example.org')
-    expect(r.grades).toEqual(['GRADE 1', 'FOUNDATIONAL', 'GRADE 7', 'GRADE 12'])
-    expect(r.chapters).toEqual({ 'GRADE 1': ['ch 1'], FOUNDATIONAL: [], 'GRADE 7': ['Ch 2'], 'GRADE 12': [] })
-    expect(r.purchaseUrl).toBeNull() // "dfsdil" is not a link
+    expect(r.chapters).toEqual({ FOUNDATIONAL: [], 'GRADE 1': ['ch 1'] })
+  })
+})
+
+describe('Pramaan Library Apps Script — fixed tab and column names (agreed 2026-12-09)', () => {
+  it('reads only the tab named exactly "Form responses 1"; another tab with the same columns is ignored', () => {
+    const env = makeEnv([row({ id: 'W1' })], { extraTabs: { 'Drive Video Links Form response': [HEADER, row({ id: 'OLD1' })] } })
+    expect(exportWith(env).resources.map(r => r.id)).toEqual(['W1'])
   })
 
+  it('stops (publishes nothing) when the tab is renamed, and names the tabs it found', () => {
+    const env = makeEnv([row({ id: 'W1' })])
+    env.sheets['Responses'] = env.sheets['Form responses 1']
+    delete env.sheets['Form responses 1']
+    const out = exportWith(env)
+    expect(out.success).toBe(false)
+    expect(out.error).toContain('Tab "Form responses 1" not found')
+    expect(out.error).toContain('"Responses"')
+  })
+
+  it('stops when ANY agreed column is renamed — optional ones too — and names every missing column', () => {
+    const env = makeEnv([row({ id: 'W1' })])
+    env.sheets['Form responses 1'][0] = HEADER.map(h =>
+      h.startsWith('Upload a print') ? 'Upload a photo' : h === G('Grade 9') ? 'Grade 9 chapters' : h)
+    const out = exportWith(env)
+    expect(out.success).toBe(false)
+    expect(out.error).toContain('"Upload a print ready PDF of the resource (or a photo)"')
+    expect(out.error).toContain(`"${G('Grade 9')}"`)
+  })
+
+  it('stops when an agreed column appears twice', () => {
+    const env = makeEnv([[...row({ id: 'W1' }), 'x']], { header: [...HEADER, 'Subject'] })
+    const out = exportWith(env)
+    expect(out.success).toBe(false)
+    expect(out.error).toMatch(/more than once: "Subject"/)
+  })
+
+  it('ignores upper/lower case and extra spaces in column names', () => {
+    const header = HEADER.map(h => `  ${h.toUpperCase().replace(/ /g, '  ')} `)
+    const env = makeEnv([row({ id: 'W1' })], { header })
+    expect(exportWith(env).resources.map(r => r.id)).toEqual(['W1'])
+  })
+
+  it('gives the same result whatever the column order (moved and added columns are fine)', () => {
+    const rows = [
+      row({ id: 'W1', photo: 'https://drive.google.com/open?id=photoFile0001', upper: ['ch 1', '', '', '', '', '', 'No chapter'], purchase: 'https://shop.example.org/a' }),
+      row({ id: 'W2', consent: ['Yes', 'No', 'Yes'] }),
+      row({ ts: '3/2/2026 10:00:00', name: 'No id' }),
+    ]
+    const base = exportWith(makeEnv(rows))
+    // Reverse every column and add an unknown one in the middle.
+    const order = HEADER.map((_, i) => i).reverse()
+    const shuffle = r => { const out = order.map(i => r[i]); out.splice(10, 0, 'extra'); return out }
+    const moved = exportWith(makeEnv(rows.map(shuffle), { header: shuffle(HEADER).map((h, i) => (i === 10 ? 'A new question' : h)) }))
+    expect(moved.success).toBe(true)
+    expect(moved.resources).toEqual(base.resources)
+    expect(moved.stats).toEqual(base.stats)
+  })
+})
+
+describe('Pramaan Library Apps Script — ids, links and photos', () => {
   it('accepts Google Form upload links (open?id=) and keeps the first of repeated video links', () => {
     const v = 'https://drive.google.com/file/d/videoFile0001/view?usp=drive_link'
     const env = makeEnv([row({ id: 'W1', photo: 'https://drive.google.com/open?id=photoFile0001', video: `${v} ${v}\nhttps://youtu.be/abcdefghijk` })])

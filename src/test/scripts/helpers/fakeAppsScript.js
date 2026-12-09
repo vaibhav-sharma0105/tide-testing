@@ -41,7 +41,11 @@ export function makeAppsScriptEnv({ code, now, sheets, spreadsheetName, timeZone
   const fetches = []
   const triggers = []
   const sheetObj = name => ({ getName: () => name, getDataRange: () => ({ getValues: () => sheets[name] }) })
-  const spreadsheet = { getName: () => spreadsheetName, getSheets: () => Object.keys(sheets).map(sheetObj) }
+  const spreadsheet = {
+    getName: () => spreadsheetName,
+    getSheets: () => Object.keys(sheets).map(sheetObj),
+    getSheetByName: name => (Object.hasOwn(sheets, name) ? sheetObj(name) : null),
+  }
   if (timeZone !== undefined) spreadsheet.getSpreadsheetTimeZone = () => timeZone
   const utilities = {
     DigestAlgorithm: { SHA_256: 'sha256' },

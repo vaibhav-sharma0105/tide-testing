@@ -409,7 +409,7 @@ tide-new/
     ├── sync-publications.yml       ← runs scripts/sync-publications.js every 6 h at :27, on Sheet change and manually; own concurrency group publications-sync
     ├── sync-partners.yml           ← runs scripts/sync-partners.js every 6 h at :07, on Sheet change and manually; own concurrency group partners-sync
     └── sync-social-changemakers.yml ← runs scripts/sync-social-changemakers.js every 6 h at :17, on Sheet change and manually; group social-changemakers-sync
-apps-script/pramaan-library/Code.gs ← the Resource Centre Sheet's Apps Script v1 (source of truth, pasted into Google by the owner; no public listing; consent filter)
+apps-script/pramaan-library/Code.gs ← the Resource Centre Sheet's Apps Script v2 (source of truth, pasted into Google by the owner; no public listing; consent filter; fixed tab + column names via readTab_/mapColumns_, 2026-12-09)
 apps-script/publications/Code.gs    ← the Publications Sheet's Apps Script v1 (same pattern; no approval column — every TIDE/THRIvE row with a title)
 apps-script/partners/Code.gs        ← the Partners Sheet's Apps Script v1 (same pattern; no approval column — every row with a type and a name)
 apps-script/social-changemakers/Code.gs ← the Past SCF Sheet's Apps Script v1 (same pattern; every row with a Name and an SCF Batch)

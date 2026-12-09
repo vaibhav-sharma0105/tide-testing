@@ -5,45 +5,44 @@ Resource Centre, `/pramaan/resource-centre` (its former address `/pramaan-librar
 written in code in `apps-script/pramaan-library/Code.gs`, `scripts/lib/library-snapshot.js`
 and `scripts/validate-content.js`. If you change a rule there, update this page too.
 
-## Which tab is read
+## Fixed names: the tab and the columns (agreed with the TIDE team, 2026-12-09)
 
-The script reads the tab whose header row contains the consent question **"Do you consent to share…"**.
-Today that tab is **Form responses 1**. Every other tab is ignored, including "Next steps required in
-cleaning the ABL RC".
+The website reads **one tab, named exactly `Form responses 1`**, and the **columns named exactly
+as below**. Only upper/lower case and extra spaces are ignored. **Every column in the table must
+exist**, including the optional ones. If the tab or any of these columns is renamed, deleted or
+appears twice, the update **stops**: the website keeps its last good copy, and a GitHub issue
+names exactly which tab or column is wrong. Rename it back and the next update works.
 
-## Columns
+What you **can** do safely: move columns, add new columns (they are ignored), and add other tabs
+(they are ignored, e.g. "Drive Video Links Form response" and "Next steps required in cleaning").
 
-The script finds each column by the **start of its header text** (case does not matter), never by
-its letter. You can therefore move columns or add new ones safely. **Renaming a header can break
-things**, though: a renamed **required** header stops the update with an error, and nothing is
-published.
-
-| Col (today) | Header starts with | Used for | Shown on the website? |
+| Col (2026-11-30) | Column name (exact) | Used for | Shown on the website? |
 |---|---|---|---|
-| A | `Internal ID` | The resource ID (the page link is `/pramaan/resource-centre/<ID>`) | In the link only |
+| A | `Internal ID if any` | The resource ID (the page link is `/pramaan/resource-centre/<ID>`) | In the link only |
 | B | `Subject` | The **Subject** filter | Yes (card and detail page) |
-| C | `Name of resource` | **Required.** Rows without a name are skipped and reported | Yes |
+| C | `Name of resource` | Rows without a name are skipped and reported | Yes |
 | D | `Short description` | Description | Yes |
-| E | `What type of resource` | The **Type of material** filter and the colour of its badge | Yes |
+| E | `What type of resources would you like to share?` | The **Type of material** filter and the colour of its badge | Yes |
 | F | `Concepts captured` | Concept, also searchable | Detail page |
-| G | `Language of material` | Shown as a label. **Not a filter** (stakeholder decision) | Detail page |
-| H | `Upload a print ready PDF of the resource (or a photo)` (was `Upload a photo / print ready PDF…` until 2026-11; both are recognised) | Photo. A copy is stored on the website, and "Open the file" links to the original | Yes |
-| I | `Link to explanation video` | The first link only, if the same link is pasted several times. Drive and YouTube links play on the page; other links open in a new tab | Yes |
-| J | `Any additional link/information for Pramaan Team` (was `…/information`; both recognised) | Free text; any web links in it become clickable. **Still published** although the question now says "for Pramaan Team" (owner decision 2026-11-30: empty today; the page can hide it in code later) | Detail page |
-| K | `Organization / Person that owns` | The **Ownership** filter (the list is built from the real values) | Yes |
+| G | `Language of materials` | Shown as a label. **Not a filter** (stakeholder decision) | Detail page |
+| H | `Upload a print ready PDF of the resource (or a photo)` | Photo. A copy is stored on the website, and "Open the file" links to the original | Yes |
+| I | `Link to explanation video (if you have a video file then upload to youtube or cloud storage platform and share the link).` | The first link only, if the same link is pasted several times. Drive and YouTube links play on the page; other links open in a new tab | Yes |
+| J | `Any additional link/information for Pramaan Team` | Free text; any web links in it become clickable. **Still published** although the question says "for Pramaan Team" (owner decision 2026-11-30) | Detail page |
+| K | `Organization / Person that owns the material` | The **Ownership** filter (the list is built from the real values) | Yes |
 | L | `Timestamp` | **Private.** Used only to create an ID for rows without one; never published | **Never** |
-| M–P | Email, Name, Institution, Position | **Private** | **Never**. The script does not read them out |
-| Q | `Do you consent to share` | **Required.** See "Who gets published" below | No |
-| R | `Do you confirm … your original work` | **Required.** See below | No |
-| S | `Do you confirm … accurate` | **Required.** See below | No |
-| T–X | `… [Grade 1]` … `… [Grade 5]` | Grades and chapters (see below) | Yes (grade filter and alignment grid) |
-| Y | `… [Foundational]` | The **Foundational** grade | Yes |
-| Z–AF (added 2026-11) | `… [Grade 6]` … `… [Grade 12]` | Grades 6–12, same rules as Grades 1–5. Any column whose header ends in `[Grade N]` is read, wherever it sits | Yes |
-| AG (added 2026-11) | `Link to a third party website to purchase materials` | Optional. The first web link in the cell becomes a **Buy on {site}** button on the resource's page (new tab, marked as an external website not run by TIDE) and a **Buy online ↗** marker on its card. Anything that isn't a web link is dropped and reported | Yes |
+| M–P | Email address, Name, institution, Position | **Private.** Not in the script's list: never read | **Never** |
+| Q | `Do you consent to share the teaching materials you are submitting with educators worldwide through an open-access platform?` | See "Who gets published" below | No |
+| R | `Do you confirm that the materials you are submitting are your original work or that you have obtained the necessary permissions to share any third-party content included?` | See below | No |
+| S | `Do you confirm that the materials you are submitting are accurate, appropriate for classroom use, and align with ethical educational practices?` | See below | No |
+| T–X, Z–AF | `Curricular alignment with NCERT textbook chapters [Grade 1]` … `[Grade 12]` (12 columns) | Grades and chapters (see below) | Yes (grade filter and alignment grid) |
+| Y | `Curricular alignment with NCERT textbook chapters [Foundational]` | The **Foundational** grade | Yes |
+| AG | `Link to a third party website to purchase materials` | The first web link in the cell becomes a **Buy on {site}** button on the resource's page (new tab, marked as an external website not run by TIDE) and a **Buy online ↗** marker on its card. Anything that isn't a web link is dropped and reported | Yes |
 
-> Column letters as in the owner's export of 2026-11-30 (A–AG); columns are found by their **header text**, so new or moved columns don't break anything.
->
-> **Which tab:** the one whose header row has the consent question. The Sheet also has an older copy, "Drive Video Links Form response", with the same question; the tab named **"Form responses…"** is always preferred, whatever the tab order. Don't rename it.
+> The list lives in `apps-script/pramaan-library/Code.gs` (`TAB_NAME`, `COLUMNS`, `GRADE_COLUMNS`).
+> To change a name on purpose: change it in the Sheet/Form **and** in Code.gs (paste + deploy a
+> new version) **and** here, at the same time. Before 2026-12-09 (script v1) columns were matched by
+> the start of their text and the tab by its consent column; that let a renamed optional column
+> blank a field silently (the photo column on 2026-11-29).
 
 ## Who gets published
 

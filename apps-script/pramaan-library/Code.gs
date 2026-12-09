@@ -1,5 +1,5 @@
 /**
- * Pramaan Library (form-format Sheet) — Google Apps Script, version 1.
+ * Pramaan Library (form-format Sheet) — Google Apps Script, version 2.
  *
  * THIS FILE IS THE SOURCE OF TRUTH. It belongs to the NEW Sheet
  * "Contributing to Pramaan; Educators' Resource Bank (Responses)" — not the old Pramaan Sheet,
@@ -36,7 +36,8 @@
  */
 
 // ─── Configuration ───────────────────────────────────────────────────────────
-var SCRIPT_VERSION = 1;          // the sync refuses to run against an older version
+var SCRIPT_VERSION = 2;          // the sync refuses to run against an older version
+                                 // v2 (2026-12-09): exact tab name + exact column names, all required
 var SCHEMA_VERSION = 1;
 
 var DEBOUNCE_MS = 2 * 60 * 1000;  // quiet time after the last edit before the final update
@@ -47,32 +48,37 @@ var HEARTBEAT_UTC_HOUR = 4;       // one hour after the old Pramaan script's hea
 var PHOTO_CACHE_KEY = 'library_photos_v1';
 var PHOTO_CACHE_S = 1800;
 
-// Columns are found by their header TEXT (case-insensitive, start of the header), never by
-// letter, so inserting or moving a column in the Sheet doesn't break anything. If a REQUIRED
-// header can't be found, export fails loudly and nothing is published.
+// ─── The Sheet contract: tab name and column names ───────────────────────────
+// Agreed with the TIDE team (2026-12-09): the tab and the column names below are FIXED. They are
+// matched exactly — only upper/lower case and extra spaces are ignored — and EVERY one must exist,
+// so a renamed tab or question stops the export with a message naming it (the website keeps its
+// last good copy and a GitHub issue is opened) instead of quietly blanking a field on the site.
+// Columns may be moved or added freely; columns not listed here are never read (the personal
+// columns Email address / Name / institution / Position are deliberately absent).
+// The same list: docs/PRAMAAN-LIBRARY-SHEET-SCHEMA.md. Change both together.
+var TAB_NAME = 'Form responses 1';
 var COLUMNS = {
-  id:          { re: /^internal id/i },
-  subject:     { re: /^subject\b/i },
-  name:        { re: /^name of resource/i, required: true },
-  description: { re: /^short description/i },
-  type:        { re: /^what type of resource/i },
-  concept:     { re: /^concepts? captured/i },
-  language:    { re: /^language of material/i },
-  // Renamed in the form (seen 2026-11-30): "Upload a photo / print ready PDF of the resource" →
-  // "Upload a print ready PDF of the resource (or a photo)". Both match.
-  photo:       { re: /^upload a (photo|print[\s-]*ready pdf)/i },
-  video:       { re: /^link to explanation video/i },
-  extra:       { re: /^any additional link/i },
-  // Optional (added 2026-11-30): where the physical materials can be bought. Only a web link is published.
-  purchase:    { re: /^link to a third[\s-]*party website to purchase/i },
-  ownership:   { re: /^organi[sz]ation\s*\/\s*person that owns/i },
-  timestamp:   { re: /^timestamp$/i },       // used ONLY to make an id for rows without one; never output
-  consentShare:    { re: /^do you consent to share/i, required: true },
-  consentOriginal: { re: /^do you confirm that the materials you are submitting are your original/i, required: true },
-  consentAccurate: { re: /^do you confirm that the materials you are submitting are accurate/i, required: true },
+  id:              'Internal ID if any',
+  subject:         'Subject',
+  name:            'Name of resource',
+  description:     'Short description',
+  type:            'What type of resources would you like to share?',
+  concept:         'Concepts captured',
+  language:        'Language of materials',
+  photo:           'Upload a print ready PDF of the resource (or a photo)',
+  video:           'Link to explanation video (if you have a video file then upload to youtube or cloud storage platform and share the link).',
+  extra:           'Any additional link/information for Pramaan Team',
+  ownership:       'Organization / Person that owns the material',
+  timestamp:       'Timestamp',   // used ONLY to make an id for rows without one; never output
+  consentShare:    'Do you consent to share the teaching materials you are submitting with educators worldwide through an open-access platform?',
+  consentOriginal: 'Do you confirm that the materials you are submitting are your original work or that you have obtained the necessary permissions to share any third-party content included?',
+  consentAccurate: 'Do you confirm that the materials you are submitting are accurate, appropriate for classroom use, and align with ethical educational practices?',
+  purchase:        'Link to a third party website to purchase materials',
 };
-// Grade columns: "Curricular alignment with NCERT textbook chapters [Grade 1]" … "[Foundational]".
-var GRADE_HEADER = /\[\s*(grade\s*(\d+)|foundational)\s*\]\s*$/i;
+// Grade columns, one per grade, in the website's order (key → column name).
+var GRADE_PREFIX = 'Curricular alignment with NCERT textbook chapters ';
+var GRADE_COLUMNS = [['FOUNDATIONAL', GRADE_PREFIX + '[Foundational]']];
+for (var g_ = 1; g_ <= 12; g_++) GRADE_COLUMNS.push(['GRADE ' + g_, GRADE_PREFIX + '[Grade ' + g_ + ']']);
 // A grade cell with this text means "not for this grade" ("NA" works like an empty cell).
 var NOT_THIS_GRADE = /^(doesn'?t|does not|don'?t) fit|^not applicable$|^n\/?a$|^-+$/i;
 // "No chapter": the resource IS for this grade, but it matches no textbook chapter.
@@ -203,25 +209,41 @@ function getSpreadsheet_() {
   return ss;
 }
 
-/**
- * The responses tab is one whose header row has the consent question. When several tabs have it
- * (2026-11-30: an older copy "Drive Video Links Form response" also does), the live form's tab —
- * the one named "Form responses…" — wins, whatever the tab order; otherwise the first such tab.
- */
-function findResponsesSheet_(ss) {
-  var sheets = ss.getSheets();
-  var first = null;
-  for (var i = 0; i < sheets.length; i++) {
-    var values = sheets[i].getDataRange().getValues();
-    if (!values.length) continue;
-    var headers = values[0].map(function (h) { return h ? String(h).trim() : ''; });
-    if (!headers.some(function (h) { return COLUMNS.consentShare.re.test(h); })) continue;
-    var found = { name: sheets[i].getName(), values: values };
-    if (/^form responses/i.test(found.name)) return found;
-    if (!first) first = found;
+// ─── Tab + column contract helpers (identical in every site Sheet script; a test compares them) ──
+function normHeader_(h) { return String(h === null || h === undefined ? '' : h).replace(/\s+/g, ' ').trim().toLowerCase(); }
+
+/** The rows of the tab named exactly `name` (case and spaces as typed). Throws, listing the tabs, if absent. */
+function readTab_(ss, name) {
+  var sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    var tabs = ss.getSheets().map(function (s) { return '"' + s.getName() + '"'; }).join(', ');
+    throw new Error('Tab "' + name + '" not found (tabs in this Sheet: ' + tabs + '). The tab must be named exactly "' + name + '" — rename it back.');
   }
-  if (first) return first;
-  throw new Error('No tab has the consent question header ("Do you consent to share…"). Was it renamed?');
+  var values = sheet.getDataRange().getValues();
+  if (!values.length) throw new Error('Tab "' + name + '" is empty — its first row must be the column names.');
+  return values;
+}
+
+/**
+ * Finds each column of `columns` ({ key: 'Column name' }) in the header row by its exact name
+ * (case and extra spaces ignored). Every listed column must exist exactly once, else this throws
+ * one message naming all missing / doubled columns. Returns { key: column index }.
+ */
+function mapColumns_(headerRow, columns, tabName) {
+  var at = {};
+  headerRow.forEach(function (h, c) { var k = normHeader_(h); if (k) (at[k] = at[k] || []).push(c); });
+  var col = {}, missing = [], doubled = [];
+  Object.keys(columns).forEach(function (key) {
+    var found = at[normHeader_(columns[key])] || [];
+    if (!found.length) missing.push('"' + columns[key] + '"');
+    else if (found.length > 1) doubled.push('"' + columns[key] + '"');
+    else col[key] = found[0];
+  });
+  var msg = [];
+  if (missing.length) msg.push('column(s) not found: ' + missing.join(', '));
+  if (doubled.length) msg.push('column(s) appearing more than once: ' + doubled.join(', '));
+  if (msg.length) throw new Error('Tab "' + tabName + '": ' + msg.join('; ') + '. Column names must stay exactly as agreed — rename them back (nothing was published).');
+  return col;
 }
 
 /**
@@ -229,24 +251,12 @@ function findResponsesSheet_(ss) {
  * Rows are published only when all three consent answers start with "Yes".
  */
 function readSheet_() {
-  var tab = findResponsesSheet_(getSpreadsheet_());
-  var data = tab.values;
-  var headers = data[0].map(function (h) { return h ? String(h).trim() : ''; });
-
-  var col = {};
-  var missing = [];
-  Object.keys(COLUMNS).forEach(function (key) {
-    col[key] = -1;
-    for (var c = 0; c < headers.length; c++) { if (COLUMNS[key].re.test(headers[c])) { col[key] = c; break; } }
-    if (col[key] === -1 && COLUMNS[key].required) missing.push(key);
-  });
-  if (missing.length) throw new Error('Required column(s) not found in the header row: ' + missing.join(', ') + '. Was a question renamed?');
-
-  var gradeCols = [];
-  headers.forEach(function (h, c) {
-    var m = h.match(GRADE_HEADER);
-    if (m) gradeCols.push({ col: c, key: m[2] ? 'GRADE ' + parseInt(m[2], 10) : 'FOUNDATIONAL' });
-  });
+  var data = readTab_(getSpreadsheet_(), TAB_NAME);
+  var all = {};
+  Object.keys(COLUMNS).forEach(function (k) { all[k] = COLUMNS[k]; });
+  GRADE_COLUMNS.forEach(function (g) { all['grade:' + g[0]] = g[1]; });
+  var col = mapColumns_(data[0], all, TAB_NAME);
+  var gradeCols = GRADE_COLUMNS.map(function (g) { return { col: col['grade:' + g[0]], key: g[0] }; });
 
   var resources = [];
   var problems = [];
@@ -255,7 +265,7 @@ function readSheet_() {
 
   for (var i = 1; i < data.length; i++) {
     var row = data[i];
-    var cell = function (key) { return col[key] === -1 ? null : str(row[col[key]]); };
+    var cell = function (key) { return str(row[col[key]]); };
     var name = cell('name');
     // A completely blank line is not a submission.
     if (!row.some(function (v) { return str(v); })) continue;
@@ -271,7 +281,7 @@ function readSheet_() {
     var id = cell('id');
     if (id) id = id.replace(/\s+/g, ' ');
     if (!id) {
-      var ts = col.timestamp === -1 ? null : row[col.timestamp];
+      var ts = row[col.timestamp];
       if (ts) {
         id = 'R-' + shortHash_(ts instanceof Date ? ts.toISOString() : String(ts));
         stats.generatedIds++;
@@ -536,7 +546,7 @@ function showStatus() {
     'Pramaan Library Apps Script v' + SCRIPT_VERSION,
     'SYNC_TOKEN: ' + has('SYNC_TOKEN') + '   GITHUB_PAT: ' + has('GITHUB_PAT') + '   GITHUB_REPO: ' + (p.getProperty('GITHUB_REPO') || 'MISSING'),
     'GITHUB_WORKFLOW: ' + (p.getProperty('GITHUB_WORKFLOW') || 'sync-pramaan-library.yml (default)') + '   ALERT_EMAIL: ' + has('ALERT_EMAIL'),
-    'Sheet: ' + getSpreadsheet_().getName(),
+    'Sheet: ' + getSpreadsheet_().getName() + '   tab: "' + TAB_NAME + '"',
     'Rows: ' + counts,
     'Token expires: ' + (p.getProperty('PAT_EXPIRES_AT') || 'unknown until the first successful update'),
     'Last update request: ' + (p.getProperty('LAST_DISPATCH_STATUS') || 'none yet'),

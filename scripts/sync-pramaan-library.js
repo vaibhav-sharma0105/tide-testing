@@ -37,7 +37,7 @@ const TOKEN = process.env.PRAMAAN_LIBRARY_SYNC_TOKEN
 const ALLOW_LARGE_CHANGE = process.env.ALLOW_LARGE_CHANGE === 'true'
 const REPORT_PATH = process.env.SYNC_REPORT_PATH || path.join(os.tmpdir(), 'pramaan-library-sync-report.md')
 
-const MIN_SCRIPT_VERSION = 1
+const MIN_SCRIPT_VERSION = 2 // v2: fixed tab + column names (2026-12-09)
 const PAT_WARN_DAYS = 21
 const SLOW_EXPORT_MS = 120_000
 
