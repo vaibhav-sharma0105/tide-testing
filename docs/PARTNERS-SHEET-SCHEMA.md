@@ -78,11 +78,12 @@ published exactly as typed (tracking parts such as `?srsltid=…` are not remove
 Uploaded through the Form (Drive). The sync (`scripts/lib/partners-images.js`) trims uniform margins, keeps
 transparency, never crops, and makes one WebP of at most 400 × 400 px (smaller uploads are not enlarged). The
 manifest (`src/data/partners-photos.json`) records each logo's pixel size so the page reserves the right space.
-A partner without a logo (or whose logo Drive can't read) is shown with the initials of its name and reported.
-The same picture used for **3 or more partners** (for example one "No Logo Available" image uploaded for many
-rows) is treated as a placeholder: those partners are shown with their initials too, and the sync report lists
-them once ("N partners use the same logo picture"). Two partners sharing one logo (one organisation in two
-sections) is normal and shown as it is.
+A partner without a usable logo is shown with the initials of its name. **That is accepted** (owner decision
+2026-12-09): no logo, a Logo cell that isn't a link, a logo Drive won't hand over, and the same picture used for
+**3 or more partners** (for example one "No Logo Available" image uploaded for many rows, treated as a
+placeholder) all show initials and are listed only under **Notes** in the sync report. They do **not** keep the
+"Partners Sheet: some rows need attention" issue open. Upload a real logo in the Sheet to replace the initials.
+Two partners sharing one logo (one organisation in two sections) is normal and shown as it is.
 
 Best results: a PNG with a transparent or white background, at least 400 px wide.
 

@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   normalizePartners, buildPartnersSnapshot, validatePartners, planPartnersPhotos, knownPriority, RESOURCE_FIELDS,
-  markSharedLogos, SHARED_LOGO_MIN,
+  markSharedLogos, SHARED_LOGO_MIN, splitLogoNotices, isLogoNotice,
 } from '../../../scripts/lib/partners-snapshot.js'
 
 const row = (o = {}) => ({
@@ -115,6 +115,33 @@ describe('planPartnersPhotos', () => {
     expect(plan.toFetch.map(p => p.id)).toEqual(['PA-1'])
     expect(plan.toDelete).toEqual(['PA-gone'])
     expect(plan.problems.map(p => p.kind)).toEqual(['photo-unavailable'])
+  })
+})
+
+describe('splitLogoNotices (initials accepted, owner decision 2026-12-09)', () => {
+  it('moves logo items out of the problems; everything else stays a problem', () => {
+    const problems = [
+      { kind: 'missing-logo', id: 'PA-1', message: 'a' },
+      { kind: 'shared-logo', id: 'PA-2', message: 'b' },
+      { kind: 'photo-unavailable', id: 'PA-3', message: 'c' },
+      { kind: 'bad-url', id: 'PA-4', field: 'photoUrl', message: 'd' },
+      { kind: 'bad-url', id: 'PA-5', field: 'website', message: 'e' },
+      { kind: 'photo-failed', id: 'PA-6', message: 'f' },
+      { kind: 'duplicate-id', id: 'PA-7', message: 'g' },
+    ]
+    const r = splitLogoNotices(problems)
+    expect(r.logoNotices.map(p => p.id)).toEqual(['PA-1', 'PA-2', 'PA-3', 'PA-4'])
+    expect(r.problems.map(p => p.id)).toEqual(['PA-5', 'PA-6', 'PA-7'])
+    expect(isLogoNotice({ kind: 'missing-logo' })).toBe(true)
+  })
+
+  it('normalizePartners tags a logo cell that is not a link with field photoUrl', () => {
+    const { problems } = normalizePartners({ resources: [
+      { id: 'PA-1', type: 'Collaborators', priority: 'High', name: 'A', website: null, photoUrl: 'not a link' },
+    ] })
+    const bad = problems.find(p => p.kind === 'bad-url')
+    expect(bad).toMatchObject({ field: 'photoUrl' })
+    expect(isLogoNotice(bad)).toBe(true)
   })
 })
 

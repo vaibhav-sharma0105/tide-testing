@@ -23,8 +23,9 @@ import { createHash } from 'crypto'
 import { renderPartnerLogo } from './lib/partners-images.js'
 import {
   normalizePartners, buildPartnersSnapshot, serializeSnapshot, validatePartners, planPartnersPhotos,
-  photoDeletionError, photosFromExport, isSafeId, photoFileBase, markSharedLogos,
+  photoDeletionError, photosFromExport, isSafeId, photoFileBase, markSharedLogos, splitLogoNotices,
 } from './lib/partners-snapshot.js'
+import { reportText } from './lib/snapshot-core.js'
 import {
   loadLocalEnv, createRedactor, createFetchJson, readJson, createReport, fetchExport, notePatExpiry,
   refuseUnlessAllowed, fetchPhotos, deletePhotos, writeResults, runSync,
@@ -146,6 +147,15 @@ async function main() {
   const hashesChanged = await backfillHashes(localManifest)
   const shared = markSharedLogos(localManifest, new Map(snapshot.resources.map(r => [r.id, r.name])))
   report.problems.push(...shared.problems)
+
+  // Missing / unusable / shared logos → initials on the page; accepted (owner decision 2026-12-09),
+  // so they are listed as notes and don't keep the "needs attention" issue open.
+  const { problems: rowProblems, logoNotices } = splitLogoNotices(report.problems)
+  report.problems.splice(0, report.problems.length, ...rowProblems)
+  if (logoNotices.length) {
+    report.notes.push(`Shown with initials instead of a logo (accepted — no action needed; upload a logo in the Sheet to replace them): ${logoNotices.length} item(s).`)
+    for (const n of logoNotices) report.notes.push(`↳ ${reportText(n.message)}`)
+  }
 
   await writeResults({
     snapshotPath: SNAPSHOT_PATH, snapshotText: serializeSnapshot(snapshot), manifestPath: MANIFEST_PATH,

@@ -69,7 +69,7 @@ export function normalizePartners(payload) {
     if (out.website && /^www\.\S+$/i.test(out.website)) out.website = `https://${out.website}`
     for (const field of URL_FIELDS) {
       if (out[field] && !isHttpUrl(out[field])) {
-        problems.push({ kind: 'bad-url', id, message: `${label}: the ${field === 'website' ? 'website' : 'logo link'} is not a web link — removed` })
+        problems.push({ kind: 'bad-url', id, field, message: `${label}: the ${field === 'website' ? 'website' : 'logo link'} is not a web link — removed` })
         out[field] = null
       }
       out[field] = withoutAccountId(out[field])
@@ -82,7 +82,7 @@ export function normalizePartners(payload) {
       }
     }
     if (!out.name || !out.type) continue // name/type held an email address — nothing sensible left to show
-    if (!out.photoUrl) problems.push({ kind: 'missing-logo', id, message: `${label}: no logo — shown with its name only` })
+    if (!out.photoUrl) problems.push({ kind: 'missing-logo', id, message: `${label}: no logo — shown with initials` })
 
     // Same name twice in one section is usually a double submission — published, but reported.
     const nameKey = `${key(out.type)}|${out.name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}`
@@ -146,6 +146,23 @@ export function planPartnersPhotos(snapshot, photos, localManifest) {
 // instead, and the report lists them so real logos can be added. Two partners sharing one logo
 // (one organisation in two sections) is normal and left alone.
 export const SHARED_LOGO_MIN = 3
+
+// Owner decision (2026-12-09): a partner without a usable logo is shown with its initials, and
+// that is accepted, not a problem. These logo items are listed in the run's notes for information
+// and do NOT keep the "rows need attention" issue open: no logo, a logo cell that isn't a link,
+// a logo Drive won't hand over, and one picture shared by several partners.
+// (A download/processing failure on our side, `photo-failed`, is still a problem.)
+export function isLogoNotice(problem) {
+  return ['missing-logo', 'shared-logo', 'photo-unavailable'].includes(problem?.kind)
+    || (problem?.kind === 'bad-url' && problem.field === 'photoUrl')
+}
+
+/** Splits report problems into { problems, logoNotices } (see isLogoNotice). */
+export function splitLogoNotices(problems) {
+  const out = { problems: [], logoNotices: [] }
+  for (const p of problems) (isLogoNotice(p) ? out.logoNotices : out.problems).push(p)
+  return out
+}
 
 /**
  * Marks manifest entries whose rendered logo (`hash`, written by the sync) is shared by
