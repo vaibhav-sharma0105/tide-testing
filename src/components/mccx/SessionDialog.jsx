@@ -17,6 +17,10 @@ import { sessionFormat, sessionHost, parseProjects } from '../../utils/mccSessio
 //     taller than the window): the PHOTO shown whole over a blurred copy of itself (never cropped), and
 //     under it "Who took part" (H student organisers, I experts — owner decision 2026-12-09 to publish
 //     both). So the people are visible at once, however long the proposals are (owner request 2026-12-10).
+//     On a window at least 768 px wide and 600 px tall the window has ONE fixed height (it no longer
+//     resizes between sessions) and the rail is split 50/50: the photo fills the top half (shown whole),
+//     "Who took part" the bottom half (scrolls inside it if the names are long); without names the photo
+//     takes the whole rail (owner request 2026-12-10). Shorter windows keep the stacked, sticky rail.
 //   - the READING COLUMN: "About" (F) → "Student proposals" (J, one numbered card per council, the theme
 //     as the card's title; two cards per row on large screens).
 // Every part is optional and simply absent when empty. Phones: a full-screen sheet in the same order —
@@ -44,7 +48,7 @@ function BandButton({ onClick, label, tip, children }) {
 function Photo({ session, photo, text }) {
   if (!photo) {
     return (
-      <div aria-hidden="true" className="relative flex h-36 w-full flex-none items-center justify-center overflow-hidden bg-gradient-to-br from-navy to-primary-dark md:h-44">
+      <div aria-hidden="true" className="relative flex h-36 w-full flex-none items-center justify-center overflow-hidden bg-gradient-to-br from-navy to-primary-dark md:h-44 [@media(min-width:768px)_and_(min-height:600px)]:h-full">
         <span className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
         <span className="absolute -bottom-12 -left-10 h-44 w-44 rounded-full bg-white/5" />
         <Landmark className="relative h-14 w-14 text-white/70" strokeWidth={1.25} />
@@ -52,18 +56,18 @@ function Photo({ session, photo, text }) {
     )
   }
   return (
-    <div className="relative w-full flex-none bg-navy">
+    <div className="relative w-full flex-none bg-navy [@media(min-width:768px)_and_(min-height:600px)]:h-full [@media(min-width:768px)_and_(min-height:600px)]:min-h-0">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <img src={photo.src} alt="" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-2xl saturate-150" />
         <span className="absolute inset-0 bg-gradient-to-b from-navy/20 via-navy/30 to-navy/50" />
       </div>
-      <div className="relative flex justify-center p-4 md:p-5">
+      <div className="relative flex justify-center p-4 md:p-5 [@media(min-width:768px)_and_(min-height:600px)]:h-full [@media(min-width:768px)_and_(min-height:600px)]:items-center">
         <img
           src={photo.src}
           width={photo.width}
           height={photo.height}
           alt={fill(text.photoAlt, { name: session.name })}
-          className="block h-auto max-h-[30vh] w-auto max-w-full rounded-2xl object-contain shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] ring-1 ring-white/15 md:max-h-[min(15rem,32dvh)]"
+          className="block h-auto max-h-[30vh] w-auto max-w-full rounded-2xl object-contain shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] ring-1 ring-white/15 md:max-h-[min(15rem,32dvh)] [@media(min-width:768px)_and_(min-height:600px)]:max-h-full"
         />
       </div>
     </div>
@@ -73,7 +77,7 @@ function Photo({ session, photo, text }) {
 // "Who took part": one row per name column (icon, label, the names as typed).
 function People({ people, heading }) {
   return (
-    <section className="min-w-0 px-4 py-5 sm:px-8 md:px-5">
+    <section className="min-w-0 px-4 py-5 sm:px-8 md:px-5 [@media(min-width:768px)_and_(min-height:600px)]:min-h-0 [@media(min-width:768px)_and_(min-height:600px)]:overflow-y-auto [@media(min-width:768px)_and_(min-height:600px)]:overscroll-contain">
       <h3 className={headingClass}>
         <span aria-hidden="true" className="h-5 w-1 rounded-full bg-accent-dark" />
         {heading}
@@ -163,7 +167,7 @@ export default function SessionDialog({ session, prev, next, text, onClose, onGo
             aria-labelledby={titleId}
             {...sheet}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex h-[100dvh] w-full max-w-5xl flex-col overflow-hidden bg-white shadow-2xl sm:h-auto sm:max-h-[calc(100dvh-2rem)] sm:rounded-[28px]"
+            className="relative flex h-[100dvh] w-full max-w-5xl flex-col overflow-hidden bg-white shadow-2xl sm:h-auto sm:max-h-[calc(100dvh-2rem)] sm:rounded-[28px] [@media(min-width:768px)_and_(min-height:600px)]:h-[min(46rem,calc(100dvh-2rem))]"
           >
             <header className="relative grid flex-none grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 overflow-hidden bg-navy px-4 pb-5 pt-3 text-white sm:px-8 md:pt-4 lg:px-10">
               <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_140%_at_100%_0%,rgba(46,133,199,0.38),transparent_55%)]" />
@@ -216,7 +220,7 @@ export default function SessionDialog({ session, prev, next, text, onClose, onGo
                   className="md:grid md:min-h-full md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)]">
                   {/* Left rail: the cell stretches (its colour fills the column), the inner part sticks. */}
                   <div className="bg-tide-warm md:border-r md:border-tide-border">
-                    <div className="flex flex-col md:sticky md:top-0 md:max-h-[var(--mcc-body-h,none)] md:overflow-y-auto md:overscroll-contain">
+                    <div className={`flex flex-col md:sticky md:top-0 md:max-h-[var(--mcc-body-h,none)] md:overflow-y-auto md:overscroll-contain [@media(min-width:768px)_and_(min-height:600px)]:grid [@media(min-width:768px)_and_(min-height:600px)]:h-[var(--mcc-body-h,auto)] [@media(min-width:768px)_and_(min-height:600px)]:overflow-hidden ${people.length > 0 ? '[@media(min-width:768px)_and_(min-height:600px)]:grid-rows-2' : '[@media(min-width:768px)_and_(min-height:600px)]:grid-rows-1'}`}>
                       <Photo session={session} photo={photo} text={text} />
                       {people.length > 0 && <People people={people} heading={t.peopleHeading} />}
                     </div>
