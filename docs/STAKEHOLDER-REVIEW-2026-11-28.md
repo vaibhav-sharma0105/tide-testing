@@ -215,7 +215,7 @@ document: moderation of the no-approval Publications/Partners Forms (§6, §7.1)
 ## 10. Past MCC Sessions — the MCCx page (`/education-for-harmony/mccx`, added 2026-12-09)
 
 Built 2026-12-09 from the Sheet "MCC and MCCx Overview for Website (Responses)" (owned by a TIDE team member);
-not connected until the owner's setup (`docs/MCC-SESSIONS-SETUP-GUIDE.md`). Read from the owner's export of
+live since 2026-12-10 (`docs/MCC-SESSIONS-SETUP-GUIDE.md`). Read from the owner's export of
 2026-12-09 (header row + public columns only): 5 sessions, 2024–2026.
 
 1. **Who gets published** — ~~open~~ **decided 2026-12-09 (owner):** every row with a session name (no approval

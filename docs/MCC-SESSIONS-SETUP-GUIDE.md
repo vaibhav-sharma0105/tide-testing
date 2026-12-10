@@ -8,8 +8,8 @@ needed: you copy, paste and click.
 itself from the Sheet: the section's figures (sessions, students, first year), search and a Year filter, and
 one grid of session cards (newest **Day 1 date** first, 9 per page — page links appear once there are more
 than 9). Each card shows the photo, MCC/MCCx badge, host, date, number of students, the one-line description
-and the council themes; it opens the session's window with the full description, "What the councils
-proposed" and the student organisers and experts. New form answers and edits show up within minutes, and you
+and the council themes; it opens the session's window with the full description, "Student
+proposals" and the student organisers and experts. New form answers and edits show up within minutes, and you
 get an email or a GitHub issue whenever something goes wrong. Nothing fails silently.
 
 > Keep this guide in one tab and the Sheet in another. Do the steps in order. Each step ends with
@@ -201,7 +201,7 @@ starts by itself. When it and the deploy are green, the card shows the new text.
 
 | What you see | Fix |
 |---|---|
-| Error `Tab "Form responses 1": column(s) not found: "…"` (or `appearing more than once`) | A column was renamed, deleted or duplicated. The message names it: rename it back to exactly that text (the list: `docs/SOCIAL-CHANGEMAKERS-SHEET-SCHEMA.md`, "Fixed names") |
+| Error `Tab "Form responses 1": column(s) not found: "…"` (or `appearing more than once`) | A column was renamed, deleted or duplicated. The message names it: rename it back to exactly that text (the list: `docs/MCC-SESSIONS-SHEET-SCHEMA.md`, "Fixed names") |
 | Error `Tab "Form responses 1" not found (tabs in this Sheet: …)` | The tab was renamed. Rename it back to exactly `Form responses 1` |
 | A session is missing from the page | Does the row have a session name? The "needs attention" issue lists the reason |
 | A session is in the wrong place | Sessions are newest first by **Day 1 date**; a row without a readable date goes last and is listed in the "needs attention" issue |
