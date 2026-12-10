@@ -2,9 +2,61 @@
   "schemaVersion": 1,
   "section": "mcc-sessions",
   "success": true,
-  "contentHash": "sha256:e74ad31d299a09afbcb150ce6d0cd2ab92fdd682a58f752cc5931b1c909ee73e",
-  "resources": [],
+  "lastUpdated": "2026-12-10T06:43:08.025Z",
+  "contentHash": "sha256:111e05a142a0f0bc61a601f8d1bf01689ae9cfbce6a9d2bc9595c149aa89fdad",
+  "resources": [
+    {
+      "id": "MCC-6e02ba6b90",
+      "name": "MCCx Apple Global School 2025",
+      "date": "2025-10-04",
+      "description": "Themes of Waste management, Greener cities, Animal welfare and Civic responsibility and Social Inclusivity were explored.",
+      "students": 138,
+      "organisers": "Akshat Limgavkar, Khushi Sheth",
+      "experts": "Bharat Patel, Mahesh Pandya, Kumar Manish, Renu Pokharna, Dr. Megha Saleel Bhatt and Keren Nazareth",
+      "projects": "1. Civic responsibility – The idea was to create a youth council to support people in becoming a better citizen. The team would start with training youngsters of one community at a time by making them aware of their rights and duties as a citizen and how they can help make a difference by understanding more about the local municipal corporation and which departments they should reach out to. 2. Greener city – The focus was on cleaning water bodies (ponds and lakes) which are contaminated and suffer with eutrophication. The idea is to use barley straw to clean the water resources. 3. Animal welfare - To create a network of volunteers and train them in caregiving practices for stray animals by helping them understand what is good or bad for a stray animal along with relevant sources that can support in care of stray animals. Following this the volunteers would take sessions and workshops in schools and other people to ensure that they follow healthy practices. 4. Waste management – The idea is to compost all the left-over food in the canteen and other biodegradable material like paper waste that is heavily generated in the school campus."
+    },
+    {
+      "id": "MCC-34b1854b30",
+      "name": "MCC Navjeevan Press Trust 2024",
+      "date": "2024-07-20",
+      "description": "Participants explored the themes of Green cities, Healthy cities and Public friendly cities.",
+      "students": 55,
+      "organisers": "Khushi Shah, Devanshi, Aadi Anthony, Zeus Khambata",
+      "experts": "Pooja Mathur, Meet Joshi, Jwalin Patel",
+      "projects": "1. Public friendly cities – Focusing on the problem of road accidents, the team came up with the idea of installing catchy road signs and setups like a crashed car to get the public's attention while promoting the message of safe driving. 2. Healthy cities – To install an air-purifying green billboard in partnership with the local corporation. It is a tested model where on one side of the board, air is drawn in through a large fan and using sodium hydroxide, a chemical that can absorb carbon dioxide, clean air is then let out the other side. 3. Green cities – To promote responsible habits, the team decided to design a green city app where the public would get points every time, they would do a responsible action which can then be redeemed."
+    },
+    {
+      "id": "MCC-566a4dac73",
+      "name": "MCCx Ahmedabad University 2025",
+      "date": "2025-04-05",
+      "description": "Participants explored the themes of Heritage city, Public transport and Urban health",
+      "students": 30,
+      "organisers": "Khushi Shah, Aadi Anthony, and Zeus Khambata",
+      "experts": "Amresh Kumar, Kalyani Bhow",
+      "projects": "1. Heritage city – In order to promote visits to heritage areas to ensure that they remain relevant, the team came up with the idea to host networking sessions, storytelling evenings, and cultural events at the sites attracting crowds to these places. 2. Public transport - Participants raised concerns about the lack of safety in public transportation, especially in overcrowded buses where incidents of harassment and assault are more likely. As a solution, they proposed the installation of panic buttons on every seat to allow immediate alerts in case of emergencies. Additionally, they emphasized the need to spread awareness about safety tools like the Nirbhaya app, which enables quick reporting and access to help. 3. Urban health - Participants identified that slum communities often lack access to basic health awareness, especially concerning mental well-being. They proposed visiting slum areas to spread awareness about physical and mental health through engaging methods like storytelling videos and nukkad nataks (street plays)."
+    },
+    {
+      "id": "MCC-ccaca4f1aa",
+      "name": "MCCx Gems Genesis International School 2025",
+      "date": "2025-04-25",
+      "description": "Participants engaged in discussions around the themes of Waste management, Public transport, Green city and Animal welfare",
+      "students": 98,
+      "organisers": "Aryaa Prajapati, Anika Bhattacharya",
+      "experts": "Keren Nazareth, Mansi Shah, Shelly Kulshreshtha, Sidh Doshi, and Vrushti Mawani",
+      "projects": "1. Waste management – A cause identified by the team was of overconsumption and on this line, they came up with the plan of thrifting. They decided to promote thrifting and organize set ups in public places to promote the same. 2. Green city – To take young individuals to nature walk to reestablish their connection with green spaces while helping them understand its importance. This would be followed by plantation, where people would take turns to ensure that the plants grow properly and do not die. 3. Animal welfare – To create a digital platform, starting with whatsapp group, followed by an application to connect individuals who are looking to volunteer for the causes of animals to such organizations."
+    },
+    {
+      "id": "MCC-fd93755107",
+      "name": "MCCx Lakshaya International School 2026",
+      "date": "2026-06-20",
+      "description": "The participants explored the themes of Quality Education, Child Labour, Women Safety and Climate Change",
+      "students": 69,
+      "organisers": "OC Committee",
+      "experts": "Nishi Patel, Chelisha Patel, Dr. Jwalin Patel, Mihir Pathak",
+      "projects": "To be updated"
+    }
+  ],
   "meta": {
-    "total": 0
+    "total": 5
   }
 }
