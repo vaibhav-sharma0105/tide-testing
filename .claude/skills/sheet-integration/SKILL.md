@@ -80,7 +80,7 @@ section of an existing page (`/education-for-harmony/mccx`, YAML `get-involved-m
 `scripts/lib/mcc-sessions-snapshot.js`, `.github/workflows/sync-mcc-sessions.yml`, `checkMccSessionsSnapshot()`,
 `src/components/mccx/`, `src/utils/mccSessions.js` (shared by page and sync: badge/host from the name, year,
 numbered "Key project details" parsing, placeholder text). Reuses the Past SCF photo renderer and the
-Publications toolbar + pagination (9 per page). Learn the structure from an owner's .xlsx export by reading
+Publications toolbar + pagination (6 per page). Learn the structure from an owner's .xlsx export by reading
 only the header row and the public columns (unzip it; never print personal columns) — the export showed a
 column ("Key project details") the Form's table definition did not list.
 

@@ -210,9 +210,9 @@ test.describe('Social Changemakers', () => {
 
 test.describe('Past MCC Sessions', () => {
   const list = mccSessions.resources
-  const SIZE = 9 // SESSIONS_PAGE_SIZE in src/config/mccSessions.js
+  const SIZE = 6 // SESSIONS_PAGE_SIZE in src/config/mccSessions.js
 
-  test('without published sessions the section waits; with them, 9 per page and page links only beyond 9', async ({ page }) => {
+  test('without published sessions the section waits; with them, 6 per page and page links only beyond 6', async ({ page }) => {
     await go(page, '/education-for-harmony/mccx')
     if (list.length === 0) {
       await expect(page.getByText(mccText.past.body)).toBeVisible()
@@ -220,6 +220,18 @@ test.describe('Past MCC Sessions', () => {
     }
     await expect(page.locator('#past-sessions article')).toHaveCount(Math.min(SIZE, list.length))
     await expect(page.getByRole('navigation', { name: mccText.past.pagination.label })).toHaveCount(list.length > SIZE ? 1 : 0)
+  })
+
+  test('"Who took part" is on screen when a session opens, however long its proposals are', async ({ page }) => {
+    const withPeople = list.filter(s => s.organisers || s.experts)
+    test.skip(withPeople.length === 0, 'no published session names its people')
+    const longest = withPeople.reduce((a, b) => (String(b.projects ?? '').length > String(a.projects ?? '').length ? b : a))
+    for (const size of [{ width: 1366, height: 768 }, { width: 1024, height: 768 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(size)
+      await go(page, `/education-for-harmony/mccx?session=${longest.id}`)
+      const dialog = page.getByRole('dialog')
+      await expect(dialog.getByRole('heading', { name: mccText.past.dialog.peopleHeading }), `${size.width}×${size.height}`).toBeInViewport({ ratio: 1 })
+    }
   })
 
   test('a session opens as a dialog, shares ?session=, closes with Escape and returns focus', async ({ page }) => {

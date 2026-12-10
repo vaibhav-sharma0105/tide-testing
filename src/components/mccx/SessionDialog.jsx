@@ -12,11 +12,15 @@ import { sessionFormat, sessionHost, parseProjects } from '../../utils/mccSessio
 // Same window as the Past SCF profiles (FellowProfile), fitted to a session:
 //   a navy band on top — MCC/MCCx · date · students, the HOST (h2, the dialog's label, focused on
 //   open), the full name as written in the Sheet, previous / "3 of 10" / next (also ← / →), close;
-//   then the PHOTO shown whole over a blurred copy of itself (never cropped), and ONE reading column:
-//   "About" (F) → "Student proposals" (J, one numbered point per council, the
-//   theme in bold) → "Who took part" (H student organisers, I experts — owner decision
-//   2026-12-09 to publish both).
-// Every part is optional and simply absent when empty. Phones: a full-screen sheet, the photo on top.
+//   then, on wide screens, two columns:
+//   - a LEFT RAIL that stays in view while the right column scrolls (sticky, its own scroll when it is
+//     taller than the window): the PHOTO shown whole over a blurred copy of itself (never cropped), and
+//     under it "Who took part" (H student organisers, I experts — owner decision 2026-12-09 to publish
+//     both). So the people are visible at once, however long the proposals are (owner request 2026-12-10).
+//   - the READING COLUMN: "About" (F) → "Student proposals" (J, one numbered card per council, the theme
+//     as the card's title; two cards per row on large screens).
+// Every part is optional and simply absent when empty. Phones: a full-screen sheet in the same order —
+// photo, who took part, about, proposals — so the people come right after the photo.
 // Moving between sessions slides in that direction; reduced motion: fades only. `text` = YAML `past`.
 
 const fill = (t, vars) => Object.entries(vars).reduce((s, [k, v]) => s.replace(`{${k}}`, () => String(v ?? '')), t ?? '')
@@ -40,29 +44,52 @@ function BandButton({ onClick, label, tip, children }) {
 function Photo({ session, photo, text }) {
   if (!photo) {
     return (
-      <div aria-hidden="true" className="relative flex min-h-[10rem] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-navy to-primary-dark md:h-full md:min-h-[20rem]">
+      <div aria-hidden="true" className="relative flex h-36 w-full flex-none items-center justify-center overflow-hidden bg-gradient-to-br from-navy to-primary-dark md:h-44">
         <span className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
         <span className="absolute -bottom-12 -left-10 h-44 w-44 rounded-full bg-white/5" />
-        <Landmark className="relative h-16 w-16 text-white/70" strokeWidth={1.25} />
+        <Landmark className="relative h-14 w-14 text-white/70" strokeWidth={1.25} />
       </div>
     )
   }
   return (
-    <div className="relative w-full bg-navy md:h-full md:min-h-[20rem]">
+    <div className="relative w-full flex-none bg-navy">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <img src={photo.src} alt="" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-2xl saturate-150" />
         <span className="absolute inset-0 bg-gradient-to-b from-navy/20 via-navy/30 to-navy/50" />
       </div>
-      <div className="relative flex justify-center p-4 md:sticky md:top-0 md:h-full md:max-h-[calc(100dvh-10rem)] md:min-h-[20rem] md:items-center md:p-5">
+      <div className="relative flex justify-center p-4 md:p-5">
         <img
           src={photo.src}
           width={photo.width}
           height={photo.height}
           alt={fill(text.photoAlt, { name: session.name })}
-          className="block h-auto max-h-[40vh] w-auto max-w-full rounded-2xl object-contain shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] ring-1 ring-white/15 md:max-h-[min(30rem,calc(100dvh-14rem))]"
+          className="block h-auto max-h-[30vh] w-auto max-w-full rounded-2xl object-contain shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] ring-1 ring-white/15 md:max-h-[min(15rem,32dvh)]"
         />
       </div>
     </div>
+  )
+}
+
+// "Who took part": one row per name column (icon, label, the names as typed).
+function People({ people, heading }) {
+  return (
+    <section className="min-w-0 px-4 py-5 sm:px-8 md:px-5">
+      <h3 className={headingClass}>
+        <span aria-hidden="true" className="h-5 w-1 rounded-full bg-accent-dark" />
+        {heading}
+      </h3>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2 md:grid-cols-1">
+        {people.map(([label, value, Icon]) => (
+          <div key={label} className="flex min-w-0 gap-3">
+            <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white text-accent-deeper ring-1 ring-black/5"><Icon className="h-4 w-4" /></span>
+            <div className="min-w-0">
+              <h4 className="font-body text-xs font-bold uppercase tracking-[0.12em] text-accent-deeper">{label}</h4>
+              <p className="mt-1 break-words font-body text-sm leading-relaxed text-tide-text">{value}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -73,6 +100,18 @@ export default function SessionDialog({ session, prev, next, text, onClose, onGo
   const open = !!session
   const ref = useFocusTrap(open)
   const headingRef = useRef(null)
+  const bodyRef = useRef(null)
+  // The left rail is sticky inside the scrolling body; it may be at most as tall as the body's visible
+  // height (then it scrolls on its own). That height depends on the window and the header, so measure it.
+  useEffect(() => {
+    const el = bodyRef.current
+    if (!open || !el || typeof ResizeObserver === 'undefined') return undefined
+    const set = () => el.style.setProperty('--mcc-body-h', `${el.clientHeight}px`)
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [open])
   const [dir, setDir] = useState(0)
   const go = useCallback((target, d) => { if (target) { setDir(d); onGo(target.id) } }, [onGo])
   const onKey = useCallback((e) => {
@@ -171,13 +210,19 @@ export default function SessionDialog({ session, prev, next, text, onClose, onGo
               )}
             </header>
 
-            <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
+            <div ref={bodyRef} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
               <AnimatePresence mode="wait" initial={false} custom={dir}>
                 <motion.div key={session.id} custom={dir} variants={axis} initial="initial" animate="animate" exit="exit"
-                  className="md:grid md:min-h-full md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[22rem_minmax(0,1fr)]">
-                  <Photo session={session} photo={photo} text={text} />
+                  className="md:grid md:min-h-full md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)]">
+                  {/* Left rail: the cell stretches (its colour fills the column), the inner part sticks. */}
+                  <div className="bg-tide-warm md:border-r md:border-tide-border">
+                    <div className="flex flex-col md:sticky md:top-0 md:max-h-[var(--mcc-body-h,none)] md:overflow-y-auto md:overscroll-contain">
+                      <Photo session={session} photo={photo} text={text} />
+                      {people.length > 0 && <People people={people} heading={t.peopleHeading} />}
+                    </div>
+                  </div>
 
-                  <div className="flex min-w-0 flex-col gap-6 px-4 py-6 sm:px-8 lg:px-10">
+                  <div className="flex min-w-0 flex-col gap-7 px-4 py-6 sm:px-8 lg:px-10">
                     {session.description && (
                       <section className="min-w-0">
                         <h3 className={headingClass}>
@@ -194,36 +239,25 @@ export default function SessionDialog({ session, prev, next, text, onClose, onGo
                           <span aria-hidden="true" className="h-5 w-1 rounded-full bg-accent-dark" />
                           {t.projectsHeading}
                         </h3>
-                        <ol className="mt-3 space-y-3">
-                          {projects.map((p, i) => (
-                            <li key={i} className="flex gap-3">
-                              {projects.length > 1 && (
-                                <span aria-hidden="true" className="mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-full bg-primary-faint font-body text-xs font-bold tabular-nums text-primary-dark ring-1 ring-primary/15">{i + 1}</span>
-                              )}
-                              <div className="min-w-0 max-w-[70ch]">
-                                {p.theme && <h4 className="font-body text-sm font-bold leading-snug text-tide-text">{p.theme}</h4>}
-                                <p className="mt-0.5 font-body text-sm leading-[1.65] text-tide-text/85">{p.text}</p>
-                              </div>
-                            </li>
-                          ))}
-                        </ol>
-                      </section>
-                    )}
-
-                    {people.length > 0 && (
-                      <section className="min-w-0 rounded-[20px] bg-tide-warm px-5 py-4">
-                        <h3 className={headingClass}>{t.peopleHeading}</h3>
-                        <div className="mt-3 grid gap-4 sm:grid-cols-2">
-                          {people.map(([label, value, Icon]) => (
-                            <div key={label} className="flex min-w-0 gap-3">
-                              <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white text-accent-deeper"><Icon className="h-4 w-4" /></span>
-                              <div className="min-w-0">
-                                <h4 className="font-body text-xs font-bold uppercase tracking-[0.12em] text-accent-deeper">{label}</h4>
-                                <p className="mt-1 font-body text-sm leading-relaxed text-tide-text">{value}</p>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
+                        {projects.length > 1 ? (
+                          <ol className="mt-3 grid gap-3 lg:grid-cols-2">
+                            {projects.map((p, i) => (
+                              <li key={i} className="relative flex min-w-0 gap-3 rounded-2xl bg-white p-4 shadow-card ring-1 ring-tide-border">
+                                <span aria-hidden="true" className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-primary-faint font-body text-xs font-bold tabular-nums text-primary-dark ring-1 ring-primary/15">{i + 1}</span>
+                                <div className="min-w-0">
+                                  {p.theme && <h4 className="font-body text-sm font-bold leading-snug text-tide-text">{p.theme}</h4>}
+                                  <p className={`${p.theme ? 'mt-1' : ''} break-words font-body text-sm leading-[1.6] text-tide-text/85`}>{p.text}</p>
+                                </div>
+                              </li>
+                            ))}
+                          </ol>
+                        ) : (
+                          // One entry (plain text, or "To be updated"): a paragraph, no card or number.
+                          <div className="mt-2 max-w-[70ch]">
+                            {projects[0].theme && <h4 className="font-body text-sm font-bold leading-snug text-tide-text">{projects[0].theme}</h4>}
+                            <p className="mt-0.5 font-body text-[0.9375rem] leading-[1.65] text-tide-text/85">{projects[0].text}</p>
+                          </div>
+                        )}
                       </section>
                     )}
 

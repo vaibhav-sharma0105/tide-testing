@@ -402,7 +402,7 @@ const NODES = {
     desc:'The published copy the MCCx page reads at build time. Written only by the sync job; the deploy content check refuses an unexpected field, an email address, a bad date or student count. Committed empty until the first real sync.',
     actionRequired:false, action:'Never hand-edit.', connects:['mcc-sync-workflow','mcc-page'] },
   'mcc-page': { actor:'developer', title:'Past MCC Sessions (MCCx page)', path:'src/pages/get-involved/OrganizeMCCx.jsx (+ src/components/mccx/)',
-    desc:'/education-for-harmony/mccx, section "Past MCC Sessions": the figures (sessions, students, first year), a search box and a Year filter, then session cards newest first, 9 per page (page links only beyond 9). A card shows the photo, MCC/MCCx badge, school, date, students, description and council themes; it opens a window with the full description, what the councils proposed and the people behind it. Until the sync runs it shows the waiting row. Page text: content/pages/get-involved-mccx.yaml (past).',
+    desc:'/education-for-harmony/mccx, section "Past MCC Sessions": the figures (sessions, students, first year), a search box and a Year filter, then session cards newest first, 6 per page (page links only beyond 6). A card shows the photo, MCC/MCCx badge, school, date, students, description and council themes; it opens a window with the full description, what the councils proposed and the people behind it. Until the sync runs it shows the waiting row. Page text: content/pages/get-involved-mccx.yaml (past).',
     actionRequired:false, action:'Only to change layout or rules.', command:'npm run dev', connects:['mcc-snapshot','content-yaml','github-pages-host'] },
 
   // ===== Secrets & Config =====
@@ -475,7 +475,7 @@ const TABS = [
       ['automated', ['scf-apps-script','scf-sync-workflow','scf-snapshot']],
       ['developer', ['scf-page']],
     ] },
-  { id:'mcc', label:'MCC Sessions', intro:'A fifth Sheet, connected the same way: the MCC overview Google Form fills one Sheet, and its rows feed the Past MCC Sessions on the MCCx page — search, a Year filter and session cards, 9 per page. Every answer with a session name goes live. Live since 2026-12-10 (setup: docs/MCC-SESSIONS-SETUP-GUIDE.md).',
+  { id:'mcc', label:'MCC Sessions', intro:'A fifth Sheet, connected the same way: the MCC overview Google Form fills one Sheet, and its rows feed the Past MCC Sessions on the MCCx page — search, a Year filter and session cards, 6 per page. Every answer with a session name goes live. Live since 2026-12-10 (setup: docs/MCC-SESSIONS-SETUP-GUIDE.md).',
     lanes:[
       ['staff', ['mcc-sheet']],
       ['automated', ['mcc-apps-script','mcc-sync-workflow','mcc-snapshot']],

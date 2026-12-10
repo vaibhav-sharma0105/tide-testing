@@ -6,8 +6,8 @@ needed: you copy, paste and click.
 **Time:** about 30 minutes.
 **What you get:** the **Past MCC Sessions** section of the MCCx page (`/education-for-harmony/mccx`) fills
 itself from the Sheet: the section's figures (sessions, students, first year), search and a Year filter, and
-one grid of session cards (newest **Day 1 date** first, 9 per page — page links appear once there are more
-than 9). Each card shows the photo, MCC/MCCx badge, host, date, number of students, the one-line description
+one grid of session cards (newest **Day 1 date** first, 6 per page — page links appear once there are more
+than 6). Each card shows the photo, MCC/MCCx badge, host, date, number of students, the one-line description
 and the council themes; it opens the session's window with the full description, "Student
 proposals" and the student organisers and experts. New form answers and edits show up within minutes, and you
 get an email or a GitHub issue whenever something goes wrong. Nothing fails silently.

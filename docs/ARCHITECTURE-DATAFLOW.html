@@ -345,7 +345,7 @@ const NODES = {
     desc:'Bot-owned. { schemaVersion:1, section:"mcc-sessions", success, lastUpdated, contentHash, resources, meta:{ total } }. content:validate (checkMccSessionsSnapshot) checks shape, allowed fields, date and student shapes, no email address, meta.total and photo files. Committed empty until the first real sync.',
     in:['mcc-sync-script'], out:['mcc-page','gh-pages-deploy'] },
   'mcc-page': { layer:'app', title:'OrganizeMCCx (Past MCC Sessions)', path:'src/pages/get-involved/OrganizeMCCx.jsx (+ src/components/mccx/) → /education-for-harmony/mccx',
-    desc:'Snapshot imported at build time. sessionsInOrder (src/utils/mccSessions.js): newest Day 1 date first. Search over every text field + a Year filter (≥ 2 years), 9 cards per page (page links only beyond 9), SessionDialog via ?session= (noindex while open). Empty snapshot → the waiting row. Text: get-involved-mccx.yaml past.',
+    desc:'Snapshot imported at build time. sessionsInOrder (src/utils/mccSessions.js): newest Day 1 date first. Search over every text field + a Year filter (≥ 2 years), 6 cards per page (page links only beyond 6), SessionDialog via ?session= (noindex while open). Empty snapshot → the waiting row. Text: get-involved-mccx.yaml past.',
     in:['mcc-snapshot'], out:['vite-build'] },
 
   // ===== Build & deploy =====

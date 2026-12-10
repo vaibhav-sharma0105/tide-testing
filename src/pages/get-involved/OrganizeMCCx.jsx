@@ -300,7 +300,7 @@ function PlaceholderSessions() {
 // scripts/sync-mcc-sessions.js). A heading with the section's figures (sessions, students, first year),
 // then search (school / theme / names — every text field) + a Year filter with counts (the Publications
 // toolbar pieces), removable chips, a results line, and one grid of cards, newest first,
-// SESSIONS_PAGE_SIZE (9) per page — page links appear only beyond 9. Everything is kept in the address
+// SESSIONS_PAGE_SIZE (6) per page — page links appear only beyond 6. Everything is kept in the address
 // (?search=, ?year=, ?page=, ?session=), so a filtered view or an open session can be shared or reloaded.
 // A card opens the session's window (SessionDialog).
 function PastSessions({ sessions }) {

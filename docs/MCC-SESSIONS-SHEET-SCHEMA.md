@@ -66,6 +66,62 @@ may appear on a public website.
   "TBD", "NA" or "-" is not shown and is reported until it is filled in.
 - Any field that is empty is simply left out.
 
+## Filling in the Form — checklist for the TIDE team
+
+The listing reads two things out of plain text, so they only look right when the text follows the format.
+Rules: `src/utils/mccSessions.js` (`sessionFormat`, `sessionHost`, `parseProjects`, `sessionThemes`).
+
+**1. The session name (D) → the MCC / MCCx badge and the card title**
+
+Write: **`MCCx <school's full name> <year>`** or **`MCC <organisation's full name> <year>`**.
+
+| Typed | Badge | Card title |
+|---|---|---|
+| `MCCx Apple Global School 2026` | MCCx | Apple Global School |
+| `MCC Navjeevan Press Trust 2024` | MCC | Navjeevan Press Trust |
+| `mccx: Apple Global School (2026)` | MCCx | Apple Global School (case, a `:` or `-` after the prefix and brackets round the year are fine) |
+| `Model City Council at Apple Global School 2026` | none | Model City Council at Apple Global School — reported as "name-format" |
+| `MCC x Apple Global School 2026` | MCC | x Apple Global School — **wrong**: no space inside "MCCx" |
+
+- The **first word** decides the badge: exactly `MCCx` → MCCx, exactly `MCC` → MCC. Anything else: no badge.
+- The **year at the end** is removed from the title (the date line already shows it). Don't add anything
+  after the year.
+- The full name, as typed, still appears under the title in the session's window.
+
+**2. Key project details (J) → the numbered proposals and the theme pills on the card**
+
+Write each council's idea as a numbered point, **numbered 1, 2, 3 … in order**, each starting with a short
+theme, then a **dash with a space on both sides**, then the idea:
+
+```
+1. Waste management – Compost the leftover food from the canteen.
+2. Green city – Clean the ponds with barley straw.
+3. Animal welfare – A network of volunteers to feed stray animals.
+```
+
+| Rule | Why |
+|---|---|
+| Number with `1.` or `1)` followed by a space; count up from 1 without gaps | A number out of order (or inside a sentence, like "2.5 tonnes") is treated as text, not a new point |
+| Theme, then ` – ` or ` - ` (spaces on both sides), then the idea | Only the text before the first spaced dash becomes the theme. `Waste-management` (no spaces) or `Waste management: …` (colon) gives no theme — the point is shown without a pill |
+| Keep the theme short (at most 60 characters, ideally 1–3 words) | A longer "theme" is treated as part of the idea, so no pill |
+| Use the same words for the same theme across sessions (e.g. always "Green city", not "Greener city" in one row and "Green cities" in another) | Each different spelling becomes a different pill; the same theme is shown only once per session (case ignored) |
+| Text before `1.` (e.g. "Ideas proposed:") is kept as a separate first paragraph | Leave it out unless it adds something |
+
+- The **card shows the first 3 themes** and "+n" for the rest; the session's window lists every point.
+- Points on one line or on separate lines both work.
+- Without numbers, the whole text is one paragraph and there are no pills.
+- Leave the cell empty, or write "To be updated", if the details aren't ready. It is shown as typed.
+
+**3. The other columns**
+
+- **Day 1 date (E):** a real date. It sets the order (newest first) and the Year filter.
+- **Number of students (G):** a whole number only (`52`, not `about 50` or `50+`).
+- **Names (H, I):** one line, separated by commas, exactly as they should appear publicly.
+- **Description (F):** one or two sentences; it is cut to 3 lines on the card.
+
+The sync lists every row that breaks a rule in the GitHub issue "MCC Sessions Sheet: some rows need
+attention", so a mistake is always visible. It still publishes the row.
+
 ## Photos
 
 Upload one photo per session through the Form (a Drive file). Photos **pasted into a cell as images** can't
