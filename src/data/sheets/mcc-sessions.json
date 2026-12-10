@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "section": "mcc-sessions",
   "success": true,
-  "lastUpdated": "2026-12-10T07:47:16.045Z",
-  "contentHash": "sha256:0269dc2b8e5e0f17cabe062b638fe6715f6449b61ec04ada420b269e25c2deeb",
+  "lastUpdated": "2026-12-10T07:56:09.431Z",
+  "contentHash": "sha256:111e05a142a0f0bc61a601f8d1bf01689ae9cfbce6a9d2bc9595c149aa89fdad",
   "resources": [
     {
       "id": "MCC-6e02ba6b90",
       "name": "MCCx Apple Global School 2025",
       "date": "2025-10-04",
-      "description": "Themes of Waste management, Greener cities, Animal welfare and Civic responsibility and Social Inclusivity were explored.Test",
+      "description": "Themes of Waste management, Greener cities, Animal welfare and Civic responsibility and Social Inclusivity were explored.",
       "students": 138,
       "organisers": "Akshat Limgavkar, Khushi Sheth",
       "experts": "Bharat Patel, Mahesh Pandya, Kumar Manish, Renu Pokharna, Dr. Megha Saleel Bhatt and Keren Nazareth",
