@@ -69,7 +69,7 @@ function Photo({ photo, name, className, initialsClass = 'text-4xl' }) {
       <TiltGlare />
       {photo ? (
         <img
-          src={imgSrc(photo)}
+          src={imgSrc(photo, 320)}
           alt={name}
           loading="lazy"
           decoding="async"

@@ -16,7 +16,7 @@ import { useLoopWindow } from '../../hooks/useLoopWindow'
 // drift, no counting.
 // `hero` = home YAML `hero`; `site` = site.yaml (single source of the lives figure and founding year).
 
-const B = import.meta.env.BASE_URL
+import { imgSrc } from '../../utils/imgSrc'
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1]
 
 export default function HomeHero({ hero, site }) {
@@ -78,7 +78,7 @@ export default function HomeHero({ hero, site }) {
       <motion.div style={{ y: photoY }} className="absolute inset-0 -bottom-[12%] -top-[12%] will-change-transform">
         <motion.img
           ref={heroImgRef}
-          src={`${B}${hero.backgroundImage}`}
+          src={imgSrc(hero.backgroundImage)}
           alt=""
           fetchPriority="high"
           decoding="async"
@@ -155,7 +155,7 @@ export default function HomeHero({ hero, site }) {
                 transition={{ delay: 0.15, duration: 0.5, ease: EASE_OUT_EXPO }}
                 className="relative h-full w-full overflow-hidden rounded-2xl border-2 border-white/25 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]"
               >
-                <img src={`${B}${hero.floatPhotos[0].src}`} alt="" className="h-full w-full object-cover" />
+                <img src={imgSrc(hero.floatPhotos[0].src)} alt="" className="h-full w-full object-cover" />
               </motion.div>
             </motion.div>
             <motion.div style={{ x: nearX, y: nearY }} className="absolute bottom-0 left-0 h-56 w-44">
@@ -165,7 +165,7 @@ export default function HomeHero({ hero, site }) {
                 transition={{ delay: 0.25, duration: 0.5, ease: EASE_OUT_EXPO }}
                 className="relative h-full w-full overflow-hidden rounded-2xl border-2 border-white/25 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]"
               >
-                <img src={`${B}${hero.floatPhotos[1].src}`} alt="" className="h-full w-full object-cover" />
+                <img src={imgSrc(hero.floatPhotos[1].src)} alt="" className="h-full w-full object-cover" />
               </motion.div>
             </motion.div>
           </div>

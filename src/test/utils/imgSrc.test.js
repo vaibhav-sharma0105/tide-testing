@@ -70,3 +70,42 @@ describe('imgSrc with a sub-path BASE_URL', () => {
     expect(imgSrc(once)).toBe('/tide-testing/tide-testing/assets/images/a.jpg')
   })
 })
+
+// Sized copies made by the build (scripts/imageVariantsPlugin.js) — owner decision 2026-12-12.
+describe('imgSrc with build-made sized copies', () => {
+  const V = {
+    'assets/images/big.jpg': [3000, 320, 480, 640, 960, 1280, 1600, 2000, 2560],
+    'assets/images/small.jpg': [400, 320, 400],
+    'assets/images/no-full.png': [900, 320, 480, 640], // the 900 px copy was not smaller → original
+  }
+
+  it('picks the smallest copy at least twice the display width', async () => {
+    const imgSrc = await loadImgSrc('/tide-testing/')
+    expect(imgSrc('/assets/images/big.jpg', 136, V)).toBe('/tide-testing/assets/optimized/images/big.jpg.320.webp')
+    expect(imgSrc('assets/images/big.jpg', 300, V)).toBe('/tide-testing/assets/optimized/images/big.jpg.640.webp')
+  })
+
+  it('without a width serves the full-size copy (capped at 2560 px)', async () => {
+    const imgSrc = await loadImgSrc('/')
+    expect(imgSrc('/assets/images/big.jpg', undefined, V)).toBe('/assets/optimized/images/big.jpg.2560.webp')
+    expect(imgSrc('/assets/images/small.jpg', undefined, V)).toBe('/assets/optimized/images/small.jpg.400.webp')
+  })
+
+  it('never serves less than the original would: no full-size copy → the original', async () => {
+    const imgSrc = await loadImgSrc('/')
+    expect(imgSrc('/assets/images/no-full.png', undefined, V)).toBe('/assets/images/no-full.png')
+    expect(imgSrc('/assets/images/no-full.png', 600, V)).toBe('/assets/images/no-full.png')
+    expect(imgSrc('/assets/images/no-full.png', 200, V)).toBe('/assets/optimized/images/no-full.png.480.webp')
+  })
+
+  it('leaves unknown photos (Sheet folders, new files, external links) untouched', async () => {
+    const imgSrc = await loadImgSrc('/')
+    expect(imgSrc('/assets/images/partners/x.webp', 120, V)).toBe('/assets/images/partners/x.webp')
+    expect(imgSrc('https://example.com/a.jpg', 120, V)).toBe('https://example.com/a.jpg')
+  })
+
+  it('uses the originals when the build defined no copies (dev, tests)', async () => {
+    const imgSrc = await loadImgSrc('/')
+    expect(imgSrc('/assets/images/big.jpg', 136)).toBe('/assets/images/big.jpg')
+  })
+})

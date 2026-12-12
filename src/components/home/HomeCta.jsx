@@ -9,7 +9,7 @@ import { tiltHandler, settleTilt } from '../../utils/tilt'
 // easy to hit on any screen. Donating carries the accent colour (the site's one coloured action).
 // `cta` = home YAML `cta`.
 
-const B = import.meta.env.BASE_URL
+import { imgSrc } from '../../utils/imgSrc'
 const tilt = tiltHandler(6, 5)
 
 function Door({ to, label, icon: Icon, accent, delay }) {
@@ -51,7 +51,7 @@ export default function HomeCta({ cta }) {
             focused on the children), and its left edge fades into the navy. Below lg the text can sit over it, so it is dimmed. */}
         <div className="absolute inset-0 bg-navy" />
         <div className="absolute inset-y-0 right-0 w-1/2">
-          <img src={`${B}${cta.backgroundImage}`} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-[center_65%]" />
+          <img src={imgSrc(cta.backgroundImage)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-[center_65%]" />
           {/* Short fade: navy only over the photo's left 40%, the rest of the picture stays clear. */}
           <div className="absolute inset-0 bg-gradient-to-r from-navy from-0% via-navy/40 via-15% to-transparent to-40%" />
           <div className="absolute inset-0 bg-navy/70 lg:hidden" />

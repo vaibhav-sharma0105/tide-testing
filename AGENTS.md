@@ -23,7 +23,7 @@ npm run dev          # auto-syncs content, then starts dev server at localhost:5
 npm run build        # auto-syncs content, then builds to dist/
 npm run content:validate   # YAML syntax, every local file path, the four Sheet snapshots, formUrl, email / lives-impacted consistency
 npm run lint         # ESLint (includes the jsx-no-literals CMS guard) — run in CI (deploy.yml)
-npm test             # Vitest unit/component tests (50 files, 612 tests) — run in CI (deploy.yml)
+npm test             # Vitest unit/component tests (51 files, 623 tests) — run in CI (deploy.yml)
 npm run test:e2e     # Playwright against the dev server (local only)
 npm run test:e2e:site  # Playwright against the built base-path dist/ (Chromium) — run in CI after the build
 ```
@@ -323,7 +323,7 @@ tide-new/
 │   │   └── siteRoutes.js         ← public addresses for the build: PRIMARY_ROUTES (sitemap: false for SCF), RESOURCE_ROUTE, REDIRECT_ROUTES (prerender + sitemap.xml)
 │   │
 │   ├── utils/
-│   │   ├── imgSrc.js             ← imgSrc(path): prefixes BASE_URL (NOT idempotent — see §11)
+│   │   ├── imgSrc.js             ← imgSrc(path, displayWidth?): prefixes BASE_URL; in a build serves the sized WebP copy of a YAML photo (NOT idempotent — see §11)
 │   │   ├── motionPresets.js      ← the one motion system: fadeUp(delay), revealDelay(i), REVEAL, EASE_OUT
 │   │   ├── imagePlaceholder.js   ← installImagePlaceholder(): global swap of failed <img> for the site placeholder (called in main.jsx)
 │   │   ├── listingFilters.js     ← generic: normKey, cleanLabel, optionsFor, optionsForMany, orderFilterOptions (pinned, A→Z, Other last)
@@ -837,9 +837,12 @@ imgSrc('/assets/images/foo.jpg')   // → BASE_URL + 'assets/images/foo.jpg'
 imgSrc('assets/images/foo.jpg')    // → same
 imgSrc('https://…')                // → returned as-is (also data: URLs)
 imgSrc('')                         // → ''  (null/undefined too)
+imgSrc('/assets/images/foo.jpg', 136) // in a build: BASE_URL + 'assets/optimized/images/foo.jpg.320.webp'
 ```
 
-Use it for any image path that comes from YAML/JSON so it works on both `/` (dev) and `/tide-testing/` (GitHub Pages). **It is not idempotent** — see the gotcha in §11. Some files (Home, Header, Footer, PageHero, SeoHead, ErrorBoundary) instead build `${import.meta.env.BASE_URL}${path}` by hand; that only works because `yaml-to-json.js` strips the leading `/` from `/assets/...` values.
+Use it for any image path that comes from YAML/JSON so it works on both `/` (dev) and `/tide-testing/` (GitHub Pages). **It is not idempotent** — see the gotcha in §11. Header, Footer, PageHero (texture), SeoHead and ErrorBoundary build `${import.meta.env.BASE_URL}${path}` by hand (logos etc. — published as they are); the homepage sections use `imgSrc` since 2026-12-12.
+
+**Sized photo copies (2026-12-12, owner decision: scalable, no manual step).** `scripts/imageVariantsPlugin.js` (Vite, build only) runs `scripts/lib/image-variants.js`: every local `.jpg/.jpeg/.png/.webp` that a YAML value in `content/` points to — **never** the Sheet folders (`SYNC_FOLDERS`: pramaan-library, publications, partners, social-changemakers, mcc-sessions) — gets WebP copies (quality 82, EXIF-rotated) at the `WIDTHS` steps below its own width plus its own width (capped at 2560), written to `dist/assets/optimized/<path>.<w>.webp`; a copy that isn't smaller than the original is dropped. The list (`{ rel: [originalWidth, ...widths] }`) is inlined as the global `__IMAGE_VARIANTS__`; `imgSrc(path, displayWidth)` / `pickVariant` serve the smallest copy ≥ 2 × `displayWidth`, without a width the full-size copy, and the original whenever no suitable copy exists — never lower resolution than the original. Originals in `public/` are untouched and still published. Dev and the unit tests have no `__IMAGE_VARIANTS__` and use the originals. Copies are cached in `node_modules/.cache/tide-image-variants` (content hash + settings); a cold run (CI) makes ~240 copies in seconds. Any failure → a warning and the originals. Width hints today: `ArchPortrait` (160, `lg` 220), Our Team portraits (320), THRIvE research-area photos (640). `content:validate` warns on any YAML file over 5 MB. Tests: `src/test/scripts/imageVariants.test.js`, `src/test/utils/imgSrc.test.js`.
 
 ### imagePlaceholder.js
 
@@ -1450,6 +1453,7 @@ npm run test:ui        # Vitest UI
 | `scripts/workflowSecurity.test.js` | 9 | seven workflows: no untrusted `${{ }}` in `run:`, no fork/comment triggers, boolean inputs, SHA pins, `persist-credentials: false`, permissions, token-free sync step |
 | `scripts/syncRunnerSafety.test.js` | 14 | sync safety paths: refuse/exit 1, retries + redaction, version gate, photo failure keeps the previous file, per-run cap, delete guard, write only on change, sorted manifests |
 | `scripts/mccSessionsAppsScript.test.js` / `…Snapshot` | 14 / 20 | the MCC Sessions Apps Script (no public listing, email never read, v2 contract, triggers) and sync rules + shared helpers (badge/host, year, numbered projects, placeholders, order, search, limits, photo plan) |
+| `scripts/imageVariants.test.js` | 6 | sized photo copies: which YAML photos (never the Sheet folders, SVG/GIF, links), planned widths, published paths, real copies with sharp (smaller WebP, originals untouched, cache reuse) |
 | `pages/mccSessions.test.jsx` | 7 | Past MCC Sessions on the MCCx page: waiting row when empty, newest first, figures, Year filter + chip, search, 6 per page and page links only beyond 6, dialog with projects and people, empty parts left out |
 | `scripts/socialChangemakersAppsScript.test.js` / `…Snapshot` / `…Images` | 13 / 13 / 4 | the Past SCF Apps Script, sync rules, photo rendering |
 | `utils/listingEdgeCases.test.js` | 19 | the four listings with 0/1/500 rows, long/duplicate/Unicode titles, URL parsing, nav ↔ routes |

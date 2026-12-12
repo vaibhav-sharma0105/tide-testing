@@ -19,6 +19,7 @@ function error(file, msg) { console.error(`  ✗  ${file}: ${msg}`); errors++ }
 // Any string value that is a local file path — it starts with /assets/ or assets/, or ends in an
 // image/media extension — whatever its key, with or without the leading slash. A failed image is
 // swapped for site.placeholderImage on the page, so a typo here would otherwise go unnoticed.
+const LARGE_FILE_MB = 5
 const MEDIA_EXT = /\.(png|jpe?g|webp|avif|gif|svg|ico|mp4|webm|pdf)$/i
 function checkImagePath(file, key, value) {
   if (typeof value !== 'string') return
@@ -29,8 +30,17 @@ function checkImagePath(file, key, value) {
     warn(file, `file name without its folder: ${key} = "${value}" (write the full path, e.g. /assets/images/…)`)
     return
   }
-  if (!fs.existsSync(path.join(PUBLIC_DIR, rel))) {
+  const abs = path.join(PUBLIC_DIR, rel)
+  if (!fs.existsSync(abs)) {
     warn(file, `image not found on disk: ${key} = "${value}"`)
+    return
+  }
+  // The build serves smaller copies of YAML photos (scripts/lib/image-variants.js), so a big upload
+  // doesn't slow the site — but it still makes the repository heavy. A warning, never a failure.
+  const mb = fs.statSync(abs).size / (1024 * 1024)
+  if (mb > LARGE_FILE_MB) {
+    const photo = /\.(jpe?g|png|webp)$/i.test(rel)
+    warn(file, `very large file (${mb.toFixed(1)} MB): ${key} = "${value}" — ${photo ? 'the site shows a smaller copy, but ' : 'visitors download it as it is; '}please save a smaller version (under ${LARGE_FILE_MB} MB)${photo ? ' to keep the repository light' : ''}`)
   }
 }
 

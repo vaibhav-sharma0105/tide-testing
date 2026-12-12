@@ -54,7 +54,7 @@ export default function ArchPortrait({ name, role, suffix, photo, linkedin, inde
           <TiltGlare />
           {photo ? (
             <img
-              src={imgSrc(photo)}
+              src={imgSrc(photo, large ? 220 : 160)}
               alt={name}
               loading="lazy"
               decoding="async"

@@ -278,6 +278,11 @@ filter/sort rules (`libraryFilters.js`, `publicationFilters.js`). Tests for the 
 **both** `docs/ARCHITECTURE.html` (a tab per integration) and `docs/ARCHITECTURE-DATAFLOW.html` (nodes +
 secrets table), `CONTENT-GUIDE.md` (the new YAML), and the cron/heartbeat "taken" list in §3 of this file.
 
+Also add the integration's image folder (`assets/images/<slug>/`) to `SYNC_FOLDERS` in
+`scripts/lib/image-variants.js`. The build's sized-copy step only reads photos that YAML points to, so a
+snapshot's photos are never touched anyway; listing the folder guarantees that even if a YAML value ever
+points into it, the sync's own files are served exactly as the sync wrote them.
+
 ## 9. What is shared vs. per integration
 
 | Shared (change with care — affects every integration) | Per integration |

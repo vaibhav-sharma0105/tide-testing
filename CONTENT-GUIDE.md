@@ -271,6 +271,20 @@ photo: /assets/images/about-our-team/new-photo-name.jpg
 
 **Path format:** Always start with `/assets/images/` followed by the folder and filename.
 
+### Photo size: upload any photo
+
+You don't need to resize or convert photos. When the site is published, the build makes small, fast
+WebP copies of every photo a YAML file points to (JPG, PNG or WebP), sized for where it is shown —
+a portrait gets a small copy, a full-width banner a large one. Your original file stays in the folder
+untouched; visitors download the small copy. This happens on every publish, whoever pushes and
+however (from a computer or GitHub's website).
+
+- Very large files (over 5 MB) still get a warning from `npm run content:validate`: the site stays
+  fast, but please save a smaller version to keep the repository light.
+- Logos in the header and footer, SVG and GIF files, videos and PDFs are published as they are.
+- Photos that come from the Google Sheets (Resource Centre, Publications, Partners, Social
+  Changemakers, MCC Sessions) are handled by their own sync and are not affected.
+
 Photo captions (the `label:` or `alt:` line next to an image) are read aloud by screen readers for people who cannot see the picture — write a short description of what the photo shows.
 
 ---

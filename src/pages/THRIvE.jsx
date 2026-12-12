@@ -356,7 +356,7 @@ function ResearchArea({ area, index, readMore }) {
             <div className="absolute -bottom-3 -right-3 h-3/4 w-3/4 rounded-[2.5rem] bg-primary-light" aria-hidden="true" />
             <div className="relative aspect-[16/10] overflow-hidden rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-2xl rounded-bl-2xl border border-tide-border bg-primary-light">
               <motion.img
-                src={imgSrc(area.photo)}
+                src={imgSrc(area.photo, 640)}
                 alt={area.title}
                 loading="lazy"
                 decoding="async"

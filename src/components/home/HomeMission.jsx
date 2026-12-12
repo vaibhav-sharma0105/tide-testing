@@ -10,7 +10,7 @@ import { fadeUp } from '../../utils/motionPresets'
 // in once. The quote's accent bar grows as it comes into view. "Reduce motion": no drift.
 // `mission` = home YAML `mission`; `founded` = { value: site.foundingYear, label }.
 
-const B = import.meta.env.BASE_URL
+import { imgSrc } from '../../utils/imgSrc'
 
 export default function HomeMission({ mission, founded }) {
   const ref = useRef(null)
@@ -54,10 +54,10 @@ export default function HomeMission({ mission, founded }) {
           <div className="relative order-1 lg:order-2">
             <div className="relative h-[340px] sm:h-[440px] md:h-[540px]">
               <motion.div style={{ y: backY }} className="absolute right-0 top-0 h-[85%] w-[75%] overflow-hidden rounded-3xl shadow-[0_40px_80px_-30px_rgba(13,31,60,0.45)]">
-                <img src={`${B}${mission.image1}`} alt={mission.image1Alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                <img src={imgSrc(mission.image1)} alt={mission.image1Alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
               </motion.div>
               <motion.div style={{ y: frontY }} className="absolute bottom-0 left-0 h-[55%] w-[52%] overflow-hidden rounded-2xl border-[6px] border-tide-bg shadow-[0_30px_60px_-20px_rgba(13,31,60,0.5)]">
-                <img src={`${B}${mission.image2}`} alt={mission.image2Alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                <img src={imgSrc(mission.image2)} alt={mission.image2Alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
               </motion.div>
               <motion.div
                 {...fadeUp(0.3)}

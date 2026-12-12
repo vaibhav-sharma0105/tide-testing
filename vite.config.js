@@ -1,12 +1,14 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import siteDataPlugin from './scripts/siteDataPlugin.js'
+import imageVariantsPlugin from './scripts/imageVariantsPlugin.js'
 
 const base = process.env.GITHUB_ACTIONS ? '/tide-testing/' : '/'
 
 export default defineConfig({
   base,
-  plugins: [react(), siteDataPlugin()],
+  // imageVariantsPlugin: sized WebP copies of the YAML photos, build only (see scripts/lib/image-variants.js)
+  plugins: [react(), siteDataPlugin(), imageVariantsPlugin()],
   build: {
     target: 'es2020',
     rollupOptions: {
