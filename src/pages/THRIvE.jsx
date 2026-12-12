@@ -1,6 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { Microscope, BookOpen, TrendingUp, Lightbulb, Link2, Users, ArrowRight } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import {
+  Microscope, BookOpen, TrendingUp, Lightbulb, Link2, Network, Users, ArrowRight,
+  Landmark, HandHeart, Presentation, Blocks, Scale, MessagesSquare, Sprout, School,
+} from 'lucide-react'
 import SeoHead from '../components/ui/SeoHead'
 import Button from '../components/ui/Button'
 import { safeHttpUrl } from '../utils/safeUrl'
@@ -18,7 +21,280 @@ const ICONS = {
   TrendingUp,
   Lightbulb,
   Link2,
+  Network,
   Users,
+}
+
+/* Research Foci pictures (YAML about.foci.items[].iconKey). */
+const FOCUS_ICONS = { Landmark, HandHeart, Presentation, Blocks, Scale, MessagesSquare, Sprout, School }
+
+/* ── The About statement: the page's key message (stakeholder feedback 2026-12-12: "the most
+   important aspect on this page" must stand out). The text is the YAML `body` word for word.
+   `highlight` (one phrase or a list, each copied exactly from `body`; a phrase not found is skipped)
+   is underlined by hand: one freehand amber stroke per line a phrase occupies, measured in the
+   browser (getClientRects; again on resize and once fonts load). Each stroke is a filled shape like
+   a marker's — thin where the pen lands, fuller in the middle, tapering off — on a line that drifts
+   and wavers a little (new each visit). Its left end is fixed and it is revealed towards the right
+   (a clip that grows), the way a hand draws. Once most of the statement is on screen the strokes
+   follow each other in reading order: longer lines take longer, each starts and ends gently, the
+   pen lifts briefly between lines and a little longer between phrases. Once per visit.
+   "Reduce motion": the strokes are simply there. ── */
+const PEN = {
+  start: 0.4, // s after the statement is on screen
+  speed: 460, // px per second while drawing
+  minDur: 0.55,
+  maxDur: 1.3,
+  lineLift: 0.16, // s between two lines of one phrase
+  phraseLift: 0.4, // s between phrases
+  ease: [0.42, 0.05, 0.28, 1],
+  height: 18, // px box the stroke lives in
+}
+
+// A seeded random source, so a stroke keeps its shape across re-measures (resize).
+const seeded = (seed) => {
+  let k = 0
+  return () => { k += 1; const v = Math.sin((seed * 1000 + k) * 12.9898) * 43758.5453; return v - Math.floor(v) }
+}
+
+// The freehand stroke `w` px long as a filled outline: a centre line that drifts (slope) and wavers
+// (two slow waves + a little jitter), with a pen-pressure width profile.
+function penShape(w, seed) {
+  const r = seeded(seed)
+  const step = 6
+  const n = Math.max(4, Math.round(w / step))
+  const slope = (r() * 2 - 1) * Math.min(3, w / 120)
+  const a1 = 0.9 + r() * 1.1, f1 = (Math.PI * 2) / (w * (0.7 + r() * 0.6)), p1 = r() * 6
+  const a2 = 0.3 + r() * 0.5, f2 = (Math.PI * 2) / (60 + r() * 60), p2 = r() * 6
+  const top = [], bottom = []
+  for (let i = 0; i <= n; i++) {
+    const t = i / n
+    const x = 2 + t * (w - 4)
+    const y = 10 + slope * (t - 0.5) + a1 * Math.sin(f1 * x + p1) + a2 * Math.sin(f2 * x + p2) + (r() - 0.5) * 0.35 - (t > 0.9 ? (t - 0.9) * 12 : 0)
+    // pressure: lands thin, fills out, tapers to a light tail
+    const half = 0.6 + 1.9 * Math.sin(Math.PI * Math.min(1, t * 1.15)) ** 0.6 * (1 - 0.35 * t)
+    top.push([x, y - half])
+    bottom.push([x, y + half])
+  }
+  const pts = [...top, ...bottom.reverse()]
+  return `M${pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L')} Z`
+}
+
+// Each line's shape, drawing time and start time, in reading order.
+function penStrokes(lines, seeds) {
+  const out = []
+  let t = PEN.start
+  lines.forEach((l, i) => {
+    if (i > 0) t += l.phrase !== lines[i - 1].phrase ? PEN.phraseLift : PEN.lineLift
+    const dur = Math.min(PEN.maxDur, Math.max(PEN.minDur, l.w / PEN.speed))
+    out.push({ l, d: penShape(l.w, seeds[i % seeds.length]), dur, delay: t })
+    t += dur
+  })
+  return out
+}
+
+// The body cut into plain runs and highlighted runs (phrases in reading order, no overlaps).
+function splitHighlights(body, highlight) {
+  const wanted = (Array.isArray(highlight) ? highlight : [highlight]).filter((h) => typeof h === 'string' && h)
+  const found = wanted
+    .map((h) => ({ h, at: body.indexOf(h) }))
+    .filter((x) => x.at >= 0)
+    .sort((a, b) => a.at - b.at)
+  const parts = []
+  let pos = 0
+  found.forEach(({ h, at }) => {
+    if (at < pos) return
+    if (at > pos) parts.push({ text: body.slice(pos, at) })
+    parts.push({ text: h, mark: true })
+    pos = at + h.length
+  })
+  if (pos < body.length) parts.push({ text: body.slice(pos) })
+  return parts
+}
+
+function AboutStatement({ body, highlight, className }) {
+  const boxRef = useRef(null)
+  const id = useId()
+  const reduce = useReducedMotion()
+  // "On screen" = most of the statement visible, so the reader sees the strokes being drawn.
+  const drawn = useInView(boxRef, { once: true, amount: 0.7 })
+  const [lines, setLines] = useState([])
+  const [seeds] = useState(() => Array.from({ length: 12 }, () => Math.random()))
+  const parts = splitHighlights(body, highlight)
+  const key = parts.map((p) => (p.mark ? p.text : '')).join('|')
+
+  useEffect(() => {
+    const box = boxRef.current
+    if (!box) return undefined
+    const measure = () => {
+      const b = box.getBoundingClientRect()
+      const out = []
+      box.querySelectorAll('[data-pen]').forEach((el, phrase) => {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 24
+        Array.from(el.getClientRects())
+          .filter((r) => r.width > 4)
+          .forEach((r) => out.push({ phrase, x: r.left - b.left, y: r.bottom - b.top - size * 0.34, w: r.width }))
+      })
+      setLines(out)
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(box)
+    document.fonts?.ready.then(measure)
+    return () => ro.disconnect()
+  }, [key])
+
+  const strokes = penStrokes(lines, seeds)
+  return (
+    <p ref={boxRef} className={`relative ${className}`}>
+      {parts.map((p, i) => (p.mark
+        ? <span key={i} data-pen="" className="text-primary-dark">{p.text}</span>
+        : <span key={i}>{p.text}</span>))}
+      {strokes.map(({ l, d, dur, delay }, i) => {
+        const clip = `${id}-pen-${i}`
+        const show = drawn || reduce
+        return (
+          <svg
+            key={i}
+            aria-hidden="true"
+            width={l.w}
+            height={PEN.height}
+            viewBox={`0 0 ${l.w} ${PEN.height}`}
+            className="pointer-events-none absolute overflow-visible text-accent"
+            style={{ left: l.x, top: l.y }}
+          >
+            <defs>
+              <clipPath id={clip}>
+                {/* Fixed at the left; grows to the right as the pen moves. */}
+                <motion.rect
+                  x="-4"
+                  y="-6"
+                  height={PEN.height + 12}
+                  initial={{ width: reduce ? l.w + 8 : 0 }}
+                  animate={{ width: show ? l.w + 8 : 0 }}
+                  transition={reduce ? { duration: 0 } : { duration: dur, delay, ease: PEN.ease }}
+                />
+              </clipPath>
+            </defs>
+            <path d={d} fill="currentColor" fillOpacity="0.9" clipPath={`url(#${clip})`} />
+          </svg>
+        )
+      })}
+    </p>
+  )
+}
+
+/* ── Research Foci: six keywords, each with a small contextual picture. Deliberately smaller and
+   quieter than "Core Principles" below (no descriptions, only a subtle hover — they aren't links). ── */
+function ResearchFoci({ foci }) {
+  if (!foci?.items?.length) return null
+  return (
+    // A light blue panel makes the block one unit under the statement; the heading is clearly
+    // larger than the cards (serif, brand blue, amber bar) and the labels are lighter, so it leads.
+    <div data-foci="" className="relative mx-auto mt-14 max-w-5xl rounded-[2rem] bg-primary-faint/70 px-4 py-10 backdrop-blur-[2px] ring-1 ring-primary/10 sm:px-8 md:mt-16 md:py-12">
+      <motion.div {...fadeUp()} className="text-center">
+        <h3 className="font-display text-2xl font-bold leading-tight text-primary-dark md:text-[2rem]">{foci.title}</h3>
+        <div className="mx-auto mt-3 h-1 w-10 rounded-full bg-accent" aria-hidden="true" />
+      </motion.div>
+      <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:mt-10 md:gap-4">
+        {foci.items.map((f, i) => {
+          const Icon = FOCUS_ICONS[f.iconKey] || BookOpen
+          return (
+            // Subtle hover (owner request 2026-12-12: minimal, not the site's tilt): the blue-tinted
+            // border deepens, the card lifts 2px with a softer shadow and the icon disc fills blue.
+            // The card is an inner div because the reveal sets an inline transform on the <li>.
+            <motion.li key={f.label} {...fadeUp(i * 0.06)} className="group">
+              <div className="flex h-full items-center gap-4 rounded-2xl border border-primary/20 bg-white px-4 py-4 text-left shadow-sm transition-[border-color,box-shadow,transform] duration-300 ease-out group-hover:border-primary/50 group-hover:shadow-[0_10px_24px_-12px_rgba(21,83,138,0.35)] motion-safe:group-hover:-translate-y-0.5">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-faint text-primary-dark ring-1 ring-primary/15 transition-colors duration-300 ease-out group-hover:bg-primary-dark group-hover:text-white group-hover:ring-primary-dark">
+                  <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span className="font-body text-[0.9375rem] font-medium leading-snug text-tide-text">{f.label}</span>
+              </div>
+            </motion.li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
+/* ── About backdrop: two soft colour glows (brand blue, amber), each a radial gradient that fades
+   to fully transparent plus a blur, so neither has an edge. When the section comes into view
+   (owner request 2026-12-12) they move once, each on its own clock, like things in the real world:
+   - the blue glow glides sideways from 70% of the section's width to its right edge, easing out;
+   - the amber glow falls like a slow-motion cotton ball from the top of Research Foci to the bottom
+     of the section: it reaches a gentle, steady speed and sways a little from side to side as it
+     drops, then lands softly;
+   - both breathe (grow / shrink and brighten / dim, at different rates) while moving.
+   Then they rest for good. Everything ends within 5 s (WCAG 2.2.2: motion that starts by itself).
+   Distances are measured from the section (again on resize). "Reduce motion": the glows are simply
+   placed where they end. Decorative: hidden from screen readers. ── */
+const GLOW = {
+  blue: { from: 0.7, duration: 4.4, delay: 0, ease: [0.4, 0.05, 0.3, 1] }, // from 70% of the width to the right edge
+  amber: { left: 0, duration: 4.6, delay: 0.3, ease: [0.35, 0.12, 0.6, 1], sway: [0, -34, 26, -14, 6] }, // left: 0 = centred on the section's left edge, falling beside Research Foci, not behind it (owner 2026-12-12); sway in px
+  breathe: {
+    blue: { scale: [0.9, 1.16, 0.96, 1.1, 1], opacity: [0, 1, 0.7, 1, 0.9], duration: 4.4 },
+    amber: { scale: [0.88, 1.14, 0.94, 1.08, 1], opacity: [0, 1, 0.75, 1, 0.9], duration: 4.6 },
+  },
+}
+const BREATHE_TIMES = [0, 0.25, 0.5, 0.75, 1]
+
+function AboutBackdrop({ sectionRef }) {
+  const reduce = useReducedMotion()
+  const go = useInView(sectionRef, { once: true, amount: 0.25 })
+  const [box, setBox] = useState(null) // the section's size and where Research Foci starts, in px
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return undefined
+    const measure = () => {
+      const foci = section.querySelector('[data-foci]')
+      setBox({ w: section.offsetWidth, h: section.offsetHeight, fociTop: foci ? foci.offsetTop : section.offsetHeight * 0.45 })
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(section)
+    return () => ro.disconnect()
+  }, [sectionRef])
+
+  if (!box) return null
+  const b = GLOW.blue, a = GLOW.amber
+  const bb = GLOW.breathe.blue, ab = GLOW.breathe.amber
+  const glide = box.w * (1 - b.from) // px from 70% to the right edge
+  const drop = box.h - box.fociTop // px from the top of Research Foci to the bottom
+  const breathe = (x, delay) => ({ duration: x.duration, delay, ease: 'easeInOut', times: BREATHE_TIMES })
+  // Where each glow waits before it moves ("Reduce motion": where it ends, and it stays there).
+  const blueStart = reduce ? { x: glide, scale: 1, opacity: 0.9 } : { x: 0, scale: bb.scale[0], opacity: 0 }
+  const amberStart = reduce ? { y: drop, x: a.sway[4], scale: 1, opacity: 0.9 } : { y: 0, x: 0, scale: ab.scale[0], opacity: 0 }
+  // The anchors are placed by plain layout (left/top + centring); only transforms move.
+  return (
+    <>
+      <div aria-hidden="true" className="pointer-events-none absolute top-0 -translate-x-1/2 -translate-y-1/3" style={{ left: `${b.from * 100}%` }}>
+        <motion.div
+          className="h-[26rem] w-[32rem] rounded-full blur-2xl md:h-[34rem] md:w-[42rem] bg-[radial-gradient(closest-side,theme(colors.primary.DEFAULT/22%),transparent)]"
+          initial={blueStart}
+          animate={reduce ? blueStart : go ? { x: glide, scale: bb.scale, opacity: bb.opacity } : blueStart}
+          transition={{
+            x: { duration: b.duration, delay: b.delay, ease: b.ease },
+            scale: breathe(bb, b.delay),
+            opacity: breathe(bb, b.delay),
+          }}
+        />
+      </div>
+      <div aria-hidden="true" className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${a.left * 100}%`, top: box.fociTop }}>
+        <motion.div
+          className="h-[22rem] w-[24rem] rounded-full blur-2xl md:h-[28rem] md:w-[30rem] bg-[radial-gradient(closest-side,theme(colors.accent.DEFAULT/26%),transparent)]"
+          initial={amberStart}
+          animate={reduce ? amberStart : go ? { y: drop, x: a.sway, scale: ab.scale, opacity: ab.opacity } : amberStart}
+          transition={{
+            y: { duration: a.duration, delay: a.delay, ease: a.ease },
+            x: { duration: a.duration * 0.95, delay: a.delay, ease: 'easeInOut', times: [0, 0.22, 0.48, 0.74, 1] },
+            scale: breathe(ab, a.delay),
+            opacity: breathe(ab, a.delay),
+          }}
+        />
+      </div>
+    </>
+  )
 }
 
 const AREA_ID = i => `area-${i + 1}`
@@ -155,7 +431,7 @@ function Principles({ principles }) {
       <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-primary-light/50 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-accent-light/50 blur-3xl" aria-hidden="true" />
       <div className="relative mx-auto max-w-5xl">
-        <SectionHeader badge={principles.sectionBadge} title={principles.sectionTitle} className="!mb-12 md:!mb-16" />
+        <SectionHeader title={principles.sectionTitle} className="!mb-12 md:!mb-16" />
         <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {principles.items.map((p, i) => {
             const Icon = ICONS[p.iconKey] || BookOpen
@@ -178,6 +454,7 @@ function Principles({ principles }) {
 
 export default function THRIvE() {
   const blob = 'pointer-events-none absolute rounded-full blur-3xl'
+  const aboutRef = useRef(null)
   return (
     <>
       <SeoHead
@@ -189,7 +466,7 @@ export default function THRIvE() {
           { name: data.meta.breadcrumbName, path: '/thrive' },
         ]}
       />
-      <PageHero badge={data.meta.badge} title={data.meta.title} subtitle={data.meta.fullName} />
+      <PageHero title={data.meta.title} subtitle={data.meta.fullName} />
 
       {/* Statement — a quiet line under the banner, never louder than it (owner request
           2026-11-28): modest serif italic, a narrow measure, amber hanging quotes. */}
@@ -207,13 +484,19 @@ export default function THRIvE() {
       </section>
 
       {/* About */}
-      <section className="bg-tide-bg px-4 py-16 md:px-8 md:py-24">
-        <motion.div {...fadeUp()} className="mx-auto max-w-3xl text-center">
-          <span className="mb-4 inline-block badge-primary">{data.about.sectionBadge}</span>
+      <section ref={aboutRef} className="relative overflow-hidden bg-tide-bg px-4 py-16 md:px-8 md:py-24 lg:px-16">
+        <AboutBackdrop sectionRef={aboutRef} />
+        <motion.div {...fadeUp()} className="relative mx-auto max-w-4xl text-center">
           <h2 className="font-display text-3xl font-semibold leading-tight text-tide-text md:text-4xl">{data.about.sectionTitle}</h2>
-          <div className="mx-auto mt-4 mb-6 h-1 w-12 rounded-full bg-accent" aria-hidden="true" />
-          <p className="font-body text-lg leading-relaxed text-tide-muted md:text-xl">{data.about.body}</p>
+          <div className="mx-auto mt-4 mb-8 h-1 w-12 rounded-full bg-accent" aria-hidden="true" />
+          {/* The statement: serif, larger, dark navy — the loudest text of the section. */}
+          <AboutStatement
+            body={data.about.body}
+            highlight={data.about.highlight}
+            className="font-display text-[1.375rem] font-medium leading-[1.55] tracking-[-0.005em] text-tide-text text-pretty md:text-[1.75rem] md:leading-[1.5]"
+          />
         </motion.div>
+        <ResearchFoci foci={data.about.foci} />
       </section>
 
       {/* Core principles — how THRIvE works, read before meeting the people who do it */}
@@ -254,7 +537,7 @@ export default function THRIvE() {
       {/* Research areas — each a full-width band */}
       <section className="bg-white px-4 pt-16 pb-10 md:px-8 md:pt-24 md:pb-12 lg:px-16">
         <div className="mx-auto max-w-5xl">
-          <SectionHeader badge={data.researchAreas.sectionBadge} title={data.researchAreas.sectionTitle} className="!mb-0" />
+          <SectionHeader title={data.researchAreas.sectionTitle} className="!mb-0" />
         </div>
       </section>
       <AreaNav items={data.researchAreas.items} label={data.researchAreas.navLabel} heading={data.researchAreas.sectionTitle} />

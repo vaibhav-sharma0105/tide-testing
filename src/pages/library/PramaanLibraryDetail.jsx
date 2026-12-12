@@ -145,7 +145,7 @@ export default function PramaanLibraryDetail() {
     return (
       <>
         <SeoHead title={d.notFoundSeoTitle} description={data.meta.seoDescription} path={`/pramaan/resource-centre/${encodeURIComponent(id)}`} noindex />
-        <PageHero badge={data.meta.badge} title={d.notFoundHeading} />
+        <PageHero title={d.notFoundHeading} />
         <AblNavBar />
         <section className="section-padding bg-tide-bg">
           <div className="max-w-5xl mx-auto text-center py-10">

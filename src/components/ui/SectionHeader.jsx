@@ -1,17 +1,13 @@
 import { motion } from 'framer-motion'
 import { fadeUp } from '../../utils/motionPresets'
 
-export default function SectionHeader({ badge, title, subtitle, center = false, light = false, className = '' }) {
+// No small badge above the title (owner decision 2026-12-12: section badges removed site-wide).
+export default function SectionHeader({ title, subtitle, center = false, light = false, className = '' }) {
   return (
     <motion.div
       {...fadeUp()}
       className={`mb-12 md:mb-16 ${center ? 'text-center' : ''} ${className}`}
     >
-      {badge && (
-        <span className={`inline-block mb-4 px-3 py-1 text-xs font-body font-semibold rounded-full tracking-widest uppercase ${light ? 'bg-white/20 text-white border border-white/30' : 'bg-primary-faint text-primary-dark border border-primary/20'}`}>
-          {badge}
-        </span>
-      )}
       <h2 className={`font-display text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight text-balance ${light ? 'text-white' : 'text-tide-text'}`}>
         {title}
       </h2>

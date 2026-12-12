@@ -41,7 +41,7 @@ export default function Contact() {
           { name: data.meta.breadcrumbName, path: '/contact' },
         ]}
       />
-      <PageHero badge={data.meta.badge} title={data.meta.title} subtitle={data.meta.tagline} />
+      <PageHero title={data.meta.title} subtitle={data.meta.tagline} />
 
       <section className="bg-tide-bg py-10 md:py-12 px-4 md:px-8 lg:px-16">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-14 items-stretch">

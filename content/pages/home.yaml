@@ -1,5 +1,4 @@
 meta:
-  badge: "TIDE Foundation"
   seoTitle: "TIDE Foundation — Holistic Education for India"
   seoDescription: "TIDE Foundation works to bring sustainable, systemic change to India's education landscape through three pillars: Education for Harmony, Pramaan and the THRIvE Research Centre."
 
@@ -8,7 +7,6 @@ hero:
   floatPhotos:
     - src: "/assets/images/projects-bettered/gallery-07.jpg"
     - src: "/assets/images/home/hero-float-plant-watering.webp"
-  badge: "Together in Development & Education"
   tagline: "Improving access to"
   taglineHighlight: "holistic education"
   description: "TIDE Foundation works to bring sustainable, systemic and scalable change to India's education landscape."
@@ -29,7 +27,6 @@ hero:
       label: "partners"
 
 mission:
-  sectionBadge: "Our Mission"
   title: "Transformative education for harmony"
   body: "TIDE builds and empowers systems to bring about holistic education of the whole child (education of the head, heart, hands, and soul) for all."
   quote: "We imagine an education that helps students develop as a whole person and learn to work together to counter the many 21st century challenges that India and the globe faces."
@@ -42,7 +39,6 @@ mission:
   image2Alt: "Students in school uniform presenting to their classmates, one speaking into a microphone"
 
 journey:
-  sectionBadge: "Our Journey"
   intro: "A multi-year journey to developing grounded and contextualized but scalable educational interventions."
   phases:
     - phase: "Phase 1"
@@ -59,7 +55,6 @@ journey:
       desc: "Scaling solutions by partnering with NGOs, schools, colleges, and governments."
 
 programs:
-  sectionBadge: "Our Approach"
   sectionTitle: "Three approaches. One vision."
   sectionSubtitle: "An ecosystem of interventions. A digital repository. A research Centre."
   explore: "Explore"
@@ -83,7 +78,6 @@ programs:
 # "In good company": logos of the highest-priority partners, from the Partners Sheet (shown only
 # once the Partners sync has published logos). {n} = the number of partners on the Partners page.
 partners:
-  sectionBadge: "Our Partners"
   title: "In good company"
   count: "{n} schools, universities, organisations and funders work with us."
   countOne: "{n} partner works with us."
@@ -92,7 +86,6 @@ partners:
 
 cta:
   backgroundImage: "/assets/images/home/cta-background.webp"
-  badge: "Get Involved"
   sectionTitle: "Be part of the change"
   body: "Whether you donate time, resources, or expertise — there's a place for you in TIDE's mission."
   volunteerLabel: "Volunteer or work with us"

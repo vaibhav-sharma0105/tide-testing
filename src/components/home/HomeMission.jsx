@@ -24,7 +24,6 @@ export default function HomeMission({ mission, founded }) {
       <div className="container-wide mx-auto max-w-7xl">
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <motion.div {...fadeUp(0)} className="order-2 lg:order-1">
-            <span className="badge-primary mb-5 block w-fit">{mission.sectionBadge}</span>
             <h2 className="display-lg text-tide-text text-balance">{mission.title}</h2>
             <p className="body-lg mt-5">{mission.body}</p>
 

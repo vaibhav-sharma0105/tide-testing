@@ -1,6 +1,5 @@
 {
   "meta": {
-    "badge": "Resources · ABL",
     "title": "Pramaan",
     "descriptor": "ABL Resource Library",
     "subtitle": "A curated library of Activity-Based Learning (ABL) resources for Grades 1–12, developed and used by TIDE Foundation educators.",
@@ -21,7 +20,6 @@
     "lastSynced": "Updated"
   },
   "about": {
-    "badge": "About ABL",
     "title": "What is Activity-Based Learning?",
     "body": "Activity-Based Learning (ABL) is a child-centred pedagogical approach in which students learn by doing — through games, worksheets, manipulatives, and hands-on activities — rather than passive instruction. TIDE Foundation has developed a rich library of ABL materials for Grades 1–12 across multiple subjects and languages. Over the years, the materials have reached 120+ schools and 25,000+ learners. During these programs, we have continued developing new resources and refining them.",
     "reach": [
@@ -103,7 +101,6 @@
     ]
   },
   "resourceTypes": {
-    "badge": "Browse by Type",
     "title": "Explore Resource Types",
     "resourcesCount": "resources",
     "labels": {

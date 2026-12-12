@@ -159,7 +159,7 @@ export default function OurTeam() {
           { name: data.meta.breadcrumbName, path: '/about/our-team' },
         ]}
       />
-      <PageHero badge={data.meta.badge} title={data.meta.title} subtitle={data.meta.subtitle} />
+      <PageHero title={data.meta.title} subtitle={data.meta.subtitle} />
 
       <section className="relative overflow-hidden bg-tide-bg px-4 py-16 md:px-8 md:py-20 lg:px-16">
         {/* Soft organic backdrop shapes */}
@@ -172,7 +172,6 @@ export default function OurTeam() {
 
         <div className="relative mx-auto max-w-4xl">
           <SectionHeader
-            badge={data.coreTeam.sectionBadge}
             title={data.coreTeam.sectionTitle}
             subtitle={data.coreTeam.sectionSubtitle}
             className="!mb-10 md:!mb-12"
@@ -190,7 +189,6 @@ export default function OurTeam() {
           <SectionHeader
             light
             center
-            badge={data.advisoryBoard.sectionBadge}
             title={data.advisoryBoard.sectionTitle}
             subtitle={data.advisoryBoard.sectionSubtitle}
             className="!mb-12 md:!mb-14"

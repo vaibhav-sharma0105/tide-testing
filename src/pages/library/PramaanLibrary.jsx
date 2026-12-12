@@ -141,7 +141,7 @@ export default function PramaanLibrary() {
           { name: data.meta.breadcrumbName, path: '/pramaan/resource-centre' },
         ]}
       />
-      <PageHero badge={data.meta.badge} title={data.meta.title} subtitle={data.meta.subtitle} />
+      <PageHero title={data.meta.title} subtitle={data.meta.subtitle} />
       <AblNavBar />
 
       <section className="section-padding bg-tide-bg">

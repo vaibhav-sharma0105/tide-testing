@@ -34,7 +34,6 @@ export default function AblContribute() {
         ]}
       />
       <PageHero
-        badge={ablContributeData.meta.badge}
         title={ablContributeData.meta.title}
         subtitle={ablContributeData.meta.subtitle}
       />

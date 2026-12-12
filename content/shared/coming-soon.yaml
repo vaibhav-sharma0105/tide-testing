@@ -2,7 +2,9 @@
 # planned section doesn't have a built page yet. A specific usage can pass
 # its own title/message as props instead of these defaults if needed.
 badge: "Coming Soon"
-# Browser-tab title; {badge} is replaced with the badge text (or a per-use badge prop).
+# `badge` is not shown in the banner (badges removed 2026-12-12). It is the browser-tab title below
+# ({badge} is replaced with it, or with a per-use badge prop) and the "Coming soon" status pill on
+# the empty Past MCC Sessions / Past Social Changemakers sections.
 seoTitleTemplate: "{badge} — TIDE Foundation"
 title: "Something meaningful is taking shape"
 message: "This is part of TIDE's growing work in education — built with the same care we bring to every classroom and community we serve. Check back soon."

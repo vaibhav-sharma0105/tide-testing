@@ -55,7 +55,6 @@ export default function Donate() {
         ]}
       />
       <PageHero
-        badge={data.meta.badge}
         title={data.meta.title}
         subtitle={data.meta.tagline}
       />

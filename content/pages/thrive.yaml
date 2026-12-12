@@ -1,6 +1,5 @@
 meta:
   breadcrumbName: "THRIvE Research Centre"
-  badge: "Research"
   title: "THRIvE Research Centre"
   fullName: "Transformative Holistic Research for Integral and Inclusive Education"
   tagline: "Where rigorous inquiry meets real-world impact."
@@ -8,9 +7,31 @@ meta:
   seoDescription: "THRIvE is committed to creating transformative, inclusive, and equitable education systems through deep inquiry and strategic collaboration."
 
 about:
-  sectionBadge: "About"
   sectionTitle: "About THRIvE"
   body: "The THRIvE (Transformative Holistic Research for Integral and Inclusive Education) Research Centre is committed to creating transformative, inclusive, and equitable education systems through rigorous research, deep inquiry, strategic collaboration, holistic approaches, and actionable insights."
+  # Phrases of `body` underlined by hand (amber), drawn one after the other in reading order.
+  # Copy each EXACTLY from `body` (same spelling and commas); one not found there is skipped.
+  # One phrase or several; remove all (highlight: []) for no underline.
+  highlight:
+    - "transformative, inclusive, and equitable education systems"
+    - "actionable insights"
+  foci:
+    title: "Research Foci"
+    # iconKey picks the small picture beside each focus (mapped in src/pages/THRIvE.jsx):
+    # Landmark, HandHeart, Presentation, Blocks, Scale, MessagesSquare, Sprout, School.
+    items:
+      - label: "Education Systems and Policy"
+        iconKey: "Landmark"
+      - label: "Wellbeing and Holistic development"
+        iconKey: "HandHeart"
+      - label: "Teacher Agency and Professional Practice"
+        iconKey: "Presentation"
+      - label: "Children's learning and Development"
+        iconKey: "Blocks"
+      - label: "Equity and Social Justice"
+        iconKey: "Scale"
+      - label: "Participatory and Contextual Research"
+        iconKey: "MessagesSquare"
 
 leaders:
   sectionTitle: "Our team"
@@ -71,14 +92,13 @@ researchTeam:
       linkedin: "https://www.linkedin.com/in/paranamitava/"
 
 principles:
-  sectionBadge: "Approach"
   sectionTitle: "Core Principles"
   items:
     - iconKey: "BookOpen"
       title: "Knowledge Generation"
       desc: "Producing evidence-based research to guide systemic improvements."
     - iconKey: "Microscope"
-      title: "Deep Exploratory Research"
+      title: "Exploratory Research"
       desc: "Examining stakeholder experiences and systemic factors influencing behaviour."
     - iconKey: "TrendingUp"
       title: "Implementation Research"
@@ -86,15 +106,16 @@ principles:
     - iconKey: "Lightbulb"
       title: "Actionable Research"
       desc: "Ensuring insights drive tangible educational change."
-    - iconKey: "Link2"
-      title: "Sustainable Collaborations"
-      desc: "Building long-term partnerships that foster institutional innovation."
+    # Renamed from "Sustainable Collaborations" (stakeholder feedback 2026-12-12). The desc is a
+    # DRAFT written by the developer, not stakeholder text — confirm or replace it.
+    - iconKey: "Network"
+      title: "Systems Research"
+      desc: "Mapping how policies, institutions and practices interact across education systems."
     - iconKey: "Users"
       title: "Capacity Building"
       desc: "Equipping educators with research skills for sustainable change."
 
 researchAreas:
-  sectionBadge: "Research"
   sectionTitle: "Current Research Areas"
   navLabel: "Jump to a research area"
   # The button under each area. `readMoreUrl` (one per area, below) is where it goes: a page of

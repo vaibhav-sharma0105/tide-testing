@@ -32,7 +32,7 @@ export default function ComingSoon({ badge, title, message, ctaLabel, ctaHref })
           page has — the header assumes a dark hero sits behind it until the
           visitor scrolls, so a page without one renders the header invisible
           (white text on the white page background) on first load. */}
-      <PageHero badge={copy.badge} title={copy.title} />
+      <PageHero title={copy.title} />
 
       <section className="py-16 md:py-20 bg-tide-bg px-4">
         <div className="max-w-lg w-full mx-auto text-center">

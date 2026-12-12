@@ -146,13 +146,13 @@ export default function PageName() {
           { name: data.meta.breadcrumbName, path: '/page-name' },
         ]}
       />
-      <PageHero badge={data.meta.badge} title={data.meta.title} subtitle={data.meta.tagline} />
+      <PageHero title={data.meta.title} subtitle={data.meta.tagline} />
       ...
     </>
   )
 }
 ```
-(Adjust `../` depth for sub-directory pages. Which `meta` field holds the subtitle varies per page: `tagline` on some, `subtitle` on others — check the YAML.) `ComingSoon` and `NotFound` use `Helmet` directly instead of `SeoHead`. `PageHero` accepts exactly `badge`, `badgeClassName`, `title`, `subtitle`, `children` and `aside`; there is no `gradient` prop — don't pass one.
+(Adjust `../` depth for sub-directory pages. Which `meta` field holds the subtitle varies per page: `tagline` on some, `subtitle` on others — check the YAML.) `ComingSoon` and `NotFound` use `Helmet` directly instead of `SeoHead`. `PageHero` accepts exactly `badge`, `badgeClassName`, `title`, `subtitle`, `children` and `aside`; there is no `gradient` prop — don't pass one. Don't pass `badge` for a page name: banner and section badges were removed site-wide (owner decision 2026-12-12); it is kept only for an information label (the Resource Centre detail page's subject).
 
 Header and Footer use shared data:
 ```jsx
@@ -166,13 +166,12 @@ import footerData from '../../data/footer.json'      // layout/Footer.jsx
 # Every primary page YAML starts with meta:
 meta:
   breadcrumbName: "Page Name"     # last breadcrumb step (JSON-LD)
-  badge: "Section · Sub"          # small chip above hero title
   title: "Page Title"
   tagline: "Short subtitle."      # some pages call this `subtitle`
   seoTitle: "Page Title — TIDE Foundation"    # browser tab + OG title
   seoDescription: "Search engine description (150 chars)."
 
-# Sections use sectionBadge / sectionTitle / sectionSubtitle:
+# Sections use sectionTitle / sectionSubtitle (no sectionBadge: section badges removed 2026-12-12):
 highlights:
   sectionLabel: "Our Impact"
   stats:

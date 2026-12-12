@@ -456,7 +456,7 @@ export default function SocialChangemakers() {
           { name: data.meta.breadcrumbName, path: '/education-for-harmony/social-changemakers' },
         ]}
       />
-      <PageHero badge={data.meta.badge} title={data.meta.title}>
+      <PageHero title={data.meta.title}>
         <HeroStats items={heroItems} />
       </PageHero>
       <Intro />

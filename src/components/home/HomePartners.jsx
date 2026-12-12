@@ -31,7 +31,6 @@ export default function HomePartners({ text }) {
     <section className="section-padding relative overflow-hidden bg-white">
       <div className="container-wide mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <motion.div {...fadeUp()}>
-          <span className="badge-primary mb-4 block w-fit">{text.sectionBadge}</span>
           <h2 className="display-md text-tide-text text-balance">{text.title}</h2>
           <p className="mt-4 font-body text-lg text-tide-muted">
             {withValue(total === 1 ? text.countOne : text.count, 'n', total, 'font-display text-2xl text-primary-dark')}

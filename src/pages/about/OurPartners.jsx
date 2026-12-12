@@ -127,7 +127,6 @@ export default function OurPartners() {
         ]}
       />
       <PageHero
-        badge={data.meta.badge}
         title={data.meta.title}
         subtitle={data.meta.subtitle}
         aside={constellation.length ? <PartnerConstellation partners={constellation} /> : undefined}

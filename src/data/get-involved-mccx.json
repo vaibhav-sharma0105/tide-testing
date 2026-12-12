@@ -1,7 +1,6 @@
 {
   "meta": {
     "breadcrumbName": "Organise an MCCx",
-    "badge": "Get Involved",
     "title": "Organise Your MCCx",
     "tagline": "Bring Model City Council to your community.",
     "seoTitle": "Organise an MCCx — TIDE Foundation",
@@ -97,7 +96,6 @@
     }
   },
   "steps": {
-    "sectionBadge": "Process",
     "sectionTitle": "How to Organise an MCCx",
     "sectionSubtitle": "Four simple steps to bring Model City Council to your community.",
     "items": [

@@ -168,7 +168,7 @@ function Steps() {
   return (
     <section className="section-padding border-t border-tide-border bg-white">
       <div className="max-w-6xl mx-auto">
-        <SectionHeader badge={steps.sectionBadge} title={steps.sectionTitle} subtitle={steps.sectionSubtitle} center />
+        <SectionHeader title={steps.sectionTitle} subtitle={steps.sectionSubtitle} center />
         <div className="relative">
           <motion.span
             className="absolute bottom-8 left-[21px] top-5 w-0.5 bg-accent-dark/60 lg:hidden"
@@ -461,7 +461,7 @@ export default function OrganizeMCCx() {
           { name: data.meta.breadcrumbName, path: '/education-for-harmony/mccx' },
         ]}
       />
-      <PageHero badge={data.meta.badge} title={data.meta.title} subtitle={data.meta.tagline} />
+      <PageHero title={data.meta.title} subtitle={data.meta.tagline} />
       <WhatIs />
       <Steps />
       <PastSessions sessions={sessions} />

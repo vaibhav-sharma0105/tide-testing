@@ -615,7 +615,7 @@ export default function EducationForHarmony() {
           { name: data.meta.breadcrumbName, path: '/education-for-harmony' },
         ]}
       />
-      <PageHero badge={data.meta.badge} title={data.meta.title} subtitle={data.meta.tagline} />
+      <PageHero title={data.meta.title} subtitle={data.meta.tagline} />
       <Intro />
       <Cares />
       <Ecosystem />

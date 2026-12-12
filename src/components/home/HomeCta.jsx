@@ -62,7 +62,6 @@ export default function HomeCta({ cta }) {
       <div className="section-padding relative z-10">
         <div className="container-wide mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <motion.div {...fadeUp()}>
-            <span className="badge-white mb-5 block w-fit">{cta.badge}</span>
             <h2 className="display-md text-white text-balance">{cta.sectionTitle}</h2>
             <p className="body-lg mt-4 max-w-lg text-white/80">{cta.body}</p>
           </motion.div>

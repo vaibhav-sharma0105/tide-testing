@@ -63,7 +63,6 @@ export default function AblHome() {
         ]}
       />
       <PageHero
-        badge={ablData.meta.badge}
         title={(
           <>
             {ablData.meta.title}
@@ -123,9 +122,6 @@ export default function AblHome() {
       <section className="section-padding bg-tide-bg">
         <div className="max-w-6xl mx-auto grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <motion.div {...fadeUp()}>
-            <span className="inline-block mb-4 px-3 py-1 text-xs font-body font-semibold rounded-full tracking-widest uppercase bg-primary-faint text-primary-dark border border-primary/20">
-              {ablData.about.badge}
-            </span>
             <h2 className="mb-6 font-display text-3xl font-semibold leading-tight text-tide-text text-balance md:text-4xl">{ablData.about.title}</h2>
             {/* one block, one voice: the idea in full colour, the rest softer, same size and measure */}
             <div className="mb-9 max-w-prose space-y-4 border-l-2 border-accent pl-6 font-body text-base leading-relaxed md:text-lg">
@@ -192,9 +188,6 @@ export default function AblHome() {
       <section className="section-padding bg-white border-t border-tide-border">
         <div className="max-w-5xl mx-auto">
           <motion.div {...fadeUp()} className="mb-12 text-center md:mb-14">
-            <span className="inline-block mb-4 px-3 py-1 text-xs font-body font-semibold rounded-full tracking-widest uppercase bg-primary-faint text-primary-dark border border-primary/20">
-              {ablData.resourceTypes.badge}
-            </span>
             <h2 className="font-display text-3xl font-semibold leading-tight text-tide-text text-balance md:text-4xl lg:text-5xl">{ablData.resourceTypes.title}</h2>
           </motion.div>
 

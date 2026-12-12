@@ -1,14 +1,12 @@
 {
   "meta": {
     "breadcrumbName": "Our Team",
-    "badge": "About TIDE",
     "title": "Our Team",
     "subtitle": "Practitioners, scholars, and changemakers — united by one purpose.",
     "seoTitle": "Our Team — TIDE Foundation",
     "seoDescription": "Meet the co-founders, directors, trustees and advisors of TIDE Foundation."
   },
   "coreTeam": {
-    "sectionBadge": "Leadership",
     "sectionTitle": "The people behind TIDE",
     "sectionSubtitle": "The founders, trustees and team who built TIDE from the ground up and carry it forward.",
     "members": [
@@ -87,7 +85,6 @@
     ]
   },
   "advisoryBoard": {
-    "sectionBadge": "Advisory Board",
     "sectionTitle": "Advisors",
     "sectionSubtitle": "Senior academics, practitioners and leaders who guide TIDE's strategy.",
     "members": [

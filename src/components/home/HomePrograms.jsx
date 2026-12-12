@@ -24,7 +24,6 @@ export default function HomePrograms({ programs }) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(theme(colors.primary.DEFAULT/0.08)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,#000,transparent)]" />
       <div className="container-wide relative mx-auto max-w-7xl">
         <motion.div {...fadeUp()} className="mx-auto mb-16 max-w-2xl text-center">
-          <span className="badge-primary mx-auto mb-4">{programs.sectionBadge}</span>
           <h2 className="display-md mt-3 text-tide-text text-balance">{programs.sectionTitle}</h2>
           <p className="body-md mx-auto mt-4 max-w-xl">{programs.sectionSubtitle}</p>
         </motion.div>

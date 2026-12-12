@@ -22,7 +22,6 @@ export default function HomeJourney({ journey }) {
     <section ref={ref} className="section-padding relative overflow-hidden bg-tide-bg">
       <div className="container-wide mx-auto max-w-6xl">
         <motion.div {...fadeUp()} className="mb-14 max-w-2xl md:mb-20">
-          <span className="badge-primary mb-4 block w-fit">{journey.sectionBadge}</span>
           <p className="font-display text-2xl leading-snug text-tide-text text-balance md:text-[2rem]">{journey.intro}</p>
         </motion.div>
 

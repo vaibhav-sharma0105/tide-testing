@@ -5,7 +5,7 @@ import Button from '../ui/Button'
 import CountUpText from '../ui/CountUpText'
 import { useLoopWindow } from '../../hooks/useLoopWindow'
 
-// Homepage banner. Reading order is the story in five seconds: who (badge) → what (headline, with
+// Homepage banner. Reading order is the story in five seconds: what (headline, with
 // "holistic education" underlined by a stroke that draws itself) → how (one line) → what to do
 // (two buttons) → proof (one strip of figures: lives, years, partners, founding year). The text is
 // visible at once (nothing on the first screen waits to appear — motion rules in utils/motionPresets.js);
@@ -95,10 +95,6 @@ export default function HomeHero({ hero, site }) {
       <motion.div style={{ opacity: copyOpacity }} className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-28 pt-32 md:px-8 md:pb-32 md:pt-40 lg:px-16">
         <div className="relative max-w-3xl">
           <div aria-hidden="true" className="hero-copy-scrim" />
-          <div className="mb-6">
-            <span className="badge-white">{hero.badge}</span>
-          </div>
-
           <h1 className="font-display text-[2.25rem] min-[360px]:text-[2.6rem] font-bold leading-[1.04] tracking-tight text-white text-balance sm:text-6xl lg:text-[5.25rem]">
             {hero.tagline}{' '}
             {/* The highlighted words stay together as one block but may wrap inside it when they don't fit

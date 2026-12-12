@@ -263,7 +263,7 @@ export default function Volunteer() {
           { name: data.meta.breadcrumbName, path: '/get-involved/volunteer' },
         ]}
       />
-      <PageHero badge={data.meta.badge} title={data.meta.title} subtitle={data.meta.tagline} />
+      <PageHero title={data.meta.title} subtitle={data.meta.tagline} />
 
       {/* Section 1: volunteer / intern — warm, photo-led */}
       <section className="section-padding bg-tide-bg overflow-x-clip">

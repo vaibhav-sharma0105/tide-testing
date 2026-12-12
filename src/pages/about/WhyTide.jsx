@@ -37,7 +37,7 @@ export default function WhyTide() {
           { name: data.meta.breadcrumbName, path: '/about/why-tide' },
         ]}
       />
-      <PageHero badge={data.meta.badge} title={data.meta.title} subtitle={data.meta.subtitle} />
+      <PageHero title={data.meta.title} subtitle={data.meta.subtitle} />
 
       <section className="section-padding bg-tide-bg">
         <div className="max-w-5xl mx-auto">

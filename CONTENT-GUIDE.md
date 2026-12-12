@@ -84,7 +84,7 @@ A web address that is not one of the pages above shows the "page not found" scre
 
 The Pramaan screens are fully editable from YAML. The **resources themselves** (name, description, grades, photos, videos…) do **not** come from YAML — they come from the Google Sheet "Contributing to Pramaan; Educators' Resource Bank (Responses)", copied into the website automatically within minutes of an edit, so edit those in the Sheet. Everything *around* them is in YAML:
 
-- `home.yaml` — the homepage: the banner (`hero:` — badge, headline and its highlighted words, the line under it, the two buttons, the labels of the figures strip and the `pills` figures; the lives figure and the founding year come from `site.yaml`), `mission:`, `programs:` (the three approach cards), `journey:` (the phases — the last one is shown as a plan), `partners:` (the "In good company" block: title, the "{n} … work with us" line and the link to the Partners page; it appears only once the Partners Sheet has published logos) and `cta:` (the closing invitation).
+- `home.yaml` — the homepage: the banner (`hero:` — headline and its highlighted words, the line under it, the two buttons, the labels of the figures strip and the `pills` figures; the lives figure and the founding year come from `site.yaml`), `mission:`, `programs:` (the three approach cards), `journey:` (the phases — the last one is shown as a plan), `partners:` (the "In good company" block: title, the "{n} … work with us" line and the link to the Partners page; it appears only once the Partners Sheet has published logos) and `cta:` (the closing invitation).
 - `abl-home.yaml` — the "About Pramaan" page: heading, the three-tab bar shown on every Pramaan page (`nav:`), the statistics labels (the resource and type counts are counted from the Sheet; the grade range is `gradeRange` in `site.yaml`), the reach figures (`about.reach`, keep them in step with the text and the video poster), the "What is Activity-Based Learning?" text, the list of "Why ABL works" points, and the name of each resource type (`resourceTypes.labels:`).
 - `pramaan-library.yaml` — the Resource Centre: page title and search-result title (`meta:`), the Filters button and result counts (`page:`), every filter label (`filters:`; several values can be chosen in each filter, and there is no sorting), the "no results" message (`grid:`), the wording on each resource card (`card:`), a single resource's page (`detail:` — browser-tab title, "Back to Resource Center", "Resource Not Found", section labels) and the page-number bar (`pagination:`). Rules for the Sheet itself: `docs/PRAMAAN-LIBRARY-SHEET-SCHEMA.md`.
 - `abl-contribute.yaml` — the Contribute page text, its three steps, the heading above the form button, and the **form's web address** (`formUrl:`). Step by step: `docs/MAINTENANCE-CONTRIBUTE-FORM-LINK.md`.
@@ -107,7 +107,7 @@ Sheet. Changes are copied into the website automatically within minutes (live si
 Everything *around* the publications is in YAML. The two pages look different, so their files have
 different sections:
 
-- Both files: page title, badge and subtitle (`meta:`, including the "No publications published yet" message
+- Both files: page title and subtitle (`meta:`, including the "No publications published yet" message
   and the breadcrumb name), the line of figures under the title (`stats:` — "{n} publications",
   "{n} types", "since {year}"; the numbers are counted from the Sheet), the "New" badge text (`newBadge:`),
   and the numbered-page buttons (`pagination:` — "Previous", "Next", "Page {n}").
@@ -162,7 +162,7 @@ the website within minutes. Until then, the page shows the "being updated" messa
 
 - Order: sections A→Z with "Others" last; inside each, Extremely high → High → Medium → Low, then A→Z by name.
   These rules and the slider speed are set in code (`src/config/partners.js`) — ask a developer to change them.
-- `about-our-partners.yaml`: page title, badge, subtitle and breadcrumb name (`meta:`), the figures under the
+- `about-our-partners.yaml`: page title, subtitle and breadcrumb name (`meta:`), the figures under the
   title (`meta.stats`: "{n} partners", "{n} types of partnership" and their one-item versions), `directory:` —
   the label of the row of section links, the search box, the "no match" and "being updated" messages, the
   "{count} partners" line under each heading, the "1–5 of 23" position between the arrows (`slider.position`),
@@ -283,7 +283,6 @@ In the YAML file, find the `meta:` section at the top:
 
 ```yaml
 meta:
-  badge: About Us · Publications
   title: Our Publications
   subtitle: Annual reports, public event recordings, and research from a decade of work.
   seoTitle: Publications — TIDE Foundation
@@ -292,11 +291,25 @@ meta:
 
 Edit the values after the colon. The subtitle line is called `tagline` on some pages and `subtitle` on others. `seoTitle` and `seoDescription` are what Google and the browser tab show, not the on-page heading.
 
+There are no small badges (pills) above page titles or section headings any more (removed 2026-12-12). Don't add `badge:` or `sectionBadge:` lines — they would not be shown. The exceptions are listed where they apply (e.g. `researchTeam.sectionBadge` on the THRIvE page, read only by screen readers).
+
 ### Update the THRIvE page (team and research areas)
 
 Everything on `/thrive` is in `content/pages/thrive.yaml`:
 
 ```yaml
+about:                        # "About THRIvE" — the page's key statement
+  body: "The THRIvE ... actionable insights."
+  highlight:                  # phrases of body shown in blue with an amber hand-drawn underline,
+    - "transformative, inclusive, and equitable education systems"   # drawn one after the other
+    - "actionable insights"
+                              # copy each EXACTLY from body (same spelling and commas);
+                              # one not found in body is skipped; highlight: [] → no underline.
+  foci:                       # "Research Foci" (keywords with a small picture, under the statement)
+    title: "Research Foci"
+    items:
+      - label: "Education Systems and Policy"
+        iconKey: "Landmark"   # Landmark, HandHeart, Presentation, Blocks, Scale, MessagesSquare, Sprout, School
 leaders:                      # the "Our team" co-directors (large portraits)
   members:
     - name: "Dr. Jane Smith"
@@ -307,7 +320,7 @@ leaders:                      # the "Our team" co-directors (large portraits)
 researchTeam:                 # the Research Associates (same fields, shown in this order)
 principles:                   # "Core Principles" (a grid of six, after "About THRIvE")
   items:
-    - iconKey: "BookOpen"     # BookOpen, Microscope, TrendingUp, Lightbulb, Link2, Users
+    - iconKey: "BookOpen"     # BookOpen, Microscope, TrendingUp, Lightbulb, Link2, Network, Users
       title: "..."
       desc: "..."
 researchAreas:                # the four numbered areas
@@ -417,7 +430,6 @@ Search engines show a small trail like "Home › About Us › Our Team" for each
 ```yaml
 meta:
   breadcrumbName: "Our Team"
-  badge: "About Us"
 ```
 
 Change `breadcrumbName` only if the page itself is renamed. The earlier steps ("Home", "About Us", "Pramaan", …) live in `content/shared/site.yaml` under `breadcrumbs:`. This text is not shown on the page itself — only to search engines.

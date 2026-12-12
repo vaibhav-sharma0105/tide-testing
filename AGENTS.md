@@ -215,7 +215,7 @@ tide-new/
 │   │   │
 │   │   ├── ui/
 │   │   │   ├── Button.jsx           ← polymorphic (Link/a/button), 5 variants
-│   │   │   ├── SectionHeader.jsx    ← badge + h2 + subtitle block
+│   │   │   ├── SectionHeader.jsx    ← h2 + subtitle block (no badge since 2026-12-12)
 │   │   │   ├── PageHero.jsx         ← dark banner + h1 for inner pages (optional `aside` slot and `badgeClassName`)
 │   │   │   ├── HeroStats.jsx        ← figures line under a PageHero title (Publications + Partners); withValue.jsx sets the {n} in white
 │   │   │   ├── CountUpText.jsx      ← the ONE count-up: the main figure of a page settles from 80% to its value once in view (width reserved; < 100 shown as is)
@@ -543,13 +543,12 @@ With neither `to` nor `href` it renders a `<button>`; extra props are spread ont
 
 ```jsx
 <PageHero
-  badge="Section · Subsection"    // small label above the title
   title="Page Title"              // h1
   subtitle="Optional description"
 >{/* optional children, rendered under the subtitle */}</PageHero>
 ```
 
-Props are exactly `{ badge, badgeClassName, title, subtitle, children, aside }`; `aside` is an optional node placed to the right of the text on large screens (below it on small ones), used by `/pramaan` for the promo video. `badgeClassName` replaces the badge's default `bg-white/15 text-white/90 border-white/25` colour classes; the resource detail page passes the type's `heroBadge` so the banner pill wears the type colour. Background is the literal `bg-[#1c314d]` plus a texture image. There is no `gradient` prop (it used to be passed, and ignored, by 10 pages; those were removed) — don't add one. The header is fixed and transparent with white text over the hero, so inner pages need a `PageHero` (or an equivalent dark top section) first, before `<AblNavBar>` or any content.
+Props are exactly `{ badge, badgeClassName, title, subtitle, children, aside }`. **No page-name badge** (owner decision 2026-12-12: banner and section badges removed site-wide — pages pass no `badge`); `badge` stays only for a label that carries information: the Resource Centre detail page's "Resources · ABL · {subject}" in the type colour; `aside` is an optional node placed to the right of the text on large screens (below it on small ones), used by `/pramaan` for the promo video. `badgeClassName` replaces the badge's default `bg-white/15 text-white/90 border-white/25` colour classes; the resource detail page passes the type's `heroBadge` so the banner pill wears the type colour. Background is the literal `bg-[#1c314d]` plus a texture image. There is no `gradient` prop (it used to be passed, and ignored, by 10 pages; those were removed) — don't add one. The header is fixed and transparent with white text over the hero, so inner pages need a `PageHero` (or an equivalent dark top section) first, before `<AblNavBar>` or any content.
 
 ### SeoHead
 
@@ -574,8 +573,7 @@ Every page except `ComingSoon` and `NotFound` (which use `<Helmet>` directly wit
 
 ```jsx
 <SectionHeader
-  badge="Category"        // coloured pill above the heading
-  title="Section Heading" // h2
+  title="Section Heading" // h2 (no badge prop: section badges were removed site-wide, owner decision 2026-12-12)
   subtitle="Description"
   center                  // text-center
   light                   // white text (for dark section backgrounds)
@@ -715,7 +713,7 @@ Used by `PramaanLibrary` / `LibraryFilters` (all four). The Publications pages u
 
 Each page has its own layout. Both pages (`src/pages/publications/`) render `SeoHead`, `PublicationsJsonLd`, `PublicationsHero`, then the page's body — or `PublicationsEmpty` when the org has no row. Rows = `rowsForOrg(snapshot.resources, org)`; `data` = the page's JSON (`tide-publications.json` / `thrive-publications.json`). Row text comes from the snapshot, every label from the YAML. Every count threshold is a named constant in `src/config/publications.js` (§6), not YAML. The URL holds `?search=&type=&field=&year=&dir=asc&page=` (parsed by `parsePublicationParams`; unknown or impossible values are ignored and the page is clamped to the last one); filter changes use `navigate(…, { replace: true })`, page numbers are real links.
 
-- `PublicationsHero({ data, rows, chart })` — `PageHero` (`data.meta.badge/title/subtitle`) plus one line of figures: count, number of distinct types (only when `data.stats.typePlural` is set — THRIvE dropped it 2026-11-28), "since {year}" (`publicationStats`, templates `data.stats.*`), and — when `data.socialProofTypes` is set and `countOfTypes(rows, data.socialProofTypes) > 0` — `data.stats.socialProofTemplate` / `socialProofSingular`. `chart` (optional node) is shown beside the text on large screens, below it on small ones. Nothing shown for 0 rows. `PublicationsEmpty({ meta })` — `meta.emptyTitle` / `meta.emptyHint`.
+- `PublicationsHero({ data, rows, chart })` — `PageHero` (`data.meta.title/subtitle`) plus one line of figures: count, number of distinct types (only when `data.stats.typePlural` is set — THRIvE dropped it 2026-11-28), "since {year}" (`publicationStats`, templates `data.stats.*`), and — when `data.socialProofTypes` is set and `countOfTypes(rows, data.socialProofTypes) > 0` — `data.stats.socialProofTemplate` / `socialProofSingular`. `chart` (optional node) is shown beside the text on large screens, below it on small ones. Nothing shown for 0 rows. `PublicationsEmpty({ meta })` — `meta.emptyTitle` / `meta.emptyHint`.
 - `YearChart({ counts, selected = '', onSelect, labels, noun })` — single-series column chart for the dark banner, from `yearCounts(rows)` (every year from first to last, 0 included). With `onSelect`, each column is an `aria-pressed` toggle button; years with 0 are not buttons. Only the tallest and the hovered/selected column print their number; every column's number is in its accessible label (`labels.barLabelTemplate`, plus `labels.filterAction`). `labels` = `data.chart`; `noun(n)` gives the singular/plural word. Wired only on THRIvE (`ThrivePublications.jsx`), shown only when `HERO_CHART.THRIvE` is true and there is more than one year — false today, so it is not rendered; selecting a year would navigate to `?year=` (page 1) with router state `focusResults`.
 - `TideCollection({ rows, data })` — TIDE body, two parts that never swap: (1) `Spotlight`: `latestOfType(rows, data.featuredType)` (latest by the report period in the title) — large `PublicationCover` (full-size image), title, type + date, description, `data.featured.read` button, `NewBadge`, and — when the type has 2+ rows — a `data.featured.seeAllTemplate` button that sets `?type=` to that type (other filters cleared) and moves focus to the library's results line (`q.change(next, { focus: true })`); (2) `Library`: every TIDE row (the spotlighted one included) as identical 5:6 cards in 2 / 3 / 4 columns (sm / lg / xl; `PublicationMedia`, type + date, title clamped to 3 lines, 2-line description, `data.library.open`; a row fits a 1366×768 screen), under `PublicationToolbar` with `filters={['type', 'year']}` (`usePublicationQuery`, labels `data.toolbar`), `ResultsBar` (`data.results`, newest/oldest) and numbered pages of `TIDE_PAGE_SIZE` (12); `NoResults` when nothing matches. Filters narrow only the library. No source line on this page.
 - `ResearchArchive({ rows, data })` — THRIvE body: one reading column. Toolbar: `SearchBox` (debounced, `/` shortcut) + three `FilterMenu`s (Type of material, Field of work, Year; faceted counts from `facetPublicationOptions`, types/fields ordered by `orderFilterOptions`; 0-count options disabled unless chosen); `ActiveFilters` chips + "Clear all"; a result line (`data.results.countTemplate`, or `rangeTemplate` when there is more than one page; `aria-live`) and a newest/oldest toggle. Entries grouped under year headings (`groupByYear`; undated last as `data.results.undatedHeading`; a year that started on the previous page gets "(`data.results.continuedLabel`)"). `THRIVE_PAGE_SIZE` (12) per page with `PublicationsPagination`; a filter change returns to page 1; a page change or a chart selection scrolls to and focuses the result line (`focusResults`).
@@ -966,7 +964,7 @@ export default function PageName() {
           { name: data.meta.breadcrumbName, path: '/page-name' },
         ]}
       />
-      <PageHero badge={data.meta.badge} title={data.meta.title} />
+      <PageHero title={data.meta.title} />
       <p>{common.step}</p>
     </>
   )
@@ -1166,7 +1164,7 @@ Publications are no longer in YAML: submit the publications Google Form (or edit
 ```bash
 # 1. Create content file with all English text + meta
 cp content/pages/contact.yaml content/pages/new-page.yaml
-# Edit the YAML — include meta.seoTitle, meta.seoDescription, meta.badge, meta.title, meta.breadcrumbName
+# Edit the YAML — include meta.seoTitle, meta.seoDescription, meta.title, meta.breadcrumbName (no meta.badge: banner badges were removed 2026-12-12)
 
 # 2. Sync → generates src/data/new-page.json
 npm run content:sync
@@ -1188,7 +1186,7 @@ export default function NewPage() {
           { name: data.meta.breadcrumbName, path: '/section/new-page' },
         ]}
       />
-      <PageHero badge={data.meta.badge} title={data.meta.title} />
+      <PageHero title={data.meta.title} />
       {/* sections: <section className="section-padding bg-tide-bg"> … {data.field} … */}
     </>
   )

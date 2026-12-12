@@ -1,7 +1,6 @@
 {
   "meta": {
     "breadcrumbName": "THRIvE Research Centre",
-    "badge": "Research",
     "title": "THRIvE Research Centre",
     "fullName": "Transformative Holistic Research for Integral and Inclusive Education",
     "tagline": "Where rigorous inquiry meets real-world impact.",
@@ -9,9 +8,41 @@
     "seoDescription": "THRIvE is committed to creating transformative, inclusive, and equitable education systems through deep inquiry and strategic collaboration."
   },
   "about": {
-    "sectionBadge": "About",
     "sectionTitle": "About THRIvE",
-    "body": "The THRIvE (Transformative Holistic Research for Integral and Inclusive Education) Research Centre is committed to creating transformative, inclusive, and equitable education systems through rigorous research, deep inquiry, strategic collaboration, holistic approaches, and actionable insights."
+    "body": "The THRIvE (Transformative Holistic Research for Integral and Inclusive Education) Research Centre is committed to creating transformative, inclusive, and equitable education systems through rigorous research, deep inquiry, strategic collaboration, holistic approaches, and actionable insights.",
+    "highlight": [
+      "transformative, inclusive, and equitable education systems",
+      "actionable insights"
+    ],
+    "foci": {
+      "title": "Research Foci",
+      "items": [
+        {
+          "label": "Education Systems and Policy",
+          "iconKey": "Landmark"
+        },
+        {
+          "label": "Wellbeing and Holistic development",
+          "iconKey": "HandHeart"
+        },
+        {
+          "label": "Teacher Agency and Professional Practice",
+          "iconKey": "Presentation"
+        },
+        {
+          "label": "Children's learning and Development",
+          "iconKey": "Blocks"
+        },
+        {
+          "label": "Equity and Social Justice",
+          "iconKey": "Scale"
+        },
+        {
+          "label": "Participatory and Contextual Research",
+          "iconKey": "MessagesSquare"
+        }
+      ]
+    }
   },
   "leaders": {
     "sectionTitle": "Our team",
@@ -94,7 +125,6 @@
     ]
   },
   "principles": {
-    "sectionBadge": "Approach",
     "sectionTitle": "Core Principles",
     "items": [
       {
@@ -104,7 +134,7 @@
       },
       {
         "iconKey": "Microscope",
-        "title": "Deep Exploratory Research",
+        "title": "Exploratory Research",
         "desc": "Examining stakeholder experiences and systemic factors influencing behaviour."
       },
       {
@@ -118,9 +148,9 @@
         "desc": "Ensuring insights drive tangible educational change."
       },
       {
-        "iconKey": "Link2",
-        "title": "Sustainable Collaborations",
-        "desc": "Building long-term partnerships that foster institutional innovation."
+        "iconKey": "Network",
+        "title": "Systems Research",
+        "desc": "Mapping how policies, institutions and practices interact across education systems."
       },
       {
         "iconKey": "Users",
@@ -130,7 +160,6 @@
     ]
   },
   "researchAreas": {
-    "sectionBadge": "Research",
     "sectionTitle": "Current Research Areas",
     "navLabel": "Jump to a research area",
     "readMore": "Read more",

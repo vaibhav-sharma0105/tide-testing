@@ -1,5 +1,6 @@
 badge: "Page Not Found"
-# Browser-tab title; {badge} is replaced with the badge text above.
+# `badge` is no longer shown on the page (badges removed 2026-12-12); it is only the browser-tab
+# title below, where {badge} is replaced with it.
 seoTitleTemplate: "{badge} — TIDE Foundation"
 title: "This page wandered off"
 message: "We couldn't find what you were looking for. It may have moved, or the link might have a typo."

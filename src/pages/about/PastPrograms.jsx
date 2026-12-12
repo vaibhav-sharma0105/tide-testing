@@ -24,7 +24,7 @@ export default function PastPrograms() {
           { name: data.meta.breadcrumbName, path: '/about/past-programs' },
         ]}
       />
-      <PageHero badge={data.meta.badge} title={data.meta.title} subtitle={data.meta.tagline} />
+      <PageHero title={data.meta.title} subtitle={data.meta.tagline} />
 
       <section className="section-padding bg-tide-bg">
         <div className="max-w-5xl mx-auto">

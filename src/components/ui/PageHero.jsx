@@ -3,7 +3,9 @@ import { imgSrc } from '../../utils/imgSrc'
 
 // The banner is static: it is the first thing on the page, so it never waits to appear (motion
 // rules in utils/motionPresets.js).
-// `badgeClassName` (optional) replaces the badge's colour classes (e.g. a resource type's colour).
+// No page-name badge above the title (owner decision 2026-12-12: banner and section badges removed
+// site-wide). `badge` is kept only for a label that carries information — today the Resource Centre
+// detail page's subject, in its type's colour (`badgeClassName`).
 // `aside` (optional) sits to the right of the text on large screens and below it on small ones.
 export default function PageHero({ badge, badgeClassName = 'bg-white/15 text-white/90 border-white/25', title, subtitle, children, aside }) {
   return (

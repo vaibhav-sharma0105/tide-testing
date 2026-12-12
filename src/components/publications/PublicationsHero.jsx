@@ -24,7 +24,7 @@ export function PublicationsHero({ data, rows, chart }) {
   ].filter(Boolean) : []
   const proofTemplate = others === 1 ? t.socialProofSingular : t.socialProofTemplate
   return (
-    <PageHero badge={data.meta.badge} title={data.meta.title} subtitle={data.meta.subtitle || undefined} aside={chart || undefined}>
+    <PageHero title={data.meta.title} subtitle={data.meta.subtitle || undefined} aside={chart || undefined}>
       <HeroStats items={items} />
       {others > 0 && proofTemplate && (
         <p className="mt-3 font-body text-sm text-white/75 md:text-base">{withValue(proofTemplate, 'n', others)}</p>

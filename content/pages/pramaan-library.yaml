@@ -7,6 +7,7 @@
 
 # Badge, titles and back label are the former Resource Centre's (owner decision, 2026-11-19).
 meta:
+  # Shown only on a resource's page, above its name, together with its subject ("Resources · ABL · Maths").
   badge: "Resources · ABL"
   title: "Resource Centre"
   subtitle: "Browse all Activity-Based Learning (ABL) resources. Filter by subject, type, grade and owner."
