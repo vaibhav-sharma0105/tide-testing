@@ -57,7 +57,7 @@ Find the YAML file for the page you want to edit. Naming follows the URL (`/abou
 | Pramaan → About Pramaan | `content/pages/abl-home.yaml` |
 | Pramaan → Resource Centre (the list, filters, and each resource's page) | `content/pages/pramaan-library.yaml` |
 | Pramaan → Contribute (incl. the form link `formUrl`) | `content/pages/abl-contribute.yaml` |
-| THRIvE Research Centre (leaders, research associates with `role` + optional `suffix`, the four research areas) | `content/pages/thrive.yaml` |
+| THRIvE Research Centre (leaders, research team with `role` + optional `suffix`, the four research areas) | `content/pages/thrive.yaml` |
 | THRIvE Research Centre → THRIvE Publications (`/thrive/publications`; the text around the list) | `content/pages/thrive-publications.yaml` |
 | Contact Us | `content/pages/contact.yaml` |
 | Volunteer (the "Get Involved" item in the About menu) | `content/pages/get-involved-volunteer.yaml` |
@@ -317,7 +317,7 @@ leaders:                      # the "Our team" co-directors (large portraits)
       suffix: "PhD, Example University"        # optional smaller line (qualifications)
       photo: "/assets/images/thrive/team-jane-smith.jpg"   # null shows initials
       linkedin: "https://www.linkedin.com/in/jane-smith/"  # optional; whole portrait links
-researchTeam:                 # the Research Associates (same fields, shown in this order)
+researchTeam:                 # the research team, e.g. Research Assistants (same fields, shown in this order)
 principles:                   # "Core Principles" (a grid of six, after "About THRIvE")
   items:
     - iconKey: "BookOpen"     # BookOpen, Microscope, TrendingUp, Lightbulb, Link2, Network, Users

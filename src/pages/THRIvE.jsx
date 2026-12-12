@@ -499,40 +499,8 @@ export default function THRIvE() {
         <ResearchFoci foci={data.about.foci} />
       </section>
 
-      {/* Core principles — how THRIvE works, read before meeting the people who do it */}
+      {/* Core principles — how THRIvE works */}
       <Principles principles={data.principles} />
-
-      {/* Leadership — the people come first, so the portraits are big */}
-      <section className="relative overflow-hidden bg-tide-bg px-4 pt-16 pb-10 md:px-8 md:pt-24 md:pb-12 lg:px-16">
-        <div className={`${blob} -left-24 top-10 h-96 w-96 bg-accent/10`} aria-hidden="true" />
-        <div className={`${blob} -right-24 bottom-0 h-96 w-96 bg-primary-light`} aria-hidden="true" />
-        <div className="relative mx-auto max-w-5xl">
-          <SectionHeader title={data.leaders.sectionTitle} center className="!mb-12 md:!mb-16" />
-          <div className="mx-auto grid max-w-[22rem] gap-12 sm:max-w-none sm:grid-cols-3 sm:gap-x-8 md:gap-x-12">
-            {data.leaders.members.map((l, i) => (
-              <ArchPortrait key={l.name} size="lg" index={i} delay={i * 0.08} {...l} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Research Associates */}
-      <section className="relative overflow-hidden bg-tide-bg px-4 pt-6 pb-16 md:px-8 md:pt-8 md:pb-24 lg:px-16">
-        <div className="relative mx-auto max-w-5xl">
-          <h2 className="sr-only">{data.researchTeam.sectionBadge}</h2>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-12 md:gap-x-8">
-            {data.researchTeam.members.map((m, i) => (
-              <ArchPortrait
-                key={m.name}
-                index={i}
-                delay={(i % 4) * 0.07}
-                {...m}
-                className="w-[calc(50%-0.75rem)] md:w-[calc(25%-1.5rem)]"
-              />
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Research areas — each a full-width band */}
       <section className="bg-white px-4 pt-16 pb-10 md:px-8 md:pt-24 md:pb-12 lg:px-16">
@@ -540,15 +508,43 @@ export default function THRIvE() {
           <SectionHeader title={data.researchAreas.sectionTitle} className="!mb-0" />
         </div>
       </section>
-      <AreaNav items={data.researchAreas.items} label={data.researchAreas.navLabel} heading={data.researchAreas.sectionTitle} />
-      {data.researchAreas.items.map((area, i) => (
-        <ResearchArea
-          key={area.title}
-          area={area}
-          index={i}
-          readMore={{ label: data.researchAreas.readMore, template: data.researchAreas.readMoreLabelTemplate ?? '{title}' }}
-        />
-      ))}
+      {/* The jump nav sticks only while the research areas are on screen (the team follows them). */}
+      <div>
+        <AreaNav items={data.researchAreas.items} label={data.researchAreas.navLabel} heading={data.researchAreas.sectionTitle} />
+        {data.researchAreas.items.map((area, i) => (
+          <ResearchArea
+            key={area.title}
+            area={area}
+            index={i}
+            readMore={{ label: data.researchAreas.readMore, template: data.researchAreas.readMoreLabelTemplate ?? '{title}' }}
+          />
+        ))}
+      </div>
+
+      {/* Our team — last on the page (owner request 2026-12-12), compact so the whole team fits one
+          laptop screen (1440 × 900) without losing the portraits' character (arch, tilted colour
+          frame, tilt + glare): the co-directors in a row of three, then the research team in one
+          row of seven on wide screens (4 / 3 / 2 per row on smaller ones), under a hairline. */}
+      <section className="relative overflow-hidden bg-tide-bg px-4 py-12 md:px-8 md:py-14 lg:px-16">
+        <div className={`${blob} -left-24 top-10 h-96 w-96 bg-accent/10`} aria-hidden="true" />
+        <div className={`${blob} -right-24 bottom-0 h-96 w-96 bg-primary-light`} aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl">
+          <SectionHeader title={data.leaders.sectionTitle} center className="!mb-8 md:!mb-10" />
+          <div className="mx-auto grid max-w-4xl gap-y-8 sm:grid-cols-3 sm:gap-x-8">
+            {data.leaders.members.map((l, i) => (
+              <ArchPortrait key={l.name} index={i} delay={i * 0.06} {...l} photoClassName="mx-auto w-32 sm:w-36 md:w-40" className="mx-auto w-full max-w-[17rem] text-center" />
+            ))}
+          </div>
+          <div className="mx-auto my-8 h-px max-w-3xl bg-tide-border md:my-9" aria-hidden="true" />
+          {/* The research team's heading is for screen readers (thrive.yaml researchTeam.sectionBadge). */}
+          <h2 className="sr-only">{data.researchTeam.sectionBadge}</h2>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 lg:gap-x-3">
+            {data.researchTeam.members.map((m, i) => (
+              <ArchPortrait key={m.name} size="sm" index={i + 1} delay={(i % 7) * 0.04} {...m} photoClassName="mx-auto w-28" className="mx-auto w-full max-w-[10.5rem] text-center" />
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   )
 }
