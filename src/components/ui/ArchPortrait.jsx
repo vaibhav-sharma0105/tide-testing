@@ -20,6 +20,10 @@ const FRAME_TONES = [
   'bg-primary-light rotate-2',
 ]
 
+// " · " between two parts of a line stays with the word before it (a no-break space), so a
+// wrapped line never starts with the dot.
+const keepSeparators = text => text.replace(/ · /g, '\u00a0· ')
+
 const getInitials = name => name.split(' ').filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase()
 
 // `photoClassName` (card layout) sizes the photo on its own, so the text can be wider than the photo.
@@ -54,7 +58,7 @@ export default function ArchPortrait({ name, role, suffix, photo, linkedin, inde
               alt={name}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover object-top transition-transform duration-700 motion-safe:group-hover:scale-[1.05]"
+              className="h-full w-full object-cover object-top"
             />
           ) : (
             <div className="gradient-primary flex h-full w-full items-center justify-center">
@@ -72,9 +76,9 @@ export default function ArchPortrait({ name, role, suffix, photo, linkedin, inde
         )}
       </div>
       <div className={row ? 'min-w-0' : large ? 'px-1 pt-6' : small ? 'px-0.5 pt-4' : 'px-1 pt-5'}>
-        <h3 className={`font-display font-semibold leading-snug text-tide-text ${row ? 'text-lg' : large ? 'text-2xl' : small ? 'text-base' : 'text-xl'}`}>{name}</h3>
+        <h3 className={`font-display font-semibold leading-snug text-tide-text ${row ? 'text-lg' : large ? 'text-2xl' : small ? 'text-base' : 'text-lg'}`}>{name}</h3>
         <p className={`mt-1 font-body font-bold text-primary-dark ${large ? 'text-base' : small ? 'text-xs' : 'text-sm'}`}>{role}</p>
-        {suffix && <p className={`mt-0.5 font-body leading-relaxed text-tide-muted ${large ? 'text-sm' : 'text-xs'}`}>{suffix}</p>}
+        {suffix && <p className={`mt-0.5 font-body leading-relaxed text-tide-muted ${large ? 'text-sm' : 'text-xs'}`}>{keepSeparators(suffix)}</p>}
       </div>
     </Wrapper>
   )

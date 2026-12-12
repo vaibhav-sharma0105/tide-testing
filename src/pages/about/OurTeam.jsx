@@ -73,7 +73,7 @@ function Photo({ photo, name, className, initialsClass = 'text-4xl' }) {
           alt={name}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover object-top transition-transform duration-700 motion-safe:group-hover:scale-[1.05]"
+          className="h-full w-full object-cover object-top"
         />
       ) : (
         <div className="gradient-primary flex h-full w-full items-center justify-center">

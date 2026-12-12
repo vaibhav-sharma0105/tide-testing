@@ -32,21 +32,21 @@ const FOCUS_ICONS = { Landmark, HandHeart, Presentation, Blocks, Scale, Messages
    important aspect on this page" must stand out). The text is the YAML `body` word for word.
    `highlight` (one phrase or a list, each copied exactly from `body`; a phrase not found is skipped)
    is underlined by hand: one freehand amber stroke per line a phrase occupies, measured in the
-   browser (getClientRects; again on resize and once fonts load). Each stroke is a filled shape like
-   a marker's — thin where the pen lands, fuller in the middle, tapering off — on a line that drifts
-   and wavers a little (new each visit). Its left end is fixed and it is revealed towards the right
+   browser (getClientRects; again on resize and once fonts load). Each stroke is a fine marker line
+   by a careful hand: almost straight, even weight, soft ends, a barely-there drift (new each
+   visit) — see penShape. Its left end is fixed and it is revealed towards the right
    (a clip that grows), the way a hand draws. Once most of the statement is on screen the strokes
    follow each other in reading order: longer lines take longer, each starts and ends gently, the
    pen lifts briefly between lines and a little longer between phrases. Once per visit.
    "Reduce motion": the strokes are simply there. ── */
 const PEN = {
   start: 0.4, // s after the statement is on screen
-  speed: 460, // px per second while drawing
-  minDur: 0.55,
-  maxDur: 1.3,
-  lineLift: 0.16, // s between two lines of one phrase
-  phraseLift: 0.4, // s between phrases
-  ease: [0.42, 0.05, 0.28, 1],
+  speed: 620, // px per second while drawing — a practised, steady hand
+  minDur: 0.45,
+  maxDur: 1.0,
+  lineLift: 0.14, // s between two lines of one phrase
+  phraseLift: 0.35, // s between phrases
+  ease: [0.33, 0, 0.2, 1],
   height: 18, // px box the stroke lives in
 }
 
@@ -56,22 +56,29 @@ const seeded = (seed) => {
   return () => { k += 1; const v = Math.sin((seed * 1000 + k) * 12.9898) * 43758.5453; return v - Math.floor(v) }
 }
 
-// The freehand stroke `w` px long as a filled outline: a centre line that drifts (slope) and wavers
-// (two slow waves + a little jitter), with a pen-pressure width profile.
+// The stroke `w` px long as a filled outline, drawn the way a careful adult underlines with a fine
+// marker (owner feedback 2026-12-12: human, but not childish — then "a touch of random wobble"): a
+// nearly straight line with a small slope, one long shallow curve plus a faint shorter waver (about
+// 1–1.5 px in all), a weight that swells and thins very slightly, and soft ends. No hook.
 function penShape(w, seed) {
   const r = seeded(seed)
-  const step = 6
+  const step = 8
   const n = Math.max(4, Math.round(w / step))
-  const slope = (r() * 2 - 1) * Math.min(3, w / 120)
-  const a1 = 0.9 + r() * 1.1, f1 = (Math.PI * 2) / (w * (0.7 + r() * 0.6)), p1 = r() * 6
-  const a2 = 0.3 + r() * 0.5, f2 = (Math.PI * 2) / (60 + r() * 60), p2 = r() * 6
+  const slope = (r() * 2 - 1) * 1.3
+  const amp = 0.5 + r() * 0.5
+  const freq = Math.PI / (w * (0.8 + r() * 0.5))
+  const phase = r() * Math.PI
+  const amp2 = 0.25 + r() * 0.25
+  const freq2 = (Math.PI * 2) / (90 + r() * 80)
+  const phase2 = r() * Math.PI * 2
   const top = [], bottom = []
   for (let i = 0; i <= n; i++) {
     const t = i / n
     const x = 2 + t * (w - 4)
-    const y = 10 + slope * (t - 0.5) + a1 * Math.sin(f1 * x + p1) + a2 * Math.sin(f2 * x + p2) + (r() - 0.5) * 0.35 - (t > 0.9 ? (t - 0.9) * 12 : 0)
-    // pressure: lands thin, fills out, tapers to a light tail
-    const half = 0.6 + 1.9 * Math.sin(Math.PI * Math.min(1, t * 1.15)) ** 0.6 * (1 - 0.35 * t)
+    const y = 10 + slope * (t - 0.5) + amp * Math.sin(freq * x + phase) + amp2 * Math.sin(freq2 * x + phase2)
+    // about 2.6 px, swelling/thinning ±8% with the pen, short soft ends
+    const ends = Math.min(1, t / 0.04, (1 - t) / 0.07)
+    const half = 1.3 * (0.45 + 0.55 * Math.max(0, ends)) * (1 + 0.08 * Math.sin(freq2 * 0.7 * x + phase))
     top.push([x, y - half])
     bottom.push([x, y + half])
   }
@@ -217,26 +224,27 @@ function ResearchFoci({ foci }) {
   )
 }
 
-/* ── About backdrop: two soft colour glows (brand blue, amber), each a radial gradient that fades
-   to fully transparent plus a blur, so neither has an edge. When the section comes into view
-   (owner request 2026-12-12) they move once, each on its own clock, like things in the real world:
-   - the blue glow glides sideways from 70% of the section's width to its right edge, easing out;
-   - the amber glow falls like a slow-motion cotton ball from the top of Research Foci to the bottom
-     of the section: it reaches a gentle, steady speed and sways a little from side to side as it
-     drops, then lands softly;
-   - both breathe (grow / shrink and brighten / dim, at different rates) while moving.
-   Then they rest for good. Everything ends within 5 s (WCAG 2.2.2: motion that starts by itself).
-   Distances are measured from the section (again on resize). "Reduce motion": the glows are simply
-   placed where they end. Decorative: hidden from screen readers. ── */
+/* ── About backdrop: two soft colour glows (brand blue, amber). Each is a plain tinted disc under a
+   large blur filter, which fades out smoothly; a radial gradient at such low strength showed
+   visible bands ("rings"), worse while it pulsed (owner feedback 2026-12-12), so there is no
+   gradient and no pulsing or scaling (re-drawing a blurred layer while it scales flickers); each sits
+   on its own GPU layer and a very fine grain (.glow-grain, index.css) dithers the remaining bands
+   away (second pass, same day). When the section comes into view each moves once, on its own clock:
+   - blue glides from 70% of the section's width to its right edge, drifting down a little;
+   - amber falls like a slow cotton ball from the top of Research Foci to the bottom of the section
+     along the left edge, swaying gently;
+   both fade in at the start, then rest for good. Everything ends within 5 s
+   (WCAG 2.2.2: motion that starts by itself). Distances are measured from the section (again on
+   resize). "Reduce motion": the glows are placed where they end. Decorative: hidden from screen
+   readers. ── */
+// Soft and slow (owner feedback 2026-12-12): the longest run the 5 s limit allows (4.8 s), a
+// symmetric "sine" ease (no sudden start or stop), a long fade-in and a small, gentle sway.
+const SOFT = [0.37, 0, 0.63, 1]
 const GLOW = {
-  blue: { from: 0.7, duration: 4.4, delay: 0, ease: [0.4, 0.05, 0.3, 1] }, // from 70% of the width to the right edge
-  amber: { left: 0, duration: 4.6, delay: 0.3, ease: [0.35, 0.12, 0.6, 1], sway: [0, -34, 26, -14, 6] }, // left: 0 = centred on the section's left edge, falling beside Research Foci, not behind it (owner 2026-12-12); sway in px
-  breathe: {
-    blue: { scale: [0.9, 1.16, 0.96, 1.1, 1], opacity: [0, 1, 0.7, 1, 0.9], duration: 4.4 },
-    amber: { scale: [0.88, 1.14, 0.94, 1.08, 1], opacity: [0, 1, 0.75, 1, 0.9], duration: 4.6 },
-  },
+  blue: { from: 0.7, drift: 30, duration: 4.8, delay: 0, ease: SOFT },
+  amber: { left: 0, duration: 4.7, delay: 0.1, ease: SOFT, sway: [0, -16, 12, -5, 0] },
+  fadeIn: 2,
 }
-const BREATHE_TIMES = [0, 0.25, 0.5, 0.75, 1]
 
 function AboutBackdrop({ sectionRef }) {
   const reduce = useReducedMotion()
@@ -258,41 +266,43 @@ function AboutBackdrop({ sectionRef }) {
 
   if (!box) return null
   const b = GLOW.blue, a = GLOW.amber
-  const bb = GLOW.breathe.blue, ab = GLOW.breathe.amber
   const glide = box.w * (1 - b.from) // px from 70% to the right edge
   const drop = box.h - box.fociTop // px from the top of Research Foci to the bottom
-  const breathe = (x, delay) => ({ duration: x.duration, delay, ease: 'easeInOut', times: BREATHE_TIMES })
   // Where each glow waits before it moves ("Reduce motion": where it ends, and it stays there).
-  const blueStart = reduce ? { x: glide, scale: 1, opacity: 0.9 } : { x: 0, scale: bb.scale[0], opacity: 0 }
-  const amberStart = reduce ? { y: drop, x: a.sway[4], scale: 1, opacity: 0.9 } : { y: 0, x: 0, scale: ab.scale[0], opacity: 0 }
-  // The anchors are placed by plain layout (left/top + centring); only transforms move.
+  const blueStart = reduce ? { x: glide, y: b.drift, opacity: 1 } : { x: 0, y: 0, opacity: 0 }
+  const amberStart = reduce ? { y: drop, x: 0, opacity: 1 } : { y: 0, x: 0, opacity: 0 }
+  const blueEnd = { x: glide, y: b.drift, opacity: 1 }
+  const amberEnd = { y: drop, x: a.sway, opacity: 1 }
+  // The anchors are placed by plain layout (left/top + centring); only transforms and opacity move.
   return (
     <>
       <div aria-hidden="true" className="pointer-events-none absolute top-0 -translate-x-1/2 -translate-y-1/3" style={{ left: `${b.from * 100}%` }}>
         <motion.div
-          className="h-[26rem] w-[32rem] rounded-full blur-2xl md:h-[34rem] md:w-[42rem] bg-[radial-gradient(closest-side,theme(colors.primary.DEFAULT/22%),transparent)]"
+          className="h-[20rem] w-[26rem] rounded-full bg-primary/25 blur-[90px] will-change-transform md:h-[26rem] md:w-[34rem]"
           initial={blueStart}
-          animate={reduce ? blueStart : go ? { x: glide, scale: bb.scale, opacity: bb.opacity } : blueStart}
+          animate={reduce || !go ? blueStart : blueEnd}
           transition={{
             x: { duration: b.duration, delay: b.delay, ease: b.ease },
-            scale: breathe(bb, b.delay),
-            opacity: breathe(bb, b.delay),
+            y: { duration: b.duration, delay: b.delay, ease: SOFT },
+            opacity: { duration: GLOW.fadeIn, delay: b.delay, ease: 'easeOut' },
           }}
         />
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${a.left * 100}%`, top: box.fociTop }}>
         <motion.div
-          className="h-[22rem] w-[24rem] rounded-full blur-2xl md:h-[28rem] md:w-[30rem] bg-[radial-gradient(closest-side,theme(colors.accent.DEFAULT/26%),transparent)]"
+          className="h-[18rem] w-[20rem] rounded-full bg-accent/30 blur-[90px] will-change-transform md:h-[22rem] md:w-[24rem]"
           initial={amberStart}
-          animate={reduce ? amberStart : go ? { y: drop, x: a.sway, scale: ab.scale, opacity: ab.opacity } : amberStart}
+          animate={reduce || !go ? amberStart : amberEnd}
           transition={{
             y: { duration: a.duration, delay: a.delay, ease: a.ease },
-            x: { duration: a.duration * 0.95, delay: a.delay, ease: 'easeInOut', times: [0, 0.22, 0.48, 0.74, 1] },
-            scale: breathe(ab, a.delay),
-            opacity: breathe(ab, a.delay),
+            x: { duration: a.duration, delay: a.delay, ease: 'easeInOut', times: [0, 0.25, 0.5, 0.75, 1] }, // each sway segment eases in and out
+            opacity: { duration: GLOW.fadeIn, delay: a.delay, ease: 'easeOut' },
           }}
         />
       </div>
+      {/* A very fine grain over the glows: a screen has only a few shades between such pale colours,
+          so a smooth fade shows as bands ("rings"); the grain dithers them into a soft, even fade. */}
+      <div aria-hidden="true" className="glow-grain pointer-events-none absolute inset-0" />
     </>
   )
 }
@@ -524,23 +534,33 @@ export default function THRIvE() {
       {/* Our team — last on the page (owner request 2026-12-12), compact so the whole team fits one
           laptop screen (1440 × 900) without losing the portraits' character (arch, tilted colour
           frame, tilt + glare): the co-directors in a row of three, then the research team in one
-          row of seven on wide screens (4 / 3 / 2 per row on smaller ones), under a hairline. */}
+          row of seven on wide screens (4 / 3 / 2 per row on smaller ones). The two groups are set
+          apart only by a small step in size — photos 136 vs 120 px, names 18 vs 16 px — and a little
+          space; no rule between them (owner feedback 2026-12-12). Descriptions are balanced so no
+          line ends on a lone word. On phones the co-directors sit two per row like the team, the
+          third centred, instead of one long column. */}
       <section className="relative overflow-hidden bg-tide-bg px-4 py-12 md:px-8 md:py-14 lg:px-16">
         <div className={`${blob} -left-24 top-10 h-96 w-96 bg-accent/10`} aria-hidden="true" />
         <div className={`${blob} -right-24 bottom-0 h-96 w-96 bg-primary-light`} aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl">
           <SectionHeader title={data.leaders.sectionTitle} center className="!mb-8 md:!mb-10" />
-          <div className="mx-auto grid max-w-4xl gap-y-8 sm:grid-cols-3 sm:gap-x-8">
-            {data.leaders.members.map((l, i) => (
-              <ArchPortrait key={l.name} index={i} delay={i * 0.06} {...l} photoClassName="mx-auto w-32 sm:w-36 md:w-40" className="mx-auto w-full max-w-[17rem] text-center" />
+          <div className="mx-auto grid max-w-4xl grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-8 [&_p]:text-balance">
+            {data.leaders.members.map((l, i, all) => (
+              <ArchPortrait
+                key={l.name}
+                index={i}
+                delay={i * 0.06}
+                {...l}
+                photoClassName="mx-auto w-[7.5rem] sm:w-[8.5rem]"
+                className={`mx-auto w-full max-w-[16rem] text-center ${all.length % 2 === 1 && i === all.length - 1 ? 'col-span-2 max-w-[11rem] sm:col-span-1 sm:max-w-[16rem]' : ''}`}
+              />
             ))}
           </div>
-          <div className="mx-auto my-8 h-px max-w-3xl bg-tide-border md:my-9" aria-hidden="true" />
           {/* The research team's heading is for screen readers (thrive.yaml researchTeam.sectionBadge). */}
           <h2 className="sr-only">{data.researchTeam.sectionBadge}</h2>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 lg:gap-x-3">
+          <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:mt-10 md:grid-cols-4 lg:grid-cols-7 lg:gap-x-3 [&_p]:text-balance">
             {data.researchTeam.members.map((m, i) => (
-              <ArchPortrait key={m.name} size="sm" index={i + 1} delay={(i % 7) * 0.04} {...m} photoClassName="mx-auto w-28" className="mx-auto w-full max-w-[10.5rem] text-center" />
+              <ArchPortrait key={m.name} size="sm" index={i + 1} delay={(i % 7) * 0.04} {...m} photoClassName="mx-auto w-28 sm:w-[7.5rem]" className="mx-auto w-full max-w-[10.5rem] text-center" />
             ))}
           </div>
         </div>
