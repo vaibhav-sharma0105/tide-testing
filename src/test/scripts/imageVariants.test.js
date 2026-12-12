@@ -3,7 +3,7 @@ import fs from 'fs'
 import os from 'os'
 import path from 'path'
 import sharp from 'sharp'
-import { localImagePath, collectYamlImages, planWidths, variantPath, buildVariants, SYNC_FOLDERS } from '../../../scripts/lib/image-variants.js'
+import { localImagePath, collectYamlImages, planWidths, variantPath, buildVariants, SYNC_FOLDERS, worthIt, ssim, bestCopy, SSIM_MIN } from '../../../scripts/lib/image-variants.js'
 
 describe('image variants: which photos', () => {
   it('takes local jpg/png/webp paths from YAML values, with or without the leading slash', () => {
@@ -25,6 +25,19 @@ describe('image variants: which photos', () => {
     expect(planWidths(1000)).toEqual([320, 480, 640, 960, 1000])
     expect(planWidths(5000)).toEqual([320, 480, 640, 960, 1280, 1600, 2000, 2560])
   })
+  it('rule 3, worth it: at least 20% or 10 KB smaller', () => {
+    expect(worthIt(79_000, 100_000)).toBe(true)   // 21% smaller
+    expect(worthIt(90_000, 100_000)).toBe(false)  // 10% and 10 000 B: under both (10 KB = 10 240 B)
+    expect(worthIt(95_000, 100_000)).toBe(false)  // 5%, 5 KB
+    expect(worthIt(980_000, 1_000_000)).toBe(true) // 2%, but 20 000 B ≥ 10 KB
+    expect(worthIt(100_000, 100_000)).toBe(false)
+  })
+  it('SSIM: 1 for identical, lower for noise', () => {
+    const a = Float64Array.from({ length: 64 * 64 }, (_, i) => (i * 37) % 255)
+    const b = a.map((v, i) => v + ((i * 7919) % 41) - 20)
+    expect(ssim(a, a, 64, 64)).toBeCloseTo(1, 10)
+    expect(ssim(a, b, 64, 64)).toBeLessThan(0.99)
+  })
   it('publishes copies under assets/optimized/, keeping the full name', () => {
     expect(variantPath('assets/images/thrive/a.jpg', 320)).toBe('assets/optimized/images/thrive/a.jpg.320.webp')
   })
@@ -42,13 +55,19 @@ describe('image variants: making copies', () => {
     await sharp({ create: { width: 40, height: 40, channels: 3, background: '#1E6BAA' } }).png().toFile(path.join(dir, 'public/assets/images/tiny.png'))
     await sharp({ create: { width: 900, height: 900, channels: 3, background: '#F59E0B' } }).jpeg().toFile(path.join(dir, 'public/assets/images/partners/logo.jpg'))
     fs.writeFileSync(path.join(dir, 'content/pages/p.yaml'), [
-      'hero:', '  image: "/assets/images/photo.jpg"', '  icon: "assets/images/tiny.png"',
-      '  partner: "/assets/images/partners/logo.jpg"', '  missing: "/assets/images/nope.jpg"', '  text: "Hello"',
+      'hero:', '  image: "/assets/images/photo.jpg"', '  thumb: "assets/images/tiny.png"',
+      '  partner: "/assets/images/partners/logo.jpg"', '  logo: "/assets/images/tiny.png"', '  favicon: "/assets/images/tiny.png"', '  missing: "/assets/images/nope.jpg"', '  text: "Hello"',
     ].join('\n'))
   })
   afterAll(() => fs.rmSync(dir, { recursive: true, force: true }))
 
-  it('collects only the YAML photos outside the Sheet folders', () => {
+  it('rule 1: every kept copy scores SSIM ≥ the threshold against the original', async () => {
+    const original = fs.readFileSync(path.join(dir, 'public/assets/images/photo.jpg'))
+    const r = await bestCopy(sharp, original, 640)
+    expect(r === null || r.score >= SSIM_MIN).toBe(true)
+  })
+
+  it('collects only the YAML photos outside the Sheet folders, without icon/logo keys', () => {
     expect(collectYamlImages([path.join(dir, 'content/pages')])).toEqual([
       'assets/images/nope.jpg', 'assets/images/photo.jpg', 'assets/images/tiny.png',
     ])
@@ -61,8 +80,8 @@ describe('image variants: making copies', () => {
       cacheDir: path.join(dir, 'cache'), sharp,
     })
     expect(problems).toEqual([])
-    expect(manifest['assets/images/photo.jpg'][0]).toBe(1200)
-    expect(manifest['assets/images/photo.jpg'].slice(1)).toEqual([320, 480, 640, 960, 1200])
+    expect(manifest['assets/images/photo.jpg']).toMatchObject({ w: 1200, h: 800 })
+    expect(manifest['assets/images/photo.jpg'].v.length).toBeGreaterThan(0)
     expect(manifest['assets/images/partners/logo.jpg']).toBeUndefined()
     expect(manifest['assets/images/nope.jpg']).toBeUndefined()
     const copy = files.find((f) => f.fileName === 'assets/optimized/images/photo.jpg.320.webp')
@@ -73,5 +92,14 @@ describe('image variants: making copies', () => {
     // second run: everything from the cache, same result
     const again = await buildVariants({ publicDir: path.join(dir, 'public'), contentDirs: [path.join(dir, 'content/pages')], cacheDir: path.join(dir, 'cache'), sharp })
     expect(again.manifest).toEqual(manifest)
+  })
+})
+
+describe('image variants: icons and logos are never optimised', () => {
+  it('a file only under logo/favicon/icon keys is left out', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tide-iv-icons-'))
+    fs.writeFileSync(path.join(dir, 'a.yaml'), 'logo: "/assets/images/l.png"\nfavicon: "/assets/images/f.png"\nvideoLogo: "assets/images/v.png"\nphoto: "/assets/images/p.jpg"\n')
+    expect(collectYamlImages([dir])).toEqual(['assets/images/p.jpg'])
+    fs.rmSync(dir, { recursive: true, force: true })
   })
 })

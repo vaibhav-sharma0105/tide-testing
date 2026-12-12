@@ -12,8 +12,8 @@ import SectionHeader from '../components/ui/SectionHeader'
 import ArchPortrait from '../components/ui/ArchPortrait'
 import data from '../data/thrive.json'
 import site from '../data/site.json'
-import { imgSrc } from '../utils/imgSrc'
 import { fadeUp } from '../utils/motionPresets'
+import Photo from '../components/ui/Photo'
 
 const ICONS = {
   BookOpen,
@@ -355,8 +355,8 @@ function ResearchArea({ area, index, readMore }) {
           <div className="relative mt-8">
             <div className="absolute -bottom-3 -right-3 h-3/4 w-3/4 rounded-[2.5rem] bg-primary-light" aria-hidden="true" />
             <div className="relative aspect-[16/10] overflow-hidden rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-2xl rounded-bl-2xl border border-tide-border bg-primary-light">
-              <motion.img
-                src={imgSrc(area.photo, 640)}
+              <Photo as={motion.img}
+                src={area.photo}
                 alt={area.title}
                 loading="lazy"
                 decoding="async"

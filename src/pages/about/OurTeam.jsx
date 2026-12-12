@@ -7,9 +7,9 @@ import data from '../../data/about-our-team.json'
 import site from '../../data/site.json'
 import common from '../../data/common.json'
 import Button from '../../components/ui/Button'
-import { imgSrc } from '../../utils/imgSrc'
 import TiltGlare from '../../components/ui/TiltGlare'
 import { tiltProps } from '../../utils/tilt'
+import PhotoImg from '../../components/ui/Photo'
 const TILT = tiltProps(8, 8)
 
 const getInitials = name => name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
@@ -68,8 +68,8 @@ function Photo({ photo, name, className, initialsClass = 'text-4xl' }) {
     <div className={`tilt-3d tilt-lift relative overflow-hidden bg-primary-light ${className}`}>
       <TiltGlare />
       {photo ? (
-        <img
-          src={imgSrc(photo, 320)}
+        <PhotoImg
+          src={photo}
           alt={name}
           loading="lazy"
           decoding="async"

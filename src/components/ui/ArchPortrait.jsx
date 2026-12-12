@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import common from '../../data/common.json'
-import { imgSrc } from '../../utils/imgSrc'
 import { fadeUp } from '../../utils/motionPresets'
 import TiltGlare from './TiltGlare'
 import { tiltProps } from '../../utils/tilt'
+import Photo from './Photo'
 const TILT = tiltProps(8, 8)
 
 // The team-portrait style used on /about/our-team: an arched photo on a tilted colour frame.
@@ -53,8 +53,8 @@ export default function ArchPortrait({ name, role, suffix, photo, linkedin, inde
         <div className={`tilt-3d tilt-lift relative aspect-square overflow-hidden bg-primary-light shadow-card group-hover:shadow-card-hover ${arch}`}>
           <TiltGlare />
           {photo ? (
-            <img
-              src={imgSrc(photo, large ? 220 : 160)}
+            <Photo
+              src={photo}
               alt={name}
               loading="lazy"
               decoding="async"

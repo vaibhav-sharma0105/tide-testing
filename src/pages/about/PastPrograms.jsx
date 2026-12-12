@@ -6,9 +6,9 @@ import PageHero from '../../components/ui/PageHero'
 import data from '../../data/about-past-programs.json'
 import site from '../../data/site.json'
 import { fadeUp } from '../../utils/motionPresets'
-import { imgSrc } from '../../utils/imgSrc'
 import TiltGlare from '../../components/ui/TiltGlare'
 import { tiltProps } from '../../utils/tilt'
+import Photo from '../../components/ui/Photo'
 const TILT = tiltProps()
 
 export default function PastPrograms() {
@@ -74,7 +74,7 @@ export default function PastPrograms() {
               <li key={link.to}>
                 <Link to={link.to} {...TILT} className="tilt-3d tilt-lift group relative block overflow-hidden rounded-2xl bg-navy aspect-[4/3] sm:aspect-[3/4] shadow-card hover:shadow-card-hover">
                   <TiltGlare />
-                  <img src={imgSrc(link.image)} alt="" loading="lazy" decoding="async"
+                  <Photo src={link.image} alt="" loading="lazy" decoding="async"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">

@@ -27,6 +27,7 @@ import { chromium } from '@playwright/test'
 import { loadSite, loadResources } from './siteDataPlugin.js'
 import { PRIMARY_ROUTES, REDIRECT_ROUTES, resourcePath } from '../src/config/siteRoutes.js'
 import { checkPage, outputFiles, redirectHtml, relativePreloads } from './lib/prerender-check.js'
+import { MEASURE_WIDTHS, measureHeight, buildSizes, hiddenSomewhere } from './lib/photo-sizes.js'
 
 const ROOT = process.cwd()
 const DIST = path.join(ROOT, 'dist')
@@ -65,6 +66,37 @@ async function serve(route) {
   return route.fulfill({ status: 200, body: shell, contentType: 'text/html' })
 }
 
+// How wide every YAML photo is shown at each of MEASURE_WIDTHS (scripts/lib/photo-sizes.js), then
+// back to the desktop size the page is saved at. Returns { "rel#n": { sizes, lazy } }.
+async function measurePhotos(page) {
+  const original = page.viewportSize()
+  const points = {}
+  for (const w of MEASURE_WIDTHS) {
+    await page.setViewportSize({ width: w, height: measureHeight(w) })
+    await page.waitForTimeout(120)
+    const shown = await page.evaluate(() => {
+      const seen = {}
+      return [...document.querySelectorAll('img[data-photo]')].map((el) => {
+        const rel = el.dataset.photo
+        const key = `${rel}#${(seen[rel] = (seen[rel] || 0) + 1)}`
+        if (!el.getClientRects().length) return [key, 0]
+        const r = el.getBoundingClientRect()
+        const fit = getComputedStyle(el).objectFit
+        const aspect = Number(el.dataset.ratio) || null // width ÷ height, from the build's photo list
+        const f = !aspect ? r.width : fit === 'cover' ? Math.max(r.width, r.height * aspect)
+          : fit === 'contain' ? Math.min(r.width, r.height * aspect) : r.width
+        return [key, f]
+      })
+    })
+    for (const [key, f] of shown) (points[key] ||= []).push({ w, f })
+  }
+  await page.setViewportSize(original)
+  await page.waitForTimeout(400)
+  const out = {}
+  for (const [key, p] of Object.entries(points)) out[key] = { sizes: buildSizes(p), lazy: hiddenSomewhere(p) }
+  return out
+}
+
 async function render(context, routePath) {
   const page = await context.newPage()
   const errors = []
@@ -84,15 +116,30 @@ async function render(context, routePath) {
       window.scrollTo(0, 0)
       await pause(700)
     })
-    const info = await page.evaluate(() => {
+    const photoSizes = await measurePhotos(page)
+    const info = await page.evaluate((photoSizes) => {
       // Head tags the app put there (React owns them): marked, so main.jsx can remove them before the app starts.
       for (const el of document.head.querySelectorAll('meta, link')) {
         if (Object.keys(el).some((k) => k.startsWith('__react'))) el.setAttribute('data-prerender', '')
       }
+      // YAML photos (<Photo>, data-photo) keep their srcset and get the `sizes` list measured at every
+      // screen width (measurePhotos), so the browser picks the right copy straight from the HTML.
+      const html = (() => {
+        const doc = document.documentElement.cloneNode(true)
+        const seen = {}
+        doc.querySelectorAll('img[data-photo]').forEach((el) => {
+          const key = `${el.dataset.photo}#${(seen[el.dataset.photo] = (seen[el.dataset.photo] || 0) + 1)}`
+          const m = photoSizes[key]
+          if (!m) return
+          if (m.sizes) el.setAttribute('sizes', m.sizes)
+          if (m.lazy && !el.hasAttribute('loading')) el.setAttribute('loading', 'lazy')
+        })
+        return `<!doctype html>\n${doc.outerHTML}\n`
+      })()
       const main = document.querySelector('main#main-content')
       const h1s = main ? main.querySelectorAll('h1') : []
       return {
-        html: `<!doctype html>\n${document.documentElement.outerHTML}\n`,
+        html,
         title: document.title,
         canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || null,
         noindex: /noindex/.test(document.querySelector('meta[name="robots"]')?.getAttribute('content') || ''),
@@ -101,7 +148,7 @@ async function render(context, routePath) {
         mainText: main ? main.innerText : '',
         mainTextLength: main ? main.innerText.trim().length : 0,
       }
-    })
+    }, photoSizes)
     // Code preloads point at this origin; make them work on any host (see relativePreloads).
     return { ...info, html: relativePreloads(info.html, ORIGIN), errors }
   } finally {

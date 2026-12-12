@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Lightbox from '../ui/Lightbox'
 import { useLightbox } from '../../hooks/useLightbox'
 import ablData from '../../data/abl-home.json'
-import { imgSrc } from '../../utils/imgSrc'
+import Photo from '../ui/Photo'
 
 // A photo strip that drifts on its own and can always be taken over, moved by one transform so the
 // motion is sub-pixel smooth (native scrolling snaps to whole pixels, which shows as judder at a
@@ -182,7 +182,7 @@ export default function PhotoStrip() {
                     onFocus={centre}
                     className="block w-full cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-primary focus-visible:ring-inset"
                   >
-                    <img src={imgSrc(item.src)} alt="" loading="lazy" draggable="false" className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <Photo src={item.src} alt="" loading="lazy" draggable="false" className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </button>
                 </li>
               ))}

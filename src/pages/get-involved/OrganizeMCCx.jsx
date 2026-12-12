@@ -10,7 +10,6 @@ import data from '../../data/get-involved-mccx.json'
 import site from '../../data/site.json'
 import common from '../../data/common.json'
 import comingSoon from '../../data/coming-soon.json'
-import { imgSrc } from '../../utils/imgSrc'
 import { fadeUp } from '../../utils/motionPresets'
 import TiltGlare from '../../components/ui/TiltGlare'
 import { tiltProps } from '../../utils/tilt'
@@ -23,6 +22,7 @@ import { useDebouncedSearch } from '../../hooks/usePublicationControls'
 import { sessionsInOrder, sessionYear, matchesSession } from '../../utils/mccSessions'
 import { SESSIONS_PAGE_SIZE } from '../../config/mccSessions'
 import snapshot from '../../data/sheets/mcc-sessions.json'
+import Photo from '../../components/ui/Photo'
 const TILT = tiltProps()
 
 const STEP_ICONS = { Mail, Users, Lightbulb, Vote }
@@ -66,7 +66,7 @@ function PinnedPrint({ photo, spec, index, reduce }) {
     >
       <span className={`absolute left-1/2 -top-2 z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full ${spec.pin} ${PIN_SHADOW}`} aria-hidden="true" />
       <div className={`overflow-hidden rounded-sm ${spec.aspect}`}>
-        <img src={imgSrc(photo.src)} alt="" aria-hidden="true" loading="lazy" className={`h-full w-full object-cover ${spec.fit}`} />
+        <Photo src={photo.src} alt="" aria-hidden="true" loading="lazy" className={`h-full w-full object-cover ${spec.fit}`} />
       </div>
       <figcaption className="py-1.5 text-center font-hand text-lg leading-none text-tide-text md:py-2 md:text-xl">{photo.label}</figcaption>
     </motion.figure>

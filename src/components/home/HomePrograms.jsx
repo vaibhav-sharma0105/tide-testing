@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, Globe, GraduationCap, Heart, Lightbulb, Users } f
 import { Link } from 'react-router-dom'
 import { fadeUp } from '../../utils/motionPresets'
 import { tiltHandler, settleTilt } from '../../utils/tilt'
+import Photo from '../ui/Photo'
 
 // "Three approaches. One vision." — three doors into the work.
 //   - The three cards are numbered and joined by one line that draws itself across them: three
@@ -13,7 +14,6 @@ import { tiltHandler, settleTilt } from '../../utils/tilt'
 // Icons and colours are visual config keyed from YAML (`iconKey`), not content.
 // `programs` = home YAML `programs`.
 
-import { imgSrc } from '../../utils/imgSrc'
 const ICONS = { Globe, BookOpen, GraduationCap, Heart, Lightbulb, Users }
 const ACCENTS = ['from-sky-500 to-primary', 'from-emerald-500 to-teal-600', 'from-violet-500 to-purple-600']
 const tilt = tiltHandler(6, 5)
@@ -54,7 +54,7 @@ export default function HomePrograms({ programs }) {
                   >
                     <div className="tilt-3d relative aspect-[4/5] w-full rounded-3xl shadow-[0_2px_4px_rgba(13,31,60,0.06),0_30px_60px_-30px_rgba(13,31,60,0.55)] transition-shadow duration-500 group-hover:shadow-[0_4px_8px_rgba(13,31,60,0.08),0_44px_80px_-30px_rgba(13,31,60,0.6)] md:aspect-[3/4]">
                       <div className="absolute inset-0 overflow-hidden rounded-3xl">
-                        <img src={imgSrc(p.photo)} alt="" loading="lazy" decoding="async" className="h-full w-full scale-105 object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
+                        <Photo src={p.photo} alt="" loading="lazy" decoding="async" className="h-full w-full scale-105 object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
                         <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/55 to-navy/0" />
                         <span className="tilt-3d-glare absolute inset-0" />
                       </div>

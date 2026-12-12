@@ -4,6 +4,7 @@ import './index.css'
 import App from './App.jsx'
 import { preloadPage } from './routes'
 import { installImagePlaceholder } from './utils/imagePlaceholder'
+import { capturePrerenderedSizes } from './utils/imgSrc'
 
 installImagePlaceholder()
 
@@ -25,6 +26,8 @@ const render = () => createRoot(container).render(
 document.head.querySelectorAll('title').forEach((el) => el.remove())
 
 if (container.hasChildNodes()) {
+  // Keep the photo sizes the build measured into this HTML: the app's photos reuse them (one download).
+  capturePrerenderedSizes()
   document.head.querySelectorAll('[data-prerender]').forEach((el) => el.remove())
   const base = import.meta.env.BASE_URL.replace(/\/$/, '')
   const path = window.location.pathname.slice(base.length) || '/'

@@ -22,9 +22,10 @@ test.describe('every primary route: deep link and reload', () => {
       await page.reload()
       await expect(page.locator('main h1')).toHaveText(h1)
       expect(sitePath(page).replace(/\/$/, '') || '/').toBe(path)
-      // No image on the first screen failed (the placeholder swap would hide it from users).
+      // No image on the first screen failed (the placeholder swap would hide it from users). A <Photo>
+      // that is hidden on this screen has no src yet (it loads nothing until shown): not a failure.
       const broken = await page.locator('img').evaluateAll((imgs) => imgs
-        .filter((i) => i.complete && i.naturalWidth === 0 && i.getAttribute('loading') !== 'lazy').map((i) => i.currentSrc || i.src))
+        .filter((i) => i.getAttribute('src') && i.complete && i.naturalWidth === 0 && i.getAttribute('loading') !== 'lazy').map((i) => i.currentSrc || i.src))
       expect(broken).toEqual([])
     })
   }

@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { fadeUp } from '../../utils/motionPresets'
+import Photo from '../ui/Photo'
 
 // "Our Mission": the idea first, then the belief behind it as a pull quote, then where to read more.
 // The two photos sit at different depths and drift at different speeds as the page scrolls (the
@@ -10,7 +11,6 @@ import { fadeUp } from '../../utils/motionPresets'
 // in once. The quote's accent bar grows as it comes into view. "Reduce motion": no drift.
 // `mission` = home YAML `mission`; `founded` = { value: site.foundingYear, label }.
 
-import { imgSrc } from '../../utils/imgSrc'
 
 export default function HomeMission({ mission, founded }) {
   const ref = useRef(null)
@@ -54,10 +54,10 @@ export default function HomeMission({ mission, founded }) {
           <div className="relative order-1 lg:order-2">
             <div className="relative h-[340px] sm:h-[440px] md:h-[540px]">
               <motion.div style={{ y: backY }} className="absolute right-0 top-0 h-[85%] w-[75%] overflow-hidden rounded-3xl shadow-[0_40px_80px_-30px_rgba(13,31,60,0.45)]">
-                <img src={imgSrc(mission.image1)} alt={mission.image1Alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                <Photo src={mission.image1} alt={mission.image1Alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
               </motion.div>
               <motion.div style={{ y: frontY }} className="absolute bottom-0 left-0 h-[55%] w-[52%] overflow-hidden rounded-2xl border-[6px] border-tide-bg shadow-[0_30px_60px_-20px_rgba(13,31,60,0.5)]">
-                <img src={imgSrc(mission.image2)} alt={mission.image2Alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                <Photo src={mission.image2} alt={mission.image2Alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
               </motion.div>
               <motion.div
                 {...fadeUp(0.3)}

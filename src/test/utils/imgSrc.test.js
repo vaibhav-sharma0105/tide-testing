@@ -71,12 +71,12 @@ describe('imgSrc with a sub-path BASE_URL', () => {
   })
 })
 
-// Sized copies made by the build (scripts/imageVariantsPlugin.js) — owner decision 2026-12-12.
+// Sized copies made by the build (scripts/imageVariantsPlugin.js) — owner decisions 2026-12-12.
 describe('imgSrc with build-made sized copies', () => {
   const V = {
-    'assets/images/big.jpg': [3000, 320, 480, 640, 960, 1280, 1600, 2000, 2560],
-    'assets/images/small.jpg': [400, 320, 400],
-    'assets/images/no-full.png': [900, 320, 480, 640], // the 900 px copy was not smaller → original
+    'assets/images/big.jpg': { w: 3000, h: 2000, v: [320, 480, 640, 960, 1280, 1600, 2000, 2560] },
+    'assets/images/small.jpg': { w: 400, h: 400, v: [320, 400] },
+    'assets/images/no-full.png': { w: 900, h: 600, v: [320, 480, 640] }, // 900 px copy failed a rule → original
   }
 
   it('picks the smallest copy at least twice the display width', async () => {
@@ -85,20 +85,21 @@ describe('imgSrc with build-made sized copies', () => {
     expect(imgSrc('assets/images/big.jpg', 300, V)).toBe('/tide-testing/assets/optimized/images/big.jpg.640.webp')
   })
 
-  it('without a width serves the full-size copy (capped at 2560 px)', async () => {
+  it('without a width serves the widest: a same-width copy beats the original', async () => {
     const imgSrc = await loadImgSrc('/')
-    expect(imgSrc('/assets/images/big.jpg', undefined, V)).toBe('/assets/optimized/images/big.jpg.2560.webp')
     expect(imgSrc('/assets/images/small.jpg', undefined, V)).toBe('/assets/optimized/images/small.jpg.400.webp')
+    // wider than the 2560 cap: the original, never less than it would give
+    expect(imgSrc('/assets/images/big.jpg', undefined, V)).toBe('/assets/images/big.jpg')
   })
 
-  it('never serves less than the original would: no full-size copy → the original', async () => {
+  it('never serves less than the original would: no copy wide enough → the original', async () => {
     const imgSrc = await loadImgSrc('/')
     expect(imgSrc('/assets/images/no-full.png', undefined, V)).toBe('/assets/images/no-full.png')
-    expect(imgSrc('/assets/images/no-full.png', 600, V)).toBe('/assets/images/no-full.png')
+    expect(imgSrc('/assets/images/no-full.png', 400, V)).toBe('/assets/images/no-full.png')
     expect(imgSrc('/assets/images/no-full.png', 200, V)).toBe('/assets/optimized/images/no-full.png.480.webp')
   })
 
-  it('leaves unknown photos (Sheet folders, new files, external links) untouched', async () => {
+  it('leaves unknown photos (Sheet folders, logos, new files, external links) untouched', async () => {
     const imgSrc = await loadImgSrc('/')
     expect(imgSrc('/assets/images/partners/x.webp', 120, V)).toBe('/assets/images/partners/x.webp')
     expect(imgSrc('https://example.com/a.jpg', 120, V)).toBe('https://example.com/a.jpg')
@@ -107,5 +108,44 @@ describe('imgSrc with build-made sized copies', () => {
   it('uses the originals when the build defined no copies (dev, tests)', async () => {
     const imgSrc = await loadImgSrc('/')
     expect(imgSrc('/assets/images/big.jpg', 136)).toBe('/assets/images/big.jpg')
+  })
+})
+
+describe('neededWidth: pixels a photo element needs (2 × what it fills)', () => {
+  const el = (w, h, fit) => {
+    const e = document.createElement('img')
+    e.style.objectFit = fit || ''
+    e.getClientRects = () => (w || h ? [{}] : [])
+    e.getBoundingClientRect = () => ({ width: w, height: h })
+    return e
+  }
+  const landscape = { w: 1600, h: 900 }
+
+  it('plain or contain: twice the box width', async () => {
+    const { neededWidth } = await import('../../utils/imgSrc')
+    expect(neededWidth(el(300, 200), landscape)).toBe(600)
+    expect(neededWidth(el(300, 300, 'contain'), landscape)).toBe(600)
+  })
+  it('cover in a tall box: the picture is scaled to the height, so it needs more width', async () => {
+    const { neededWidth } = await import('../../utils/imgSrc')
+    // 390 × 844 box, 16:9 picture → shown 1500 px wide
+    expect(neededWidth(el(390, 844, 'cover'), landscape)).toBe(Math.ceil(844 * 16 / 9 * 2))
+  })
+  it('hidden: 0 (nothing loads until it is shown)', async () => {
+    const { neededWidth } = await import('../../utils/imgSrc')
+    expect(neededWidth(el(0, 0), landscape)).toBe(0)
+  })
+})
+
+describe('photoSrcset: what the browser picks from', () => {
+  it('lists the copies, plus the original when it is wider than every copy', async () => {
+    vi.resetModules(); vi.stubEnv('BASE_URL', '/tide-testing/')
+    const { photoSrcset } = await import('../../utils/imgSrc')
+    const V = { 'assets/images/a.jpg': { w: 900, h: 600, v: [320, 640] }, 'assets/images/b.jpg': { w: 400, h: 400, v: [320, 400] } }
+    expect(photoSrcset('assets/images/a.jpg', V)).toBe(
+      '/tide-testing/assets/optimized/images/a.jpg.320.webp 320w, /tide-testing/assets/optimized/images/a.jpg.640.webp 640w, /tide-testing/assets/images/a.jpg 900w')
+    expect(photoSrcset('assets/images/b.jpg', V)).toBe(
+      '/tide-testing/assets/optimized/images/b.jpg.320.webp 320w, /tide-testing/assets/optimized/images/b.jpg.400.webp 400w')
+    expect(photoSrcset('assets/images/none.jpg', V)).toBe('')
   })
 })

@@ -274,14 +274,20 @@ photo: /assets/images/about-our-team/new-photo-name.jpg
 ### Photo size: upload any photo
 
 You don't need to resize or convert photos. When the site is published, the build makes small, fast
-WebP copies of every photo a YAML file points to (JPG, PNG or WebP), sized for where it is shown —
-a portrait gets a small copy, a full-width banner a large one. Your original file stays in the folder
-untouched; visitors download the small copy. This happens on every publish, whoever pushes and
-however (from a computer or GitHub's website).
+WebP copies of every photo a YAML file points to (JPG, PNG or WebP), and each page loads the smallest
+copy that is still sharp for the space the photo fills on that screen — a phone gets a small copy, a
+large screen a bigger one. Every copy is checked automatically to look the same as your original
+(a standard similarity score); a copy that doesn't pass, or wouldn't save enough, is not used, and
+the original is shown instead. Your original file stays in the folder untouched. This happens on
+every publish, whoever pushes and however (from a computer or GitHub's website).
 
 - Very large files (over 5 MB) still get a warning from `npm run content:validate`: the site stays
   fast, but please save a smaller version to keep the repository light.
-- Logos in the header and footer, SVG and GIF files, videos and PDFs are published as they are.
+- After each publish, the automatic checks may list a **photo warning**: "Photo smaller than its
+  space … upload a version at least N px wide". The page is still published; it means that photo is
+  shown larger than its own size and may look slightly soft. Upload a wider version if you can.
+- Logos and icons (values under `logo`, `favicon` or an `…icon…` key), SVG and GIF files, videos
+  and PDFs are published as they are.
 - Photos that come from the Google Sheets (Resource Centre, Publications, Partners, Social
   Changemakers, MCC Sessions) are handled by their own sync and are not affected.
 

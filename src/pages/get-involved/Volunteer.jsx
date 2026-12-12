@@ -7,8 +7,8 @@ import PageHero from '../../components/ui/PageHero'
 import Button from '../../components/ui/Button'
 import data from '../../data/get-involved-volunteer.json'
 import site from '../../data/site.json'
-import { imgSrc } from '../../utils/imgSrc'
 import { fadeUp } from '../../utils/motionPresets'
+import Photo from '../../components/ui/Photo'
 
 const ICONS = {
   BookOpen:  <BookOpen className="w-5 h-5" />,
@@ -146,7 +146,7 @@ function Collage({ images, stat, statLabel }) {
             className={`absolute ${p.box} bg-white p-2 pb-2 rounded-md shadow-float`}
             style={{ zIndex: i + 1 }}
           >
-            <img src={imgSrc(item.src)} alt={item.label} className={`w-full ${p.ratio} object-cover rounded-sm`} />
+            <Photo src={item.src} alt={item.label} className={`w-full ${p.ratio} object-cover rounded-sm`} />
             <Pin color={i === 1 ? 'bg-accent' : 'bg-primary'} />
           </Swing>
         )
@@ -217,7 +217,7 @@ function PhotoWall({ images }) {
       {images.slice(0, WALL_PRINTS.length).map((item, i) => {
         const p = WALL_PRINTS[i]
         const className = `relative bg-white p-2 rounded-md shadow-float ${p.drop}`
-        const img = <img src={imgSrc(item.src)} alt={item.label} className="w-full aspect-square object-cover object-top rounded-sm" />
+        const img = <Photo src={item.src} alt={item.label} className="w-full aspect-square object-cover object-top rounded-sm" />
         if (p.pinned) {
           return (
             <Swing as="figure" key={item.src} tilt={p.tilt} kick={i % 2 ? -16 : 16} delay={0.05 + i * 0.08} reduce={reduce} className={className}>

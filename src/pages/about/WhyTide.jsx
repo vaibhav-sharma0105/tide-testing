@@ -3,9 +3,9 @@ import SeoHead from '../../components/ui/SeoHead'
 import PageHero from '../../components/ui/PageHero'
 import data from '../../data/about-why-tide.json'
 import site from '../../data/site.json'
-import { imgSrc } from '../../utils/imgSrc'
 import TiltGlare from '../../components/ui/TiltGlare'
 import { tiltProps } from '../../utils/tilt'
+import Photo from '../../components/ui/Photo'
 const TILT = tiltProps()
 
 const GOAL_ICONS = { Heart, Lightbulb, Target, GraduationCap }
@@ -56,8 +56,8 @@ export default function WhyTide() {
           </div>
 
           <figure className="relative mt-14 md:mt-20 rounded-3xl overflow-hidden bg-navy">
-            <img
-              src={imgSrc(data.vision.backgroundImage)} alt="" loading="lazy" decoding="async"
+            <Photo
+              src={data.vision.backgroundImage} alt="" loading="lazy" decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-right"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/10" />
@@ -98,8 +98,8 @@ export default function WhyTide() {
           <ul className="flex flex-wrap justify-center gap-x-8 gap-y-12">
             {data.principles.items.map((p) => (
               <li key={p.title} className="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] text-center">
-                <img
-                  src={imgSrc(p.image)} alt="" loading="lazy" decoding="async"
+                <Photo
+                  src={p.image} alt="" loading="lazy" decoding="async"
                   className="w-32 h-32 mx-auto rounded-full object-cover ring-2 ring-accent ring-offset-4 ring-offset-tide-warm"
                 />
                 <h3 className="mt-6 font-display text-xl font-semibold text-tide-text leading-snug">{p.title}</h3>

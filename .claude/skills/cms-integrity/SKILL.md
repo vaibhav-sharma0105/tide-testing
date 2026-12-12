@@ -82,8 +82,10 @@ checklist below. Don't silence the rule with `eslint-disable`; move the text to 
    existing `label` / `alt` field). Exception: `alt=""` on a purely decorative image is correct
    accessibility practice, not a bug.
 3. **Image paths** — live in YAML as `/assets/images/...` (`yaml-to-json` strips the leading
-   `/`) and are resolved in code with `imgSrc()` from `src/utils/imgSrc.js`. Don't pre-apply
-   `imgSrc` to images handed to `Lightbox` — it applies it itself.
+   `/`) and are shown with `<Photo src={data.x.photo} …/>` (`src/components/ui/Photo.jsx`, sized
+   copies; a plain `<img>` for a YAML photo fails `e2e/site/images.spec.js`) or resolved with
+   `imgSrc()` from `src/utils/imgSrc.js` elsewhere. Don't pre-apply `imgSrc` to images handed to
+   `Lightbox` — it applies it itself.
    A failed `<img>` is swapped for the `placeholderImage` from `site.yaml` by
    `src/utils/imagePlaceholder.js`, so a wrong path never looks broken: check the file exists.
    Since 2026-11-24 `content:validate` checks every local file path in YAML whatever its key

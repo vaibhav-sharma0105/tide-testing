@@ -1,5 +1,5 @@
 import site from '../../data/site.json'
-import { imgSrc } from '../../utils/imgSrc'
+import Photo from './Photo'
 
 // The banner is static: it is the first thing on the page, so it never waits to appear (motion
 // rules in utils/motionPresets.js).
@@ -10,10 +10,13 @@ import { imgSrc } from '../../utils/imgSrc'
 export default function PageHero({ badge, badgeClassName = 'bg-white/15 text-white/90 border-white/25', title, subtitle, children, aside }) {
   return (
     <section className="pt-28 pb-20 md:pt-36 md:pb-28 px-4 md:px-8 lg:px-16 bg-[#1c314d] relative overflow-hidden">
-      {/* Background texture */}
-      <div
-        className="absolute inset-0 opacity-[0.06] pointer-events-none"
-        style={{ backgroundImage: `url(${imgSrc(site.pageBannerTexture)})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+      {/* Background texture (a <Photo>, so it gets a copy sized for the banner like every YAML photo) */}
+      <Photo
+        src={site.pageBannerTexture}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.06] pointer-events-none"
       />
       {/* Subtle decorative blobs */}
       <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/5 blur-3xl pointer-events-none" />

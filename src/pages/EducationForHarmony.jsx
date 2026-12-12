@@ -6,10 +6,10 @@ import PageHero from '../components/ui/PageHero'
 import Button from '../components/ui/Button'
 import data from '../data/education-for-harmony.json'
 import site from '../data/site.json'
-import { imgSrc } from '../utils/imgSrc'
 import { fadeUp } from '../utils/motionPresets'
 import { tiltProps } from '../utils/tilt'
 import TiltGlare from '../components/ui/TiltGlare'
+import Photo from '../components/ui/Photo'
 
 const PIN_SHADOW = 'shadow-[0_2px_3px_rgba(0,0,0,0.35)]'
 
@@ -90,7 +90,7 @@ function Intro() {
         <motion.div {...fadeUp()} {...tiltProps(5, 4)} className="group relative self-center">
           <div className="tilt-3d tilt-lift">
             <div className="tilt-depth-photo relative aspect-[16/10] overflow-hidden rounded-3xl shadow-card">
-              <img src={imgSrc(intro.image)} alt="" aria-hidden="true" className="tilt-depth-img h-full w-full object-cover object-[74%_center]" />
+              <Photo src={intro.image} alt="" aria-hidden="true" className="tilt-depth-img h-full w-full object-cover object-[74%_center]" />
               <TiltGlare />
             </div>
             {/* a light card layered over the photo's lower edge, like a print laid on a print */}
@@ -161,8 +161,8 @@ function Cares() {
             {...fadeUp(0.1)}
             className="order-1 lg:order-2 mx-auto w-full max-w-[520px] lg:max-w-none rounded-3xl bg-white p-5 md:p-7 shadow-float ring-1 ring-white/20"
           >
-            <img
-              src={imgSrc(cares.image)}
+            <Photo
+              src={cares.image}
               alt={cares.imageAlt}
               width="610"
               height="590"
@@ -318,7 +318,7 @@ function Video() {
                 aria-label={video.playLabel}
                 className="group absolute inset-0 block w-full cursor-pointer"
               >
-                <img src={imgSrc(video.poster)} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover" />
+                <Photo src={video.poster} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover" />
                 <span className="absolute inset-0 bg-navy/35 transition-colors duration-300 group-hover:bg-navy/20" aria-hidden="true" />
                 <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-navy shadow-float transition-transform duration-300 group-hover:scale-110">
                   <Play className="ml-1 h-8 w-8 fill-current" aria-hidden="true" />
