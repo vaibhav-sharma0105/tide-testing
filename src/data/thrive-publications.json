@@ -2,16 +2,15 @@
   "meta": {
     "breadcrumbName": "THRIvE Publications",
     "title": "THRIvE Publications",
-    "subtitle": "Journal articles, books, talks and coverage of our research on holistic education, social emotional learning, teacher agency and inclusive education.",
+    "subtitle": "Journal articles, books, talks, and coverage of our research on holistic education, social emotional learning, teacher agency, and inclusive education.",
     "seoTitle": "THRIvE Publications — TIDE Foundation",
-    "seoDescription": "Research from TIDE Foundation's THRIvE Research Centre: journal articles, books and talks on holistic education, social emotional learning, teacher agency and inclusive education.",
+    "seoDescription": "Research from TIDE Foundation's THRIvE Research Centre: journal articles, books, and talks on holistic education, social emotional learning, teacher agency, and inclusive education.",
     "emptyTitle": "No publications published yet",
     "emptyHint": "Publications appear here as soon as they are added."
   },
   "stats": {
     "publicationSingular": "{n} publication",
-    "publicationPlural": "{n} publications",
-    "since": "since {year}"
+    "publicationPlural": "{n} publications"
   },
   "chart": {
     "title": "Publications per year",

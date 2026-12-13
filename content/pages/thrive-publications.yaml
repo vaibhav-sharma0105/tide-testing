@@ -13,9 +13,9 @@ meta:
   # Last crumb in the SEO breadcrumb trail (Home > THRIvE Research Centre > this page)
   breadcrumbName: "THRIvE Publications"
   title: "THRIvE Publications"
-  subtitle: "Journal articles, books, talks and coverage of our research on holistic education, social emotional learning, teacher agency and inclusive education."
+  subtitle: "Journal articles, books, talks, and coverage of our research on holistic education, social emotional learning, teacher agency, and inclusive education."
   seoTitle: "THRIvE Publications — TIDE Foundation"
-  seoDescription: "Research from TIDE Foundation's THRIvE Research Centre: journal articles, books and talks on holistic education, social emotional learning, teacher agency and inclusive education."
+  seoDescription: "Research from TIDE Foundation's THRIvE Research Centre: journal articles, books, and talks on holistic education, social emotional learning, teacher agency, and inclusive education."
   # Shown while no THRIvE publication has been published yet
   emptyTitle: "No publications published yet"
   emptyHint: "Publications appear here as soon as they are added."
@@ -24,11 +24,11 @@ meta:
 # (The "{n} types" figure and the "pieces by others citing or featuring our work" line were taken
 # off this page on 2026-11-28. To bring them back, add `typeSingular` / `typePlural` here, or
 # `socialProofTemplate` / `socialProofSingular` here plus a `socialProofTypes:` list — see
-# tide-publications.yaml and CONTENT-GUIDE.md.)
+# tide-publications.yaml and CONTENT-GUIDE.md. "since {year}" was taken off on 2026-12-13,
+# stakeholder request; to bring it back add `since: "since {year}"` here.)
 stats:
   publicationSingular: "{n} publication"
   publicationPlural: "{n} publications"
-  since: "since {year}"
 
 # "Publications per year" chart in the banner (switched off: src/config/publications.js HERO_CHART)
 chart:

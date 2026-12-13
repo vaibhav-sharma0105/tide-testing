@@ -129,9 +129,9 @@ different sections:
   - `source:` (THRIvE only) — `label` (the "Source" tooltip), the words shown for DOI and Google Drive links
     (`doi`, `driveFile`, `driveFolder`), and `names`: a list of web addresses with the name to show instead
     (e.g. `tandfonline.com: "Taylor & Francis Online"`); an address not listed shows as it is.
-  - The figures under the title are "{n} publications" and "since {year}". The "{n} types" figure and the
-    "pieces by others citing or featuring our work" line were taken off on 2026-11-28; to bring one back add
-    `stats.typeSingular` / `typePlural`, or `stats.socialProofTemplate` / `socialProofSingular` plus a
+  - The figure under the title is "{n} publications". The "{n} types" figure and the
+    "pieces by others citing or featuring our work" line were taken off on 2026-11-28, and "since {year}" on
+    2026-12-13; to bring one back add `stats.since: "since {year}"`, `stats.typeSingular` / `typePlural`, or `stats.socialProofTemplate` / `socialProofSingular` plus a
     `socialProofTypes:` list of "Type of material" names (exactly as in the Sheet; capitals don't matter).
   - `chart:` (the chart's title, hint and the label read for each bar), `toolbar:` (search box, "Type of
     material", "Field of work" and "Year" lists, newest/oldest button, "Clear all"), `results:` (the count

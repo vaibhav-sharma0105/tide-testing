@@ -10,7 +10,8 @@ import { countOfTypes, publicationStats } from '../../utils/publicationFilters'
 // `chart` (optional) is shown beside the text on large screens, below it on small ones.
 // Each optional figure shows only when the page's YAML has its text: the types figure needs
 // `stats.typePlural` (THRIvE dropped it, owner request 2026-11-28), the social-proof line needs
-// `socialProofTypes` + `stats.socialProofTemplate` (THRIvE dropped it too).
+// `socialProofTypes` + `stats.socialProofTemplate` (THRIvE dropped it too), the first year needs
+// `stats.since` (THRIvE dropped it, stakeholder request 2026-12-13).
 // Nothing is shown for 0 rows.
 export function PublicationsHero({ data, rows, chart }) {
   const s = publicationStats(rows)
@@ -20,7 +21,7 @@ export function PublicationsHero({ data, rows, chart }) {
   const items = s.count > 0 ? [
     withValue(s.count === 1 ? t.publicationSingular : t.publicationPlural, 'n', s.count),
     s.types > 0 && typeTemplate && withValue(typeTemplate, 'n', s.types),
-    s.firstYear && withValue(t.since, 'year', s.firstYear),
+    s.firstYear && t.since && withValue(t.since, 'year', s.firstYear),
   ].filter(Boolean) : []
   const proofTemplate = others === 1 ? t.socialProofSingular : t.socialProofTemplate
   return (

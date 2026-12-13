@@ -267,14 +267,15 @@ describe('THRIvE publications (research archive)', () => {
     expect(screen.queryByText(/pieces? by others/)).not.toBeInTheDocument()
   })
 
-  it('hero figures: count and first year only — no types figure, no social-proof line (taken off 2026-11-28)', async () => {
+  it('hero figures: count only — no types figure, no social-proof line (taken off 2026-11-28), no "since" (2026-12-13)', async () => {
     const others = [
       row({ id: 'O1', org: 'THRIvE', date: '2024-01-01', title: 'Cited us', type: 'Published by others (TIDE acknowledged)' }),
       row({ id: 'O2', org: 'THRIvE', date: '2024-01-02', title: 'News', type: 'mass media coverage' }),
     ]
     await renderAt('/thrive/publications', snap([...THRIVE_ROWS, ...others]))
     const hero = screen.getByRole('heading', { level: 1 }).closest('section')
-    expect(within(hero).getAllByRole('listitem').map(li => li.textContent)).toEqual(['7 publications', 'since 2021'])
+    expect(within(hero).getAllByRole('listitem').map(li => li.textContent)).toEqual(['7 publications'])
+    expect(screen.queryByText(/^since \d{4}$/)).not.toBeInTheDocument()
     expect(screen.queryByText(/pieces? by others/)).not.toBeInTheDocument()
     expect(screen.queryByText(/\d+ types?$/)).not.toBeInTheDocument()
   })
