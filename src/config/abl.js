@@ -109,10 +109,12 @@ export function getTypeColors(tab) {
   return toneCache.get(key)
 }
 
-// The type lists (/pramaan, the Resource Centre's type filter) are pills in each type's own colour
-// (owner decision 2026-12-13). In the filter the TYPE_PILLS_VISIBLE largest types show first, the
-// rest behind "+ n more".
+// The Resource Centre's type filter is pills in each type's own colour (owner decision 2026-12-13):
+// the TYPE_PILLS_VISIBLE largest first, the rest behind "+ n more". /pramaan keeps its large type
+// cards (owner decision 2026-12-13: pills looked too slight there) up to TYPE_COMPACT_AFTER types,
+// then shows the same kind of pills, so a long list stays short.
 export const TYPE_PILLS_VISIBLE = 8
+export const TYPE_COMPACT_AFTER = 10
 
 // Style entry for a resource type, falling back to the neutral `_default`
 // entry for any tab name the Sheet adds that isn't listed above.

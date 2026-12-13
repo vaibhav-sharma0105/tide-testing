@@ -1,8 +1,9 @@
 meta:
-  # The banner leads with the programme name; the descriptor beneath keeps "ABL Resource Library".
-  title: "Pramaan"
-  descriptor: "ABL Resource Library"
-  subtitle: "A curated library of Activity-Based Learning (ABL) resources for Grades {gradeRange}, developed and used by TIDE Foundation educators."
+  # Banner (2026-12-13, TIDE team's "Education for Harmony Resource Centre" copy): title, then the
+  # gold descriptor beneath it, then the subtitle.
+  title: "Education for Harmony"
+  descriptor: "Resource Centre"
+  subtitle: "A curated library of modules, kits, project ideas, and learning resources for nurturing harmony with oneself, others, and the natural world. Developed by TIDE Foundation and partner organisations."
   seoTitle: "Pramaan — ABL Resource Library — TIDE Foundation"
   seoDescription: "Browse Activity-Based Learning resources for Grades {gradeRange} developed by TIDE Foundation educators."
   # Last crumb in the SEO breadcrumb trail (Home > ... > this page)
@@ -10,36 +11,45 @@ meta:
 
 # Tab bar shown on all Pramaan pages (About / Resource Centre / Contribute)
 nav:
-  home: "About Pramaan"
+  home: "About"
   resourceCenter: "Resource Centre"
   contribute: "Contribute"
 
 stats:
   totalResources: "Total Resources"
   resourceTypes: "Resource Types"
-  gradeCovered: "Grades Covered"
-  gradeRange: "{gradeRange}"
+  # Third figure (TIDE team, 2026-12-13; replaced "Grades Covered"): the themes the resources are
+  # grouped under. The number shown is how many themes are listed here, and their names appear
+  # under the label, so add or remove a theme here and both stay right.
+  themesLabel: "Themes"
+  themes: ["FLN", "Nature", "Social Action", "Inquiry"]
   # Shown as a small freshness line under the three stats: "Updated 2 Nov 2026"
   lastSynced: "Updated"
 
 about:
-  title: "What is Activity-Based Learning?"
-  body: "Activity-Based Learning (ABL) is a child-centred pedagogical approach in which students learn by doing — through games, worksheets, manipulatives, and hands-on activities — rather than passive instruction. TIDE Foundation has developed a rich library of ABL materials for Grades {gradeRange} across multiple subjects and languages. Over the years, the materials have reached 120+ schools and 25,000+ learners. During these programs, we have continued developing new resources and refining them."
-  # The reach figures from the text above, shown as counters (keep the two in step).
+  title: "What is Education for Harmony?"
+  # The first sentence is shown in full colour (with the highlighted words), the rest softer beneath it.
+  body: "Education for Harmony nurtures ways of living that help individuals and communities live in greater harmony with oneself, with others, and with the world, including the more-than-human world. At TIDE Foundation, we have been developing an ecosystem of educational interventions for self- and social-transformation, for different contexts, age groups, and depths of engagement. This centre brings together resources developed by TIDE and contributed by partner organisations, from foundational learning to nature education, social action, and inquiry."
+  # Reach figures, shown as two cards with the caption below them (keep them in step with
+  # promo.posterSub, which repeats them).
   reach:
     - value: "120+"
       label: "schools"
     - value: "25,000+"
       label: "learners"
+  # Under the two figures: where they come from, so the claim stays accurate (TIDE team, 2026-12-13).
+  reachCaption: "Reached through TIDE's Foundational Learning programme."
   # Words underlined in the first sentence.
-  highlights: ["learn by doing"]
+  highlights: ["harmony with oneself, with others, and with the world"]
   browseButton: "Browse All Resources"
-  whyTitle: "Why ABL Works"
+  whyTitle: "Why Education for Harmony"
+  # One icon per point, in this order (src/pages/resources/AblHome.jsx WHY_ICONS): a sprout,
+  # a heart in a handshake, stacked layers, a network.
   whyPoints:
-    - "Engages all learning styles — visual, kinesthetic, and auditory"
-    - "Improves concept retention through hands-on practice"
-    - "Adaptable to mixed-ability classrooms"
-    - "Designed for Gujarati, Hindi, and English medium schools"
+    - "Connects learning to self, community, and nature"
+    - "Builds strong foundations alongside empathy, curiosity, and responsibility"
+    - "Works across contexts, age groups, and depths of engagement"
+    - "Brings together field-tested resources from TIDE and like-minded organisations"
 
 # Promo video in the blue banner. The player loads only when the visitor presses play.
 promo:
@@ -48,16 +58,16 @@ promo:
   playLabel: "Play the Pramaan promo video"
   # Text on the drawn poster. Every claim here comes from the page's own text (the reach figures);
   # keep it true if the figures change.
-  posterTitle: "Learning by doing."
-  posterSub: "Reached 25,000+ learners in 120+ schools."
+  posterTitle: "Learning to live in harmony."
+  posterSub: "Resources used by 25,000+ learners in 120+ schools."
   playText: "Watch the video"
 
 # Photo strip: drifts by itself, stops on hover, and can be scrolled or stepped with the arrows.
 # PLACEHOLDER photos taken from the site's existing images (people, not objects) until real ABL
 # session photos are added; the alt text should describe each photo.
 gallery:
-  title: "Hands-on learning, caught in action"
-  subtitle: "Photos from our past ABL sessions and of the materials in use"
+  title: "Learning in action"
+  subtitle: "Photos from classrooms, nature walks, community projects, and the materials in use"
   prevLabel: "Previous photos"
   nextLabel: "Next photos"
   items:
@@ -89,7 +99,7 @@ resourceTypes:
   resourcesCountOne: "resource"
   # Display names per resource type. Keys are the Google Sheet tab names;
   # _default is used for any tab not listed. label = singular (badges),
-  # pluralLabel = the type pills on this page.
+  # pluralLabel = the type cards on this page.
   # (Badge colours live in src/config/abl.js, not here.)
   labels:
     Worksheet:

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, BookOpen, Brain, Eye, GraduationCap, Languages, Library, School, Shapes, Users } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BookOpen, Compass, HeartHandshake, Layers, Library, Network, School, Shapes, Sprout, Users } from 'lucide-react'
 import SeoHead from '../../components/ui/SeoHead'
 import PageHero from '../../components/ui/PageHero'
 import AblNavBar from '../../components/abl/AblNavBar'
@@ -9,18 +9,24 @@ import PhotoStrip from '../../components/abl/PhotoStrip'
 import CountUpText from '../../components/ui/CountUpText'
 import Button from '../../components/ui/Button'
 import Highlight from '../../components/ui/Highlight'
+import ResourceTypeBadge from '../../components/abl/ResourceTypeBadge'
 import { TypeIcon } from '../../components/abl/typeIcons'
-import { getTabStyle, getTypeColors, TAB_STYLE_MAP } from '../../config/abl'
+import { getTabStyle, getTypeColors, TAB_STYLE_MAP, TYPE_COMPACT_AFTER } from '../../config/abl'
 import { libraryTypeKey } from '../../config/library'
 import { optionsFor } from '../../utils/libraryFilters'
 import snapshot from '../../data/sheets/pramaan-library.json'
 import ablData from '../../data/abl-home.json'
 import site from '../../data/site.json'
 import { fadeUp } from '../../utils/motionPresets'
+import TiltGlare from '../../components/ui/TiltGlare'
+import { tiltProps } from '../../utils/tilt'
+const TILT = tiltProps()
 
 // Icons cannot live in YAML: one per "Why ABL works" point (in order) and one per resource type.
-const WHY_ICONS = [Eye, Brain, Users, Languages]
-const STAT_ICONS = [Library, Shapes, GraduationCap]
+// One per "Why Education for Harmony" point, in order: self/community/nature, foundations with
+// empathy, across contexts and depths, resources from TIDE and partner organisations.
+const WHY_ICONS = [Sprout, HeartHandshake, Layers, Network]
+const STAT_ICONS = [Library, Shapes, Compass]
 const REACH_ICONS = [School, Users]
 
 // '' when there is no usable date, so the freshness line simply does not render
@@ -61,8 +67,11 @@ export default function AblHome() {
       <PageHero
         title={(
           <>
-            {ablData.meta.title}
-            <span className="mt-3 block font-display text-xl font-medium text-accent md:text-2xl lg:text-3xl">{ablData.meta.descriptor}</span>
+            {/* The three-word title is set a step below the site's banner size with tight leading, so it
+                reads as one two-line block; the gold descriptor sits close beneath as part of it. Short
+                landscape screens (phones on their side) get a smaller size so the banner text fits. */}
+            <span className="block text-[2.5rem] leading-[1.04] tracking-[-0.01em] md:text-[3.25rem] lg:text-[3.4rem] [@media(max-height:500px)]:text-[2.25rem]">{ablData.meta.title}</span>
+            <span className="mt-2.5 block font-display text-xl font-medium leading-tight text-accent md:text-2xl">{ablData.meta.descriptor}</span>
           </>
         )}
         subtitle={ablData.meta.subtitle}
@@ -84,9 +93,16 @@ export default function AblHome() {
                   <div className="font-display text-4xl md:text-5xl font-bold leading-none text-primary-dark tabular-nums">{TYPES.length}</div>
                   <div className="mt-2.5 text-xs font-body font-semibold uppercase tracking-widest text-tide-muted">{ablData.stats.resourceTypes}</div>
                 </div>,
+                // Themes: the count is the length of the YAML list, the names sit under the label
+                // (commas added by CSS, so the list wraps naturally on narrow screens).
                 <div key="g" className="text-center">
-                  <div className="font-display text-4xl md:text-5xl font-bold leading-none text-primary-dark">{ablData.stats.gradeRange}</div>
-                  <div className="mt-2.5 text-xs font-body font-semibold uppercase tracking-widest text-tide-muted">{ablData.stats.gradeCovered}</div>
+                  <div className="font-display text-4xl md:text-5xl font-bold leading-none text-primary-dark tabular-nums">{ablData.stats.themes.length}</div>
+                  <div className="mt-2.5 text-xs font-body font-semibold uppercase tracking-widest text-tide-muted">{ablData.stats.themesLabel}</div>
+                  <ul className="mx-auto mt-1.5 flex max-w-[16rem] flex-wrap justify-center gap-x-1 font-body text-xs leading-snug text-tide-muted">
+                    {ablData.stats.themes.map((theme) => (
+                      <li key={theme} className="[&:not(:last-child)]:after:content-[',']">{theme}</li>
+                    ))}
+                  </ul>
                 </div>,
               ].map((cell, i) => {
                 const Icon = STAT_ICONS[i]
@@ -114,10 +130,12 @@ export default function AblHome() {
         </div>
       </section>
 
-      {/* About ABL: the idea first, then the reach, with the reasons beside it */}
+      {/* About Education for Harmony: the idea first, then the reach, with the reasons beside it */}
       <section className="section-padding bg-tide-bg">
-        <div className="max-w-6xl mx-auto grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <motion.div {...fadeUp()}>
+        <div className="max-w-6xl mx-auto grid items-start gap-12 lg:grid-cols-2 lg:items-stretch lg:gap-16">
+          {/* On wide screens the button sits at the foot of the column, level with the bottom of the
+              boxes beside it, so both columns share the same top and bottom edges. */}
+          <motion.div {...fadeUp()} className="lg:flex lg:flex-col">
             <h2 className="mb-6 font-display text-3xl font-semibold leading-tight text-tide-text text-balance md:text-4xl">{ablData.about.title}</h2>
             {/* one block, one voice: the idea in full colour, the rest softer, same size and measure */}
             <div className="mb-9 max-w-prose space-y-4 border-l-2 border-accent pl-6 font-body text-base leading-relaxed md:text-lg">
@@ -127,40 +145,48 @@ export default function AblHome() {
               <p className="text-tide-muted">{rest}</p>
             </div>
 
-            <Button to="/pramaan/resource-centre" size="lg">
+            <Button to="/pramaan/resource-centre" size="lg" className="lg:mt-auto lg:self-start">
               {ablData.about.browseButton}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </motion.div>
 
           <div className="space-y-5">
-          <div className="grid grid-cols-2 gap-5">
-            {ablData.about.reach.map((r, i) => {
-              const Icon = REACH_ICONS[i] || School
-              return (
-                <motion.div key={r.label} {...fadeUp(0.1 + i * 0.08)} className="flex flex-col items-center rounded-3xl border border-tide-border bg-white p-5 text-center shadow-card">
-                  <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-primary-light text-primary-dark" aria-hidden="true">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <div className="font-display text-3xl md:text-4xl font-bold leading-none text-primary-dark tabular-nums">{r.value}</div>
-                  <div className="mt-2 font-body text-sm font-medium text-tide-muted">{r.label}</div>
-                </motion.div>
-              )
-            })}
-          </div>
+          {/* The reach: one card, the two figures side by side, the caption saying where they come from */}
+          <motion.div {...fadeUp(0.1)} className="rounded-3xl border border-tide-border bg-white px-5 py-3.5 shadow-card md:px-6">
+            <div className="grid grid-cols-2 divide-x divide-tide-border">
+              {ablData.about.reach.map((r, i) => {
+                const Icon = REACH_ICONS[i] || School
+                return (
+                  <div key={r.label} className="flex items-center justify-center gap-3 px-2">
+                    <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-light text-primary-dark sm:flex" aria-hidden="true">
+                      <Icon className="h-[18px] w-[18px]" />
+                    </span>
+                    <div>
+                      <div className="font-display text-3xl font-bold leading-none text-primary-dark tabular-nums">{r.value}</div>
+                      <div className="mt-1 font-body text-sm font-medium text-tide-muted">{r.label}</div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+            {ablData.about.reachCaption && (
+              <p className="mt-3 border-t border-tide-border pt-2.5 text-center font-body text-sm italic text-tide-muted">{ablData.about.reachCaption}</p>
+            )}
+          </motion.div>
 
-          <motion.div {...fadeUp(0.2)} className="rounded-3xl border border-tide-border bg-white p-6 shadow-card md:p-8">
+          <motion.div {...fadeUp(0.2)} className="rounded-3xl border border-tide-border bg-white px-6 py-5 shadow-card md:px-7 md:py-6">
             <h3 className="mb-2 font-display text-xl font-semibold text-tide-text">{ablData.about.whyTitle}</h3>
-            <span className="mb-4 block h-0.5 w-10 bg-accent" aria-hidden="true" />
+            <span className="mb-2 block h-0.5 w-10 bg-accent" aria-hidden="true" />
             <ul>
               {ablData.about.whyPoints.map((point, i) => {
                 const Icon = WHY_ICONS[i] || BookOpen
                 return (
-                  <li key={point} className="group flex items-start gap-4 border-b border-tide-border py-4 last:border-b-0 last:pb-0">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-light text-primary-dark transition-colors duration-300 group-hover:bg-primary-dark group-hover:text-white">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+                  <li key={point} className="group flex items-start gap-3.5 border-b border-tide-border py-3 last:border-b-0 last:pb-0">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-light text-primary-dark transition-colors duration-300 group-hover:bg-primary-dark group-hover:text-white">
+                      <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                     </span>
-                    <p className="pt-1.5 font-body text-[15px] leading-snug text-tide-text transition-transform duration-300 group-hover:translate-x-1">{point}</p>
+                    <p className="pt-1 font-body text-[15px] leading-snug text-tide-text transition-transform duration-300 group-hover:translate-x-1">{point}</p>
                   </li>
                 )
               })}
@@ -187,9 +213,42 @@ export default function AblHome() {
             <h2 className="font-display text-3xl font-semibold leading-tight text-tide-text text-balance md:text-4xl lg:text-5xl">{ablData.resourceTypes.title}</h2>
           </motion.div>
 
-          {/* One centred wrap of pills, each in its type's own colour (owner decision 2026-12-13),
+          {/* Up to TYPE_COMPACT_AFTER types: large cards, the last row centred (7 types = 4 + 3). */}
+          {TYPES.length > 0 && TYPES.length <= TYPE_COMPACT_AFTER && (
+            <div className="flex flex-wrap justify-center gap-6">
+              {TYPES.map(({ tab, value, label, count }, i) => {
+                const style = getTabStyle(tab)
+                const colors = getTypeColors(tab)
+                return (
+                  <motion.div key={value} {...fadeUp(i * 0.08)} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
+                    <Link
+                      to={`/pramaan/resource-centre?type=${encodeURIComponent(value)}`}
+                      {...TILT}
+                      style={colors.style}
+                      className={`tilt-3d tilt-lift group relative block h-full rounded-3xl border border-tide-border bg-tide-bg p-6 shadow-card hover:shadow-card-hover ${colors.cardHover}`}
+                    >
+                      <TiltGlare />
+                      <ArrowUpRight className={`absolute right-5 top-5 h-5 w-5 ${colors.eyebrow} opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100`} aria-hidden="true" />
+                      <span className={`mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border shadow-sm transition-all duration-300 group-hover:-rotate-3 group-hover:scale-110 ${colors.badge} ${colors.tileHover}`}>
+                        <TypeIcon type={tab} className="h-6 w-6" />
+                      </span>
+                      <ResourceTypeBadge type={tab} />
+                      <div className={`mt-3 font-display text-xl font-semibold text-tide-text transition-colors ${colors.titleHover}`}>
+                        {TAB_STYLE_MAP[tab] ? style.pluralLabel : label}
+                      </div>
+                      <div className="mt-1 font-body text-sm text-tide-muted">
+                        <span className="font-semibold text-tide-text">{count}</span> {count === 1 ? (ablData.resourceTypes.resourcesCountOne ?? ablData.resourceTypes.resourcesCount) : ablData.resourceTypes.resourcesCount}
+                      </div>
+                    </Link>
+                  </motion.div>
+                )
+              })}
+            </div>
+          )}
+
+          {/* More than TYPE_COMPACT_AFTER types: one centred wrap of pills in each type's own colour,
               largest first; a pill fills with its colour on hover. */}
-          {TYPES.length > 0 && (
+          {TYPES.length > TYPE_COMPACT_AFTER && (
             <motion.ul {...fadeUp()} className="flex flex-wrap justify-center gap-2.5 md:gap-3">
               {[...TYPES].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)).map(({ tab, value, label, count }) => {
                 const colors = getTypeColors(tab)

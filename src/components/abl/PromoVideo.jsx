@@ -37,8 +37,8 @@ export default function PromoVideo() {
 
             <span className="relative flex h-full flex-col justify-between p-4 md:p-6">
               <span className="max-w-[62%]">
-                <span className="block font-display text-2xl font-semibold leading-[1.05] text-white md:text-4xl lg:text-[2.6rem]">{promo.posterTitle}</span>
-                <span className="mt-2 block font-body text-xs font-medium leading-snug text-white/70 md:mt-3 md:text-base">{promo.posterSub}</span>
+                <span className="block font-display text-xl font-semibold leading-[1.1] text-white md:text-2xl xl:text-[2.1rem]">{promo.posterTitle}</span>
+                <span className="mt-2 block font-body text-xs font-medium leading-snug text-white/70 md:text-sm xl:mt-3 xl:text-base">{promo.posterSub}</span>
               </span>
               <span className="inline-flex h-9 w-fit items-center gap-2 whitespace-nowrap rounded-full bg-white/10 px-4 font-body text-sm font-semibold text-white ring-1 ring-white/25 transition-colors duration-300 group-hover:bg-white/20">
                 {promo.playText}

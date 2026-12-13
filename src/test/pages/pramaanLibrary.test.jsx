@@ -129,7 +129,7 @@ describe('Pramaan Library pages', () => {
 
   it('shows the Pramaan tab bar with Resource Centre active, on the list and the detail page', () => {
     renderAt('/pramaan/resource-centre')
-    expect(screen.getByRole('link', { name: 'About Pramaan' })).toHaveAttribute('href', '/pramaan')
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/pramaan')
     expect(screen.getByRole('link', { name: 'Contribute' })).toHaveAttribute('href', '/pramaan/contribute')
     expect(screen.getByRole('link', { name: 'Resource Centre' }).className).toContain('bg-primary')
   })

@@ -1,27 +1,32 @@
 {
   "meta": {
-    "title": "Pramaan",
-    "descriptor": "ABL Resource Library",
-    "subtitle": "A curated library of Activity-Based Learning (ABL) resources for Grades 1–12, developed and used by TIDE Foundation educators.",
+    "title": "Education for Harmony",
+    "descriptor": "Resource Centre",
+    "subtitle": "A curated library of modules, kits, project ideas, and learning resources for nurturing harmony with oneself, others, and the natural world. Developed by TIDE Foundation and partner organisations.",
     "seoTitle": "Pramaan — ABL Resource Library — TIDE Foundation",
     "seoDescription": "Browse Activity-Based Learning resources for Grades 1–12 developed by TIDE Foundation educators.",
     "breadcrumbName": "Pramaan"
   },
   "nav": {
-    "home": "About Pramaan",
+    "home": "About",
     "resourceCenter": "Resource Centre",
     "contribute": "Contribute"
   },
   "stats": {
     "totalResources": "Total Resources",
     "resourceTypes": "Resource Types",
-    "gradeCovered": "Grades Covered",
-    "gradeRange": "1–12",
+    "themesLabel": "Themes",
+    "themes": [
+      "FLN",
+      "Nature",
+      "Social Action",
+      "Inquiry"
+    ],
     "lastSynced": "Updated"
   },
   "about": {
-    "title": "What is Activity-Based Learning?",
-    "body": "Activity-Based Learning (ABL) is a child-centred pedagogical approach in which students learn by doing — through games, worksheets, manipulatives, and hands-on activities — rather than passive instruction. TIDE Foundation has developed a rich library of ABL materials for Grades 1–12 across multiple subjects and languages. Over the years, the materials have reached 120+ schools and 25,000+ learners. During these programs, we have continued developing new resources and refining them.",
+    "title": "What is Education for Harmony?",
+    "body": "Education for Harmony nurtures ways of living that help individuals and communities live in greater harmony with oneself, with others, and with the world, including the more-than-human world. At TIDE Foundation, we have been developing an ecosystem of educational interventions for self- and social-transformation, for different contexts, age groups, and depths of engagement. This centre brings together resources developed by TIDE and contributed by partner organisations, from foundational learning to nature education, social action, and inquiry.",
     "reach": [
       {
         "value": "120+",
@@ -32,29 +37,30 @@
         "label": "learners"
       }
     ],
+    "reachCaption": "Reached through TIDE's Foundational Learning programme.",
     "highlights": [
-      "learn by doing"
+      "harmony with oneself, with others, and with the world"
     ],
     "browseButton": "Browse All Resources",
-    "whyTitle": "Why ABL Works",
+    "whyTitle": "Why Education for Harmony",
     "whyPoints": [
-      "Engages all learning styles — visual, kinesthetic, and auditory",
-      "Improves concept retention through hands-on practice",
-      "Adaptable to mixed-ability classrooms",
-      "Designed for Gujarati, Hindi, and English medium schools"
+      "Connects learning to self, community, and nature",
+      "Builds strong foundations alongside empathy, curiosity, and responsibility",
+      "Works across contexts, age groups, and depths of engagement",
+      "Brings together field-tested resources from TIDE and like-minded organisations"
     ]
   },
   "promo": {
     "youtubeId": "12Kzj8bgTQA",
     "title": "Pramaan promo video",
     "playLabel": "Play the Pramaan promo video",
-    "posterTitle": "Learning by doing.",
-    "posterSub": "Reached 25,000+ learners in 120+ schools.",
+    "posterTitle": "Learning to live in harmony.",
+    "posterSub": "Resources used by 25,000+ learners in 120+ schools.",
     "playText": "Watch the video"
   },
   "gallery": {
-    "title": "Hands-on learning, caught in action",
-    "subtitle": "Photos from our past ABL sessions and of the materials in use",
+    "title": "Learning in action",
+    "subtitle": "Photos from classrooms, nature walks, community projects, and the materials in use",
     "prevLabel": "Previous photos",
     "nextLabel": "Next photos",
     "items": [

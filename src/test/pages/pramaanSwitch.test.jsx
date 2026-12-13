@@ -35,18 +35,18 @@ const renderAt = (path, routes) => render(
 )
 
 describe('/pramaan reads the Resource Centre snapshot', () => {
-  it('type pills: Pramaan names, largest first, counts from the snapshot, links to the library type filter', () => {
+  it('type cards: Pramaan names and order, counts from the snapshot, links to the library type filter', () => {
     renderAt('/pramaan', <Route path="/pramaan" element={<AblHome />} />)
     const cards = screen.getAllByRole('link').filter(a => a.getAttribute('href')?.startsWith('/pramaan/resource-centre?type='))
     expect(cards.map(a => a.getAttribute('href'))).toEqual([
       '/pramaan/resource-centre?type=worksheet',
-      '/pramaan/resource-centre?type=flashcard',
       '/pramaan/resource-centre?type=kit',
+      '/pramaan/resource-centre?type=flashcard',
       '/pramaan/resource-centre?type=puzzle',
     ])
     expect(cards[0].textContent).toMatch(/Worksheets\s*3/)
-    expect(cards[1].textContent).toMatch(/Flashcards\s*2/)
-    expect(cards[2].textContent).toMatch(/Kits\s*1/)
+    expect(cards[1].textContent).toMatch(/Kits\s*1/)
+    expect(cards[2].textContent).toMatch(/Flashcards\s*2/)
     expect(cards[3].textContent).toMatch(/Puzzle\s*1/)
   })
 })
