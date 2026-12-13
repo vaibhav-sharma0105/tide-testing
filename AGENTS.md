@@ -172,7 +172,7 @@ tide-new/
 ├── CLAUDE.md              ← project overview and quick reference
 ├── AGENTS.md              ← this document — full technical reference
 ├── CONTENT-GUIDE.md       ← non-technical guide for content editors
-├── README.md · WHATS-NEXT.md · CONTENT-MANAGEMENT-PLAN.md  ← other root docs (check each file's own status line)
+├── README.md · WHATS-NEXT.md  ← other root docs (WHATS-NEXT = open items)
 ├── vite.config.js         ← base path: '/tide-testing/' on GITHUB_ACTIONS, '/' locally; manualChunks; registers siteDataPlugin
 ├── vitest.config.js       ← jsdom, setup file, include src/test/**
 ├── playwright.config.js   ← dev-server e2e (`npm run test:e2e`): chromium, runs/reuses `npm run dev` on :5173 (`E2E_DEV_URL`), ignores e2e/site + e2e/visual
@@ -416,7 +416,7 @@ tide-new/
 │   ├── audits/2026-11-site-audit.md         ← the seven-phase audit ledger (findings, gates, owner decisions needed)
 │   ├── PRAMAAN-HARDENING-PLAN.md · OPERATIONS-*.md · PLATFORM-LIMITS.md  ← current plan, inventory, runbook, free-tier limits
 │   ├── ARCHITECTURE.html · ARCHITECTURE-DATAFLOW.html  ← interactive system diagrams (standalone)
-│   └── specs/                               ← site-restructure-plan.md, stranded-pages-review.md (historical), multilingual-i18n-spec.md (historical — framework removed), etc.
+│   └── specs/                               ← wordpress-redirect-map.md + wordpress-redirects.json (go-live forwards)
 │
 ├── .claude/skills/              ← agent skills: content-management.md, cms-integrity/, doc-sync/, sheet-integration/
 └── .github/workflows/           ← (and .github/dependabot.yml: monthly pull requests updating the SHA-pinned actions)
@@ -1547,8 +1547,6 @@ Seven workflows (§10): `deploy.yml` (lint, `content:validate`, unit tests, buil
 | `.claude/skills/sheet-integration/SKILL.md` | Invoke when connecting any new Google Sheet / Form to the site — walks through `docs/SHEET-INTEGRATION-PLAYBOOK.md` (snapshot mode, the Pramaan Library pattern) |
 | `docs/SHEET-INTEGRATION-PLAYBOOK.md` | The standard for Sheet integrations: architecture, principles, naming, build order, page design, security checklist, go-live lessons |
 | `docs/NEW-SHEET-INTEGRATION-REQUEST.md` | The owner's request template for a new integration: what to gather, the message to paste into a new conversation, and the working rules learned on the first two integrations |
-| `docs/specs/site-restructure-plan.md` | Route restructure plan (historical; the leftover routes it tracked have since been removed) |
-| `docs/specs/stranded-pages-review.md` | Historical stakeholder review of the pages that were later removed |
 | `content/shared/site.yaml` | Single source of site-wide facts (name, URL, email, lives-impacted figure, breadcrumb parents) |
 | `scripts/siteDataPlugin.js` | Vite plugin that generates JSON-LD / `<title>` / `og:site_name`, `/llms.txt`, `/robots.txt`, `/sitemap.xml` and the built CSP hash from `site.yaml` + `src/config/siteRoutes.js` |
 | `scripts/prerender.mjs` · `src/config/siteRoutes.js` | Build-time prerender of every public page; the address list it (and the sitemap) reads |

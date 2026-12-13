@@ -74,7 +74,7 @@ ever gets close: move photo history to a separate assets repository.
 | `GITHUB_TOKEN` API calls | 1,000 per hour per repository | A handful per sync |
 | Trigger events | 1,500 per 10 s per repository | Not reached |
 | Scheduled workflows | **auto-disabled after 60 days without repository activity** (public repos) | Handled by the keep-alive commit + the Apps Script daily heartbeat |
-| Artifact storage | 500 MB | Only when browser tests fail: their report and traces (deploy: kept 14 days) |
+| Artifact storage | 500 MB | Only when browser tests fail: their report and traces (kept 5 days; only the HTML report, which holds the traces — 2026-12-14) |
 | Cache storage | 10 GB per repository | npm cache + the Playwright browsers (deploy: Chromium; nightly: three browsers) |
 | A push made with `GITHUB_TOKEN` | does **not** start other workflows | That is why the sync starts the deploy explicitly |
 

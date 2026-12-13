@@ -196,6 +196,6 @@ Every tile that reacts to hover uses the homepage approach cards' hover: it tilt
 
 ## Resuming Work
 1. Read this file, then `AGENTS.md` (esp. §11 Gotchas). Before touching the Sheet / Apps Script / sync / deploy pipeline, read `docs/PRAMAAN-HARDENING-PLAN.md` §12–13 and `docs/PLATFORM-LIMITS.md`.
-2. Project history lives in git and in Claude Code's auto-memory for this repo (not checked in); `docs/specs/site-restructure-plan.md` covers the route restructure.
+2. Project history lives in git and in Claude Code's auto-memory for this repo (not checked in); the historical plans (route restructure, multilingual spec, YAML CMS plan) were removed 2026-12-14 and are in git history only.
 3. `npm run dev` to work; before pushing run `npm run lint`, `npm test`, `npm run build` (and `npm run test:e2e`, which CI skips; for prerender/CSP/base-path changes also `$env:GITHUB_ACTIONS='true'; npm run build` then `npm run test:e2e:site`).
 4. Skills: `cms-integrity` (any JSX that renders text/media), `doc-sync` (after structural changes), `sheet-integration` (new Sheet/Form).

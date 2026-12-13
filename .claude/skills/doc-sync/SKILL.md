@@ -67,13 +67,11 @@ followup task that may or may not happen.
   diagrams cover the same underlying system from two different organizing principles — a
   structural change (new pipeline, new subsystem, a node's contract/security posture changing)
   generally needs updating in **both**, not just one.
-- Specs in `docs/specs/`: `site-restructure-plan.md` (route restructure),
-  `stranded-pages-review.md` (a historical review of the since-removed pages), `multilingual-i18n-spec.md` (a historical spec for the removed
-  multilingual framework — keep its status note at the top accurate, do not revive it) and
-  `claude-design-prompt.md`.
-- Root-level historical/planning docs: `CONTENT-MANAGEMENT-PLAN.md`, `WHATS-NEXT.md`,
-  `tide-foundation-image-audit.md`. These keep their original body for history; only their top
-  STATUS banner needs to stay truthful. `WHATS-NEXT.md` is the live list of open items.
+- Specs in `docs/specs/`: `wordpress-redirect-map.md` + `wordpress-redirects.json` (the old
+  WordPress addresses to forward at go-live). The historical plans (route restructure, stranded
+  pages review, multilingual spec, the YAML CMS plan, the WordPress image audit) were removed on
+  2026-12-14; read them from git history if ever needed.
+- `WHATS-NEXT.md` (root) is the live list of open items.
 - The `llms.txt` **template** `content/shared/llms.txt` (there is no `public/llms.txt` any more;
   `scripts/siteDataPlugin.js` renders the template into `/llms.txt`). Its page list (`{{pages}}`),
   `/sitemap.xml`, `/robots.txt` and `404.html` are generated at build (from `src/config/siteRoutes.js`,
@@ -125,9 +123,9 @@ repo docs.
    | `content/shared/site.yaml`, `scripts/siteDataPlugin.js`, the `content/shared/llms.txt` template, `index.html` JSON-LD / `<title>` | `CLAUDE.md`, `AGENTS.md`, `CONTENT-GUIDE.md` (site.yaml + llms.txt sections), `content-management.md`, `cms-integrity/SKILL.md`, this file, `docs/ARCHITECTURE*.html` |
    | `scripts/validate-content.js`, `scripts/contentConsistency.js` (what it errors or warns on) | `CONTENT-GUIDE.md` ("Validating Your Changes"), `CLAUDE.md`, `AGENTS.md`, `content-management.md`, `cms-integrity/SKILL.md` |
    | `content/shared/error.yaml`, `src/components/ErrorBoundary.jsx` | `CONTENT-GUIDE.md` (shared-text table + error-screen section), `AGENTS.md`, `content-management.md` |
-   | `content/shared/footer.yaml` / `navigation.yaml` structure, `Footer.jsx` / `Header.jsx` | `CONTENT-GUIDE.md` (navigation and footer sections), `content-management.md`, `docs/specs/site-restructure-plan.md` |
+   | `content/shared/footer.yaml` / `navigation.yaml` structure, `Footer.jsx` / `Header.jsx` | `CONTENT-GUIDE.md` (navigation and footer sections), `content-management.md` |
    | A new or renamed `content/pages/*.yaml`, or any page `meta` key (e.g. `breadcrumbName`) | `CONTENT-GUIDE.md` file tables, `content-management.md` file table, `CLAUDE.md` / `AGENTS.md` page tables, `src/config/siteRoutes.js` (prerender + sitemap + llms page list), the llms template |
-   | Routes in `src/routes.js` (a route added or removed; 24 today: 18 primary, 3 redirects, 3 system; public ones also in `src/config/siteRoutes.js`), the removed-route test `src/test/routing/removedRoutes.test.jsx`, the footer link columns | `CLAUDE.md`, `AGENTS.md`, `README.md`, `CONTENT-GUIDE.md` (page file table), `content-management.md` (page YAML table and the 17 / 9 / 29 counts), `docs/specs/site-restructure-plan.md`, `docs/specs/stranded-pages-review.md` (a historical review of the pages since removed), `scripts/a11y-audit.cjs` `ROUTES`, the llms template, `WHATS-NEXT.md` |
+   | Routes in `src/routes.js` (a route added or removed; 24 today: 18 primary, 3 redirects, 3 system; public ones also in `src/config/siteRoutes.js`), the removed-route test `src/test/routing/removedRoutes.test.jsx`, the footer link columns | `CLAUDE.md`, `AGENTS.md`, `README.md`, `CONTENT-GUIDE.md` (page file table), `content-management.md` (page YAML table and the 17 / 9 / 29 counts), `scripts/a11y-audit.cjs` `ROUTES`, the llms template, `WHATS-NEXT.md` |
    | A page deleted (component + YAML + generated JSON + its images) | All of the row above, plus `WHATS-NEXT.md` (images left unused by the removal), `cms-integrity/SKILL.md` examples, and a check that `src/data/` has no stale JSON (the sync never deletes it) |
    | `src/utils/imagePlaceholder.js` (installed in `src/main.jsx`), `placeholderImage` in `site.yaml`, the `data-no-placeholder` opt-out | `CONTENT-GUIDE.md` ("If an image is missing" and the validator note), `content-management.md` (Image Paths), `cms-integrity/SKILL.md` (checklist item 3), `AGENTS.md` |
    | `eslint.config.js` (`react/jsx-no-literals`, `CMS_TEXT_SELECTORS`), `deploy.yml` / other workflows (six today) | `CLAUDE.md`, `AGENTS.md` (§10, §12), `cms-integrity/SKILL.md`, `docs/OPERATIONS-*.md`, `docs/PLATFORM-LIMITS.md`, both architecture diagrams, `WHATS-NEXT.md` (what CI runs: lint, validate, unit tests, build + prerender, `check:dist`, built-site e2e) |
