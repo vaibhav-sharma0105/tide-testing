@@ -12,12 +12,12 @@ whoWeAre:
 vision:
   title: "Our Vision"
   body: "We envision an education system that propels students to think, respect other people and their perspectives, to learn to collaborate, and to deal with the many 21st century issues."
-  policy: "National Education Policy 2020 calls for holistic education that can develop values including diversity, pluralism, equality and justice. Drawing on it we envision a pedagogical transformation relying on holistic, experiential, inquiry-based, multidisciplinary and learner-centred approaches to learning."
+  policy: "National Education Policy 2020 calls for holistic education that can develop values including diversity, pluralism, equality, and justice. Drawing on it we envision a pedagogical transformation relying on holistic, experiential, inquiry-based, multidisciplinary, and learner-centred approaches to learning."
   quote: "A sustainable change requires a deep understanding of the complex system."
   backgroundImage: "/assets/images/home/bg-aim.jpg"
 
 goals:
-  sectionTitle: "Four goals"
+  sectionTitle: "Four Goals"
   items:
     - iconKey: "Heart"
       text: "Build holistic learning — heart, head, hands, and soul"
@@ -29,7 +29,7 @@ goals:
       text: "Empower teachers to transform teaching pedagogy"
 
 principles:
-  sectionTitle: "Five guiding principles"
+  sectionTitle: "Five Guiding Principles"
   items:
     - title: "Sustainable change"
       text: "Have an exit strategy where the change lasts after we leave."

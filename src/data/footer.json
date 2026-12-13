@@ -10,22 +10,45 @@
   "logoAlt": "TIDE Foundation",
   "brandName": "TIDE",
   "brandSuffix": "Foundation",
-  "socialAriaLabel": "Visit TIDE on {platform}",
-  "social": [
+  "socialHeading": "Follow us",
+  "socialAriaLabel": "Visit {org} on {platform}",
+  "socialGroups": [
     {
-      "platform": "facebook",
-      "name": "Facebook",
-      "href": "https://facebook.com/togetherindevelopmentandeducation"
+      "label": "TIDE",
+      "org": "TIDE Foundation",
+      "links": [
+        {
+          "platform": "facebook",
+          "name": "Facebook",
+          "href": "https://facebook.com/togetherindevelopmentandeducation"
+        },
+        {
+          "platform": "instagram",
+          "name": "Instagram",
+          "href": "https://instagram.com/tide_foundation_"
+        },
+        {
+          "platform": "linkedin",
+          "name": "LinkedIn",
+          "href": "https://linkedin.com/company/13326412"
+        }
+      ]
     },
     {
-      "platform": "instagram",
-      "name": "Instagram",
-      "href": "https://instagram.com/tide_foundation_"
-    },
-    {
-      "platform": "linkedin",
-      "name": "LinkedIn",
-      "href": "https://linkedin.com/company/13326412"
+      "label": "THRIvE",
+      "org": "THRIvE Research Centre",
+      "links": [
+        {
+          "platform": "linkedin",
+          "name": "LinkedIn",
+          "href": "https://www.linkedin.com/showcase/thrive-research-centre/"
+        },
+        {
+          "platform": "instagram",
+          "name": "Instagram",
+          "href": "https://www.instagram.com/thriveresearchcentre/"
+        }
+      ]
     }
   ]
 }

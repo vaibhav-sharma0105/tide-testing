@@ -25,12 +25,11 @@ meta:
   emptyHint: "Publications appear here as soon as they are added."
 
 # Short line of figures under the title, counted from the Sheet.
+# "{n} types" and "since {year}" were taken off on 2026-12-13 (stakeholder request); to bring
+# them back add `typeSingular: "{n} type"`, `typePlural: "{n} types"` and `since: "since {year}"`.
 stats:
   publicationSingular: "{n} publication"
   publicationPlural: "{n} publications"
-  typeSingular: "{n} type"
-  typePlural: "{n} types"
-  since: "since {year}"
 
 # Which "Type of material" (exactly as written in the Sheet; case does not matter) gets the
 # large "latest" card and its "See all" button.

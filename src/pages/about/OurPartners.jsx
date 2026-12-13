@@ -111,8 +111,9 @@ export default function OurPartners() {
 
   const heroItems = total > 0 ? [
     withValue(total === 1 ? stats.partnersOne : stats.partners, 'n', <CountUpText text={String(total)} />),
-    withValue(groups.length === 1 ? stats.groupsOne : stats.groups, 'n', groups.length),
-  ] : []
+    // The types-of-partnership figure only when the YAML has its text (taken off 2026-12-13).
+    stats.groups && withValue(groups.length === 1 ? stats.groupsOne : stats.groups, 'n', groups.length),
+  ].filter(Boolean) : []
 
   return (
     <>

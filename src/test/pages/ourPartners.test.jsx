@@ -89,7 +89,8 @@ describe('OurPartners page', () => {
     const stats = data.meta.stats
     const hero = screen.getByRole('heading', { level: 1 }).parentElement
     expect(hero.textContent).toContain(stats.partners.replace('{n}', '7'))
-    expect(hero.textContent).toContain(stats.groups.replace('{n}', '3'))
+    // "{n} types of partnership" was taken off the banner (stakeholder request 2026-12-13).
+    expect(hero.textContent).not.toMatch(/types? of partnership/)
     const jump = screen.getByRole('navigation', { name: data.directory.jumpLabel })
     expect(within(jump).getAllByRole('link').map(a => [a.textContent, a.getAttribute('href')])).toEqual([
       ['Beneficiaries3', '#partners-section-0'], ['Collaborators3', '#partners-section-1'], ['Others1', '#partners-section-2'],

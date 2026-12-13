@@ -108,8 +108,9 @@ Everything *around* the publications is in YAML. The two pages look different, s
 different sections:
 
 - Both files: page title and subtitle (`meta:`, including the "No publications published yet" message
-  and the breadcrumb name), the line of figures under the title (`stats:` — "{n} publications",
-  "{n} types", "since {year}"; the numbers are counted from the Sheet), the "New" badge text (`newBadge:`),
+  and the breadcrumb name), the line of figures under the title (`stats:` — "{n} publications";
+  "{n} types" and "since {year}" can be added back but both pages dropped them, TIDE on 2026-12-13; the
+  numbers are counted from the Sheet), the "New" badge text (`newBadge:`),
   and the numbered-page buttons (`pagination:` — "Previous", "Next", "Page {n}").
 - `tide-publications.yaml` (TIDE) — the page shows the latest annual report large, then one list of every
   TIDE publication (annual reports included) with a search box and Type / Year filters:
@@ -163,7 +164,8 @@ the website within minutes. Until then, the page shows the "being updated" messa
 - Order: sections A→Z with "Others" last; inside each, Extremely high → High → Medium → Low, then A→Z by name.
   These rules and the slider speed are set in code (`src/config/partners.js`) — ask a developer to change them.
 - `about-our-partners.yaml`: page title, subtitle and breadcrumb name (`meta:`), the figures under the
-  title (`meta.stats`: "{n} partners", "{n} types of partnership" and their one-item versions), `directory:` —
+  title (`meta.stats`: "{n} partners" and its one-item version; "{n} types of partnership" (`groups` /
+  `groupsOne`) was taken off on 2026-12-13 and comes back if you add it), `directory:` —
   the label of the row of section links, the search box, the "no match" and "being updated" messages, the
   "{count} partners" line under each heading, the "1–5 of 23" position between the arrows (`slider.position`),
   the slider button labels and the phone search buttons (`searchOpen` / `searchClose`) read by screen readers — and `cta:`,
@@ -494,7 +496,7 @@ line — for example About Us → Our Publications:
 
 Change only the `label` and `desc` values. **Never change the `to:` paths** — those are URL routes that must match the app code. (The same applies to `donateHref` in `footer.yaml` and the `ctaHref` / `secondaryHref` lines in `not-found.yaml` and `ctaHref` in `coming-soon.yaml`.)
 
-The footer (`content/shared/footer.yaml`) has no link columns. It is one short row: the logo, name and tagline on the left; the email, phone number, social icons and a Donate button on the right. Change the button's wording with `donateLabel`. The email and phone come from `content/pages/contact.yaml`.
+The footer (`content/shared/footer.yaml`) has no link columns. It is one short row: the logo, name and tagline on the left; the email, phone number, social icons and a Donate button on the right. The social icons come in small labelled groups, one per organisation (`socialGroups`: "TIDE", then "THRIvE"; THRIvE added 2026-12-13) — each group has a `label` (shown), an `org` (the full name screen readers hear) and its `links`. Keep TIDE's group first: its links also tell search engines which profiles are TIDE Foundation's. Change the button's wording with `donateLabel`. The email and phone come from `content/pages/contact.yaml`.
 
 The copyright line keeps `{year}` where the year goes — leave it in, and the site always shows the current year:
 

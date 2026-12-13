@@ -48,14 +48,16 @@ const readYaml = (root, ...parts) => {
 }
 
 /**
- * Organisation facts kept in other YAML files: the social profiles (footer.yaml `social[].href`,
- * the links the footer shows) and the postal address (contact.yaml `info.address`, as one line —
+ * Organisation facts kept in other YAML files: the social profiles (footer.yaml: the links of the
+ * FIRST `socialGroups` entry, TIDE's own — later groups such as THRIvE are other profiles, not
+ * TIDE Foundation's) and the postal address (contact.yaml `info.address`, as one line —
  * its parts are not stored separately, so it stays a text address).
  */
 export function loadOrgFacts(root = process.cwd()) {
   const footer = readYaml(root, 'content', 'shared', 'footer.yaml')
   const contact = readYaml(root, 'content', 'pages', 'contact.yaml')
-  const sameAs = (footer.social || []).map((s) => s && s.href).filter((h) => typeof h === 'string' && /^https:\/\//.test(h))
+  const own = Array.isArray(footer.socialGroups) && footer.socialGroups[0] ? footer.socialGroups[0].links : []
+  const sameAs = (own || []).map((s) => s && s.href).filter((h) => typeof h === 'string' && /^https:\/\//.test(h))
   const address = contact.info && typeof contact.info.address === 'string' ? contact.info.address : undefined
   return { sameAs, address }
 }

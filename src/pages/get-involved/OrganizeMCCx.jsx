@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion, useAnimation, useInView, useReducedMotion } from 'framer-motion'
 import { Mail, ArrowUpRight, Users, Vote, Lightbulb, Globe, MessagesSquare, Leaf, Landmark } from 'lucide-react'
@@ -75,6 +75,7 @@ function PinnedPrint({ photo, spec, index, reduce }) {
 
 function WhatIs() {
   const { whatIs } = data
+  const tipId = useId()
   const reduce = useReducedMotion()
   return (
     <section className="section-padding bg-tide-bg">
@@ -106,12 +107,23 @@ function WhatIs() {
             })}
           </ul>
 
-          <p className="mb-5 max-w-prose font-body text-base font-medium leading-relaxed text-tide-text">{whatIs.body2}</p>
+          <p className="mb-5 max-w-prose font-body text-base font-medium leading-relaxed text-tide-text">
+            <BoldPart text={whatIs.body2} bold={whatIs.body2Bold} />
+          </p>
           <div className="flex flex-wrap items-center gap-3">
-            <Button href={whatIs.ctaHref} size="lg">
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              {whatIs.ctaLabel}
-            </Button>
+            <span className="relative flex">
+              <Button href={whatIs.ctaHref} size="lg" className="peer" aria-describedby={whatIs.ctaTooltip ? tipId : undefined}>
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                {whatIs.ctaLabel}
+              </Button>
+              {/* The email link's tooltip: says it opens an email app and shows the address, so a
+                  visitor without one still knows where to write (stakeholder report 2026-12-13). */}
+              {whatIs.ctaTooltip && (
+                <span id={tipId} role="tooltip" className="pointer-events-none absolute left-0 top-full z-30 mt-2 whitespace-nowrap rounded-lg bg-white px-2.5 py-1.5 font-body text-xs font-semibold text-tide-text opacity-0 shadow-float ring-1 ring-black/5 transition duration-150 peer-focus-visible:opacity-100 [@media(hover:hover)]:peer-hover:opacity-100">
+                  {whatIs.ctaTooltip.replace('{email}', () => site.email)}
+                </span>
+              )}
+            </span>
             <Button href={whatIs.learnMoreHref} external variant="secondary" size="lg" aria-label={whatIs.learnMoreAriaLabel}>
               {whatIs.learnMoreLabel}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -440,6 +452,19 @@ function PastSessions({ sessions }) {
         position={at === -1 ? null : { at: at + 1, total: ring.length }}
       />
     </section>
+  )
+}
+
+// `text` with its first `bold` phrase in bold (YAML body2 / body2Bold); a phrase not found → plain text.
+function BoldPart({ text, bold }) {
+  const at = bold ? text.indexOf(bold) : -1
+  if (at < 0) return text
+  return (
+    <>
+      {text.slice(0, at)}
+      <strong className="font-bold">{bold}</strong>
+      {text.slice(at + bold.length)}
+    </>
   )
 }
 

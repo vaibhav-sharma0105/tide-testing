@@ -7,9 +7,7 @@
     "seoDescription": "The schools, universities, NGOs, funders and volunteer partners working with TIDE Foundation.",
     "stats": {
       "partners": "{n} partners",
-      "partnersOne": "{n} partner",
-      "groups": "{n} types of partnership",
-      "groupsOne": "{n} type of partnership"
+      "partnersOne": "{n} partner"
     }
   },
   "directory": {

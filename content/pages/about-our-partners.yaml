@@ -14,8 +14,8 @@ meta:
   stats:
     partners: "{n} partners"
     partnersOne: "{n} partner"
-    groups: "{n} types of partnership"
-    groupsOne: "{n} type of partnership"
+    # "{n} types of partnership" was taken off on 2026-12-13 (stakeholder request); to bring it back
+    # add groups: "{n} types of partnership" and groupsOne: "{n} type of partnership".
 
 directory:
   # Read by screen readers for the row of section links above the partner list.

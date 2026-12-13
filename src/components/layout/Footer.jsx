@@ -49,21 +49,31 @@ export default function Footer() {
               </a>
             </div>
 
-            {/* social + donate share one row, even on phones */}
-            <div className="flex items-center justify-between gap-6 sm:justify-start">
-              <div className="-mx-2.5 flex items-center gap-1">
-                {footerData.social.map(({ href, platform, name }) => {
-                  const Icon = SOCIAL_ICONS[platform]
-                  return (
-                    <a key={platform} href={href} target="_blank" rel="noopener noreferrer"
-                      aria-label={footerData.socialAriaLabel.replace('{platform}', name)}
-                      className="hit-44 relative flex h-10 w-10 items-center justify-center rounded-full text-white/60 hover:bg-white/10 hover:text-white transition-colors"
-                    >
-                      <Icon className="h-[18px] w-[18px]" />
-                    </a>
-                  )
-                })}
-              </div>
+            {/* social (one labelled group per organisation, split by a hairline) + donate: one row
+                from sm up; on phones the groups get their own row and Donate sits under them */}
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <nav aria-label={footerData.socialHeading} className="flex items-center divide-x divide-white/15">
+                {footerData.socialGroups.map((group) => (
+                  <div key={group.label} className="flex items-center gap-1.5 px-3 first:pl-0 last:pr-0">
+                    <span className="font-body text-xs font-semibold tracking-wide text-white/70" aria-hidden="true">{group.label}</span>
+                    <ul className="flex items-center">
+                      {group.links.map(({ href, platform, name }) => {
+                        const Icon = SOCIAL_ICONS[platform]
+                        return (
+                          <li key={platform}>
+                            <a href={href} target="_blank" rel="noopener noreferrer"
+                              aria-label={footerData.socialAriaLabel.replace('{org}', group.org).replace('{platform}', name)}
+                              className="hit-44 relative flex h-10 w-10 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white transition-colors"
+                            >
+                              <Icon className="h-[18px] w-[18px]" />
+                            </a>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </nav>
 
               <Link
                 to={footerData.donateHref}

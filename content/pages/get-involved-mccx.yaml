@@ -8,9 +8,15 @@ meta:
 whatIs:
   title: "What is Model City Council?"
   body1: "Model City Council (MCC) is a public engagement event that puts young people in the role of city councillors — debating real civic issues, proposing sustainable solutions, and experiencing democratic participation first-hand."
-  body2: "Want to organise an MCC event at your school, college, or organisation? Get in touch with us to learn how."
+  # The line above the buttons (stakeholder text, 2026-12-13). `body2Bold` is shown in bold; copy it
+  # exactly from body2 (leave it out for no bold).
+  body2: "Want to organize an MCCx event at your school?"
+  body2Bold: "MCCx event"
   ctaLabel: "Get in Touch"
   ctaHref: "mailto:tidefoundation@gmail.com?subject=MCCx Organisation Enquiry"
+  # Small note shown when the button is pointed at or reached with the keyboard (the button opens the
+  # visitor's email app, which not everyone has set up). {email} = the address in site.yaml.
+  ctaTooltip: "Opens your email app · {email}"
   learnMoreLabel: "Learn more"
   learnMoreAriaLabel: "Learn more about Model City Council (PDF, opens in a new tab)"
   learnMoreHref: "https://drive.google.com/file/d/1OxwZ0-VjOCmwLYuFC3IGF0vrQAvD7X4q/view?usp=drive_link"

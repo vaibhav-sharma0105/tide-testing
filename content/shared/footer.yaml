@@ -12,17 +12,33 @@ logoHref: "/"
 logoAlt: "TIDE Foundation"
 brandName: "TIDE"
 brandSuffix: "Foundation"
-# {platform} = the social link's "name" below
-socialAriaLabel: "Visit TIDE on {platform}"
+# Social media, one small labelled group per organisation, on every page (THRIvE added 2026-12-13,
+# stakeholder request). label = the short name shown beside the icons; org = the full name screen
+# readers hear. {org} and {platform} are filled in from the group and the link.
+# Keep TIDE's own group FIRST: its links also tell search engines which profiles are TIDE Foundation's.
+socialHeading: "Follow us"
+socialAriaLabel: "Visit {org} on {platform}"
 
-social:
-  # platform picks the icon (facebook / instagram / linkedin); name is what screen readers hear
-  - platform: "facebook"
-    name: "Facebook"
-    href: "https://facebook.com/togetherindevelopmentandeducation"
-  - platform: "instagram"
-    name: "Instagram"
-    href: "https://instagram.com/tide_foundation_"
-  - platform: "linkedin"
-    name: "LinkedIn"
-    href: "https://linkedin.com/company/13326412"
+socialGroups:
+  - label: "TIDE"
+    org: "TIDE Foundation"
+    links:
+      # platform picks the icon (facebook / instagram / linkedin); name is what screen readers hear
+      - platform: "facebook"
+        name: "Facebook"
+        href: "https://facebook.com/togetherindevelopmentandeducation"
+      - platform: "instagram"
+        name: "Instagram"
+        href: "https://instagram.com/tide_foundation_"
+      - platform: "linkedin"
+        name: "LinkedIn"
+        href: "https://linkedin.com/company/13326412"
+  - label: "THRIvE"
+    org: "THRIvE Research Centre"
+    links:
+      - platform: "linkedin"
+        name: "LinkedIn"
+        href: "https://www.linkedin.com/showcase/thrive-research-centre/"
+      - platform: "instagram"
+        name: "Instagram"
+        href: "https://www.instagram.com/thriveresearchcentre/"

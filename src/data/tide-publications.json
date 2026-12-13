@@ -10,10 +10,7 @@
   },
   "stats": {
     "publicationSingular": "{n} publication",
-    "publicationPlural": "{n} publications",
-    "typeSingular": "{n} type",
-    "typePlural": "{n} types",
-    "since": "since {year}"
+    "publicationPlural": "{n} publications"
   },
   "featuredType": "Annual report",
   "featured": {

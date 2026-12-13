@@ -113,9 +113,9 @@ describe('TIDE publications (spotlight + one library)', () => {
     expect(read).toHaveAttribute('rel', 'noopener noreferrer')
     expect(within(featured).getByText('29 September 2025').tagName).toBe('TIME')
     expect(featured).not.toHaveTextContent('Source')
-    // 6 rows, 3 types (case/space variants of "Annual report" are one), earliest 2019.
+    // 6 rows; the "{n} types" and "since {year}" figures were taken off (stakeholder request 2026-12-13).
     const hero = screen.getByRole('heading', { level: 1 }).parentElement
-    expect(within(hero).getAllByRole('listitem').map(li => li.textContent)).toEqual(['6 publications', '3 types', 'since 2019'])
+    expect(within(hero).getAllByRole('listitem').map(li => li.textContent)).toEqual(['6 publications'])
     expect(screen.queryByText('Publications per year')).not.toBeInTheDocument()
   })
 

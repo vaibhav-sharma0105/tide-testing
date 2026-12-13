@@ -69,6 +69,8 @@ describe('JSON-LD generated from site.yaml', () => {
     const facts = loadOrgFacts(ROOT)
     expect(facts.sameAs.length).toBeGreaterThan(0)
     expect(facts.sameAs.every((u) => u.startsWith('https://'))).toBe(true)
+    // Only TIDE's own profiles (the first footer group), never the THRIvE ones
+    expect(facts.sameAs.some((u) => /thrive/i.test(u))).toBe(false)
     expect(typeof facts.address).toBe('string')
     const [withFacts] = buildJsonLd(site, facts)
     expect(withFacts.sameAs).toEqual(facts.sameAs)
