@@ -29,7 +29,7 @@
     "content:sync-mcc-sessions": "node scripts/sync-mcc-sessions.js"
   },
   "dependencies": {
-    "framer-motion": "^12.38.0",
+    "framer-motion": "^12.43.0",
     "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -38,12 +38,12 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@eslint/js": "^9.39.4",
+    "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.66.0",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
@@ -55,10 +55,10 @@
     "globals": "^17.15.0",
     "js-yaml": "^5.6.0",
     "jsdom": "^31.3.0",
-    "postcss": "^8.5.8",
-    "sharp": "^0.35.5",
+    "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.19",
-    "vite": "^8.0.1",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
 }
