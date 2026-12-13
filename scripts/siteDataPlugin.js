@@ -11,7 +11,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import yaml from 'js-yaml'
+import { load as loadYaml } from 'js-yaml'
 import { PRIMARY_ROUTES, RESOURCE_ROUTE, resourcePath } from '../src/config/siteRoutes.js'
 
 export const SITE_YAML = path.join('content', 'shared', 'site.yaml')
@@ -19,7 +19,7 @@ export const LLMS_TEMPLATE = path.join('content', 'shared', 'llms.txt')
 export const JSONLD_MARKER = '<!-- site-jsonld -->'
 
 export function loadSite(root = process.cwd()) {
-  const site = yaml.load(fs.readFileSync(path.join(root, SITE_YAML), 'utf8'))
+  const site = loadYaml(fs.readFileSync(path.join(root, SITE_YAML), 'utf8'))
   for (const key of ['name', 'url', 'logo', 'email', 'livesImpacted', 'gradeRange', 'foundingYear', 'description']) {
     if (!site || typeof site[key] !== 'string' || !site[key]) {
       throw new Error(`${SITE_YAML}: missing required key "${key}"`)
@@ -41,7 +41,7 @@ function joinUrl(url, p) {
 
 const readYaml = (root, ...parts) => {
   try {
-    return yaml.load(fs.readFileSync(path.join(root, ...parts), 'utf8')) || {}
+    return loadYaml(fs.readFileSync(path.join(root, ...parts), 'utf8')) || {}
   } catch {
     return {}
   }

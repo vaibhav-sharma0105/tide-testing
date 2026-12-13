@@ -1,6 +1,6 @@
 import fs from 'fs'
 import path from 'path'
-import yaml from 'js-yaml'
+import { load as loadYaml } from 'js-yaml'
 
 const CONTENT_DIR = path.resolve('content')
 const PAGES_DIRS  = [path.join(CONTENT_DIR, 'pages'), path.join(CONTENT_DIR, 'shared')]
@@ -9,7 +9,7 @@ const DATA_DIR    = path.resolve('src/data')
 fs.mkdirSync(DATA_DIR, { recursive: true })
 
 // Site-wide values that page text may reference as {token} (source: content/shared/site.yaml).
-const SITE = yaml.load(fs.readFileSync(path.join(CONTENT_DIR, 'shared', 'site.yaml'), 'utf8'))
+const SITE = loadYaml(fs.readFileSync(path.join(CONTENT_DIR, 'shared', 'site.yaml'), 'utf8'))
 const TOKENS = { gradeRange: SITE.gradeRange }
 
 let count = 0
@@ -38,7 +38,7 @@ function processPageDir(dir) {
     if (entry.isDirectory()) {
       processPageDir(fullPath)
     } else if (/\.ya?ml$/.test(entry.name)) {
-      const parsed  = fillTokens(stripAssetSlashes(yaml.load(fs.readFileSync(fullPath, 'utf8'))))
+      const parsed  = fillTokens(stripAssetSlashes(loadYaml(fs.readFileSync(fullPath, 'utf8'))))
       const outName = entry.name.replace(/\.ya?ml$/, '.json')
       const outPath = path.join(DATA_DIR, outName)
       fs.writeFileSync(outPath, JSON.stringify(parsed, null, 2), 'utf8')

@@ -117,6 +117,8 @@ describe('neededWidth: pixels a photo element needs (2 × what it fills)', () =>
     e.style.objectFit = fit || ''
     e.getClientRects = () => (w || h ? [{}] : [])
     e.getBoundingClientRect = () => ({ width: w, height: h })
+    // In the page, like a real photo: an element outside the document has no computed style (jsdom 31+, as browsers).
+    document.body.append(e)
     return e
   }
   const landscape = { w: 1600, h: 900 }

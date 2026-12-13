@@ -1436,7 +1436,7 @@ Exit animations on conditionally-rendered elements only fire when the child has 
 ### Unit / component tests (Vitest)
 
 ```bash
-npm test               # vitest run — 46 files, 532 tests (jsdom, src/test/**)
+npm test               # vitest run — 54 files, 647 tests (jsdom, src/test/**)
 npx vitest run --config vitest.config.js --coverage   # coverage (@vitest/coverage-v8, dev dependency); report in coverage/
 npm run test:watch     # watch mode
 npm run test:ui        # Vitest UI

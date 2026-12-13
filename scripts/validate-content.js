@@ -4,7 +4,7 @@
 
 import fs from 'fs'
 import path from 'path'
-import yaml from 'js-yaml'
+import { load as loadYaml } from 'js-yaml'
 import { checkConsistency } from './contentConsistency.js'
 
 const CONTENT_DIR = path.resolve('content')
@@ -69,7 +69,7 @@ function processDir(dir) {
       const relPath = path.relative('.', fullPath)
       let parsed
       try {
-        parsed = yaml.load(fs.readFileSync(fullPath, 'utf8'))
+        parsed = loadYaml(fs.readFileSync(fullPath, 'utf8'))
       } catch (e) {
         error(relPath, `YAML parse error: ${e.message}`)
         continue
@@ -295,7 +295,7 @@ checkMccSessionsSnapshot()
 function checkContributeForm() {
   const file = path.join('content', 'pages', 'abl-contribute.yaml')
   let doc
-  try { doc = yaml.load(fs.readFileSync(file, 'utf8')) } catch { return } // syntax errors are reported above
+  try { doc = loadYaml(fs.readFileSync(file, 'utf8')) } catch { return } // syntax errors are reported above
   const url = doc?.formUrl
   if (url === undefined || url === null || url === '') { warn(file, 'formUrl is empty — the Contribute button shows as "coming soon"'); return }
   let u

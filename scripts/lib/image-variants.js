@@ -22,7 +22,7 @@
 import fs from 'fs'
 import path from 'path'
 import crypto from 'crypto'
-import yaml from 'js-yaml'
+import { load as loadYaml } from 'js-yaml'
 
 export const SYNC_FOLDERS = [
   'assets/images/pramaan-library/',
@@ -65,7 +65,7 @@ export function collectYamlImages(dirs) {
     if (!fs.existsSync(dir)) continue
     for (const f of fs.readdirSync(dir)) {
       if (!/\.ya?ml$/i.test(f)) continue
-      try { walk(yaml.load(fs.readFileSync(path.join(dir, f), 'utf8'))) } catch { /* content:validate reports bad YAML */ }
+      try { walk(loadYaml(fs.readFileSync(path.join(dir, f), 'utf8'))) } catch { /* content:validate reports bad YAML */ }
     }
   }
   return [...found].sort()

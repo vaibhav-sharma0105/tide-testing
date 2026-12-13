@@ -9,12 +9,12 @@
 //     never the step that processes Form uploads).
 import fs from 'node:fs'
 import path from 'node:path'
-import yaml from 'js-yaml'
+import { load as loadYaml } from 'js-yaml'
 import { describe, it, expect } from 'vitest'
 
 const DIR = path.resolve('.github/workflows')
 const files = fs.readdirSync(DIR).filter((f) => /\.ya?ml$/.test(f))
-const load = (f) => ({ file: f, text: fs.readFileSync(path.join(DIR, f), 'utf8'), wf: yaml.load(fs.readFileSync(path.join(DIR, f), 'utf8')) })
+const load = (f) => ({ file: f, text: fs.readFileSync(path.join(DIR, f), 'utf8'), wf: loadYaml(fs.readFileSync(path.join(DIR, f), 'utf8')) })
 const workflows = files.map(load)
 
 // Contexts whose values are trusted inside a run: script (set by GitHub or by the repo's own owner).
