@@ -6,10 +6,58 @@ import { TypeIcon } from '../abl/typeIcons'
 import PickerField from '../listing/PickerField'
 import { focusRing } from '../../utils/focusRing'
 import { libraryTypeColors, libraryTypeKey } from '../../config/library'
+import { TYPE_PILLS_VISIBLE } from '../../config/abl'
 import { orderFilterOptions, OWNER_PINNED } from '../../utils/libraryFilters'
 import data from '../../data/pramaan-library.json'
 
 const f = data.filters
+
+// Type of material: one wrap of compact pills, each in its type's own colour (no colour dot; owner
+// decision 2026-12-13), largest types first. The TYPE_PILLS_VISIBLE largest show,
+// plus any chosen one; the rest open in place behind "+ n more".
+function TypePills({ types, selected, onChange }) {
+  const [showAll, setShowAll] = useState(false)
+  const sorted = [...types].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+  const shown = showAll ? sorted : sorted.filter((o, i) => i < TYPE_PILLS_VISIBLE || selected.includes(o.value))
+  const hidden = sorted.length - shown.length
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {shown.map(o => {
+        const colors = libraryTypeColors(o.label)
+        const active = selected.includes(o.value)
+        return (
+          <button
+            key={o.value}
+            type="button"
+            onClick={() => onChange(active ? selected.filter(t => t !== o.value) : [...selected, o.value])}
+            aria-pressed={active}
+            style={colors.style}
+            className={`inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full border px-3 py-1.5 text-left font-body text-[13px] font-semibold transition-all duration-200 ${focusRing('focus-visible:rounded-full')} ${
+              active ? colors.selectedTile : `${colors.badge} hover:-translate-y-0.5 hover:shadow-card`
+            }`}
+          >
+            {active
+              ? <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              : <TypeIcon type={libraryTypeKey(o.label) ?? o.label} className="h-3.5 w-3.5 shrink-0" />}
+            <span className="min-w-0 break-words leading-tight">{o.label}</span>
+            <span className={`text-xs font-medium tabular-nums ${active ? 'text-white' : 'opacity-80'}`}>{o.count}</span>
+          </button>
+        )
+      })}
+      {(hidden > 0 || showAll) && (
+        <button
+          type="button"
+          onClick={() => setShowAll(v => !v)}
+          aria-expanded={showAll}
+          className={`inline-flex min-h-11 items-center gap-1 rounded-full border border-dashed border-tide-border bg-white px-3 py-1.5 font-body text-[13px] font-semibold text-primary-dark transition-colors hover:border-primary/40 hover:bg-primary-faint ${focusRing('focus-visible:rounded-full')}`}
+        >
+          {showAll ? f.fewerTypes : f.moreTypesTemplate.replace('{count}', () => hidden)}
+          <ChevronDown className={`h-3.5 w-3.5 transition-transform ${showAll ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
+      )}
+    </div>
+  )
+}
 
 function FilterSection({ title, children, open, onToggle, labelId }) {
   if (labelId) {
@@ -111,36 +159,7 @@ export default function LibraryFilters({ options, filters, onChange, onClear, ac
               <span className="flex-1 text-left">{f.allTypes}</span>
               <span className={`text-xs font-medium tabular-nums ${filters.types.length === 0 ? 'text-white' : 'text-tide-muted'}`}>{options.totals.type}</span>
             </button>
-            <div className="grid grid-cols-2 gap-2">
-              {options.types.map(o => {
-                const colors = libraryTypeColors(o.label)
-                const active = filters.types.includes(o.value)
-                return (
-                  <button
-                    key={o.value}
-                    type="button"
-                    onClick={() => set({ types: active ? filters.types.filter(t => t !== o.value) : [...filters.types, o.value] })}
-                    aria-pressed={active}
-                    className={`relative flex flex-col items-start gap-2 rounded-2xl border p-3 text-left font-body transition-all duration-200 ${focusRing('focus-visible:rounded-2xl')} ${
-                      active ? `${colors.selectedTile} -translate-y-0.5` : `${colors.tint} hover:-translate-y-0.5 hover:shadow-card`
-                    }`}
-                  >
-                    <span className={`flex h-8 w-8 items-center justify-center rounded-xl ${active ? 'bg-white/20' : 'bg-white/80'}`}>
-                      <TypeIcon type={libraryTypeKey(o.label)} className="h-4 w-4" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold leading-tight break-words">{o.label}</span>
-                      <span className={`block text-xs font-medium tabular-nums ${active ? 'text-white' : ''}`}>{o.count}</span>
-                    </span>
-                    {active && (
-                      <span className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-white/25" aria-hidden="true">
-                        <Check className="h-3 w-3" />
-                      </span>
-                    )}
-                  </button>
-                )
-              })}
-            </div>
+            <TypePills types={options.types} selected={filters.types} onChange={types => set({ types })} />
           </div>
         </FilterSection>
       )}

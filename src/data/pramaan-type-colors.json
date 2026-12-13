@@ -1,0 +1,23 @@
+{
+  "_note": "Written by the Resource Centre sync (scripts/sync-pramaan-library.js): the colour of each resource type it has seen, beyond the four fixed ones. Only grows; never edit by hand. Rule: src/utils/typeTones.js.",
+  "types": [
+    {
+      "key": "assessment",
+      "name": "Assessment",
+      "hue": 107,
+      "added": "2026-12-13"
+    },
+    {
+      "key": "book",
+      "name": "Book",
+      "hue": 349,
+      "added": "2026-12-13"
+    },
+    {
+      "key": "lesson plan",
+      "name": "Lesson plans",
+      "hue": 216,
+      "added": "2026-12-13"
+    }
+  ]
+}

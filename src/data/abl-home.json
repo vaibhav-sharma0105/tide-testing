@@ -103,6 +103,7 @@
   "resourceTypes": {
     "title": "Explore Resource Types",
     "resourcesCount": "resources",
+    "resourcesCountOne": "resource",
     "labels": {
       "Worksheet": {
         "label": "Worksheet",

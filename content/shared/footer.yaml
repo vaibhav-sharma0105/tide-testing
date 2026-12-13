@@ -3,7 +3,9 @@ tagline: "Improving access to holistic education since 2014."
 # {year} is replaced with the current year in the visitor's browser, so it never goes stale
 rights: "© {year} TIDE Foundation. All rights reserved."
 madeWithLove: "Made with love for education in India"
-# Footer Donate button (the email and phone beside it come from contact.yaml)
+# Layout (2026-12-13): two slim rows. 1: logo, name + tagline · the social groups · Donate.
+# 2: the copyright line, email + phone (from contact.yaml) · madeWithLove.
+# Footer Donate button
 donateLabel: "Donate"
 donateHref: "/get-involved/donate"
 donateMobileLabel: "Donate to TIDE"
@@ -12,9 +14,10 @@ logoHref: "/"
 logoAlt: "TIDE Foundation"
 brandName: "TIDE"
 brandSuffix: "Foundation"
-# Social media, one small labelled group per organisation, on every page (THRIvE added 2026-12-13,
-# stakeholder request). label = the short name shown beside the icons; org = the full name screen
-# readers hear. {org} and {platform} are filled in from the group and the link.
+# Social media, one capsule per organisation, on every page (THRIvE added 2026-12-13, stakeholder
+# request). label = the short name shown in the capsule before its icons; org = the full name
+# screen readers hear with each link. socialHeading is read by screen readers only.
+# {org} and {platform} are filled in from the group and the link.
 # Keep TIDE's own group FIRST: its links also tell search engines which profiles are TIDE Foundation's.
 socialHeading: "Follow us"
 socialAriaLabel: "Visit {org} on {platform}"

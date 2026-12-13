@@ -28,6 +28,7 @@ import {
   loadLocalEnv, createRedactor, createFetchJson, readJson, createReport, fetchExport, notePatExpiry,
   refuseUnlessAllowed, fetchPhotos, deletePhotos, writeResults, runSync,
 } from './lib/sync-runner.js'
+import { registerTypes } from '../src/utils/typeTones.js'
 
 // Local runs: read the two values from .env.development if they aren't in the environment.
 loadLocalEnv('PRAMAAN_LIBRARY_')
@@ -43,6 +44,9 @@ const SLOW_EXPORT_MS = 120_000
 
 const SNAPSHOT_PATH = path.resolve('src/data/sheets/pramaan-library.json')
 const MANIFEST_PATH = path.resolve('src/data/pramaan-library-photos.json')
+// Colour of every resource type beyond the four fixed ones, given the first time a type is seen
+// and never changed after (src/utils/typeTones.js). Committed with the snapshot.
+const TYPE_COLORS_PATH = path.resolve('src/data/pramaan-type-colors.json')
 const ASSETS_DIR = path.resolve('public/assets/images/pramaan-library')
 const ASSETS_URL = 'assets/images/pramaan-library'
 const THUMB_WIDTH = 480
@@ -124,9 +128,15 @@ async function main() {
   })
   const deletedChanged = await deletePhotos({ ids: plan.toDelete, manifest: localManifest, assetsDir: ASSETS_DIR, isSafeId })
 
+  const { register, added } = registerTypes(
+    await readJson(TYPE_COLORS_PATH, { types: [] }), snapshot.resources.map(r => r.type), new Date().toISOString().slice(0, 10),
+  )
+  if (added.length) report.notes.push(`New resource type(s) given their own colour: ${added.map(t => `"${t.name}"`).join(', ')}.`)
+
   await writeResults({
     snapshotPath: SNAPSHOT_PATH, snapshotText: serializeSnapshot(snapshot), manifestPath: MANIFEST_PATH,
     manifest: localManifest, manifestChanged: fetchedChanged || deletedChanged, report,
+    extraFiles: [{ path: TYPE_COLORS_PATH, text: JSON.stringify(register, null, 2) + '\n' }],
   })
 }
 

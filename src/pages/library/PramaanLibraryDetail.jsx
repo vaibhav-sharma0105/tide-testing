@@ -168,7 +168,7 @@ export default function PramaanLibraryDetail() {
   const purchaseUrl = safeHttpUrl(resource.purchaseUrl)
 
   return (
-    <>
+    <div className="contents" style={accent.style}>
       <SeoHead
         title={fill(d.titleTemplate, { name: resource.name })}
         description={resource.description || data.meta.seoDescription}
@@ -319,6 +319,6 @@ export default function PramaanLibraryDetail() {
 
       <ImageLightbox id={lightboxOpen ? resource.id : null} src={photoFull} alt={resource.name} onClose={() => setLightboxOpen(false)} />
       <VideoLightbox src={videoOpen ? embedUrl : null} title={d.explanationVideo} onClose={() => setVideoOpen(false)} translucent />
-    </>
+    </div>
   )
 }

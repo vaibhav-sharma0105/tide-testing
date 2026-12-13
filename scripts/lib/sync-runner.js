@@ -208,9 +208,10 @@ export async function deletePhotos({ ids, manifest, assetsDir, isSafeId }) {
 
 /**
  * Writes the snapshot only when its text changed, and the manifest (keys sorted) when
- * `manifestChanged`; then logs, writes the success report and the outputs.
+ * `manifestChanged`, and each of `extraFiles` ({ path, text }) whose text changed; then logs,
+ * writes the success report and the outputs.
  */
-export async function writeResults({ snapshotPath, snapshotText, manifestPath, manifest, manifestChanged, report }) {
+export async function writeResults({ snapshotPath, snapshotText, manifestPath, manifest, manifestChanged, report, extraFiles = [] }) {
   const prevText = await fs.readFile(snapshotPath, 'utf8').catch(() => null)
   const snapshotChanged = snapshotText !== prevText
   if (snapshotChanged) {
@@ -222,8 +223,15 @@ export async function writeResults({ snapshotPath, snapshotText, manifestPath, m
     await fs.writeFile(manifestPath, JSON.stringify(sorted, null, 2) + '\n', 'utf8')
   }
 
-  const changed = snapshotChanged || manifestChanged
-  console.log(changed ? `Updated: ${[snapshotChanged && 'data', manifestChanged && 'photos'].filter(Boolean).join(' + ')}` : 'No changes.')
+  let extraChanged = false
+  for (const file of extraFiles) {
+    if (file.text === await fs.readFile(file.path, 'utf8').catch(() => null)) continue
+    await fs.writeFile(file.path, file.text, 'utf8')
+    extraChanged = true
+  }
+
+  const changed = snapshotChanged || manifestChanged || extraChanged
+  console.log(changed ? `Updated: ${[snapshotChanged && 'data', manifestChanged && 'photos', extraChanged && 'other files'].filter(Boolean).join(' + ')}` : 'No changes.')
   await report.write(changed ? '✅ Published changes' : '✅ No changes')
   await setOutputs({ changed, refused: false, problems: report.problems.length })
 }

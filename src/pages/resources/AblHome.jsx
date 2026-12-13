@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, BookOpen, Brain, Eye, GraduationCap, Languages, Library, School, Shapes, Users } from 'lucide-react'
+import { ArrowRight, BookOpen, Brain, Eye, GraduationCap, Languages, Library, School, Shapes, Users } from 'lucide-react'
 import SeoHead from '../../components/ui/SeoHead'
 import PageHero from '../../components/ui/PageHero'
 import AblNavBar from '../../components/abl/AblNavBar'
@@ -9,7 +9,6 @@ import PhotoStrip from '../../components/abl/PhotoStrip'
 import CountUpText from '../../components/ui/CountUpText'
 import Button from '../../components/ui/Button'
 import Highlight from '../../components/ui/Highlight'
-import ResourceTypeBadge from '../../components/abl/ResourceTypeBadge'
 import { TypeIcon } from '../../components/abl/typeIcons'
 import { getTabStyle, getTypeColors, TAB_STYLE_MAP } from '../../config/abl'
 import { libraryTypeKey } from '../../config/library'
@@ -18,9 +17,6 @@ import snapshot from '../../data/sheets/pramaan-library.json'
 import ablData from '../../data/abl-home.json'
 import site from '../../data/site.json'
 import { fadeUp } from '../../utils/motionPresets'
-import TiltGlare from '../../components/ui/TiltGlare'
-import { tiltProps } from '../../utils/tilt'
-const TILT = tiltProps()
 
 // Icons cannot live in YAML: one per "Why ABL works" point (in order) and one per resource type.
 const WHY_ICONS = [Eye, Brain, Users, Languages]
@@ -191,36 +187,33 @@ export default function AblHome() {
             <h2 className="font-display text-3xl font-semibold leading-tight text-tide-text text-balance md:text-4xl lg:text-5xl">{ablData.resourceTypes.title}</h2>
           </motion.div>
 
+          {/* One centred wrap of pills, each in its type's own colour (owner decision 2026-12-13),
+              largest first; a pill fills with its colour on hover. */}
           {TYPES.length > 0 && (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {TYPES.map(({ tab, value, label, count }, i) => {
-                const style = getTabStyle(tab)
+            <motion.ul {...fadeUp()} className="flex flex-wrap justify-center gap-2.5 md:gap-3">
+              {[...TYPES].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)).map(({ tab, value, label, count }) => {
                 const colors = getTypeColors(tab)
                 return (
-                  <motion.div key={value} {...fadeUp(i * 0.08)}>
+                  <li key={value} className="max-w-full">
                     <Link
                       to={`/pramaan/resource-centre?type=${encodeURIComponent(value)}`}
-                      {...TILT}
-                      className={`tilt-3d tilt-lift group relative block h-full rounded-3xl border border-tide-border bg-tide-bg p-6 shadow-card hover:shadow-card-hover ${colors.cardHover}`}
+                      style={colors.style}
+                      className={`group inline-flex min-h-12 max-w-full items-center gap-2 rounded-full border py-2 pl-2 pr-4 font-body text-[15px] font-semibold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card ${colors.badge} ${colors.tileHover}`}
                     >
-                      <TiltGlare />
-                      <ArrowUpRight className={`absolute right-5 top-5 h-5 w-5 ${colors.eyebrow} opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100`} aria-hidden="true" />
-                      <span className={`mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border shadow-sm transition-all duration-300 group-hover:-rotate-3 group-hover:scale-110 ${colors.badge} ${colors.tileHover}`}>
-                        <TypeIcon type={tab} className="h-6 w-6" />
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/80 transition-colors group-hover:bg-white/20">
+                        <TypeIcon type={tab} className="h-4 w-4" />
                       </span>
-                      <ResourceTypeBadge type={tab} />
-                      <div className={`mt-3 font-display text-xl font-semibold text-tide-text transition-colors ${colors.titleHover}`}>
-                        {TAB_STYLE_MAP[tab] ? style.pluralLabel : label}
-                      </div>
-                      <div className="mt-1 font-body text-sm text-tide-muted">
-                        <span className="font-semibold text-tide-text">{count}</span> {ablData.resourceTypes.resourcesCount}
-                      </div>
+                      <span className="min-w-0 break-words leading-tight">{TAB_STYLE_MAP[tab] ? getTabStyle(tab).pluralLabel : label}</span>
+                      <span className="text-sm font-medium tabular-nums opacity-80">
+                        {count}<span className="sr-only"> {count === 1 ? (ablData.resourceTypes.resourcesCountOne ?? ablData.resourceTypes.resourcesCount) : ablData.resourceTypes.resourcesCount}</span>
+                      </span>
                     </Link>
-                  </motion.div>
+                  </li>
                 )
               })}
-            </div>
+            </motion.ul>
           )}
+
         </div>
       </section>
     </>

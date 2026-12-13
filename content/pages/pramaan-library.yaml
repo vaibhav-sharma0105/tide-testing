@@ -41,6 +41,10 @@ filters:
   allSubjects: "All subjects"
   typeTitle: "Type of material"
   allTypes: "All types"
+  # The type filter is a set of pills: the 8 largest first, the rest behind this button
+  # ({count} = how many are hidden).
+  moreTypesTemplate: "+{count} more"
+  fewerTypes: "Show fewer"
   gradesTitle: "Grades"
   allGrades: "All grades"
   gradeTemplate: "Grade {n}"

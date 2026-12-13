@@ -29,6 +29,7 @@ export default function LibraryCard({ resource }) {
       to={`/pramaan/resource-centre/${encodeURIComponent(resource.id)}`}
       aria-label={data.card.viewTemplate.replace('{name}', () => resource.name)}
       {...TILT}
+      style={colors.style}
       className="tilt-3d tilt-lift group/card relative w-full bg-white rounded-3xl border border-tide-border shadow-card hover:shadow-card-hover overflow-hidden flex flex-col"
     >
       <TiltGlare />
@@ -57,7 +58,7 @@ export default function LibraryCard({ resource }) {
         {resource.subject && (
           <p className={`text-[11px] font-body font-bold uppercase tracking-widest ${colors.eyebrow}`}>{resource.subject}</p>
         )}
-        <h2 className={`font-display text-base font-semibold text-tide-text leading-snug line-clamp-2 transition-colors ${colors.titleHover.replace('group-hover:', 'group-hover/card:')}`}>
+        <h2 className={`font-display text-base font-semibold text-tide-text leading-snug line-clamp-2 transition-colors ${colors.cardTitleHover}`}>
           <LangText text={resource.name} />
         </h2>
         {resource.description && (

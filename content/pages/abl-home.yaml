@@ -85,9 +85,11 @@ gallery:
 resourceTypes:
   title: "Explore Resource Types"
   resourcesCount: "resources"
+  # The same, for a type with exactly one resource
+  resourcesCountOne: "resource"
   # Display names per resource type. Keys are the Google Sheet tab names;
   # _default is used for any tab not listed. label = singular (badges),
-  # pluralLabel = type cards and the Resource Centre filter list.
+  # pluralLabel = the type pills on this page.
   # (Badge colours live in src/config/abl.js, not here.)
   labels:
     Worksheet:

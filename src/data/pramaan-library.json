@@ -30,6 +30,8 @@
     "allSubjects": "All subjects",
     "typeTitle": "Type of material",
     "allTypes": "All types",
+    "moreTypesTemplate": "+{count} more",
+    "fewerTypes": "Show fewer",
     "gradesTitle": "Grades",
     "allGrades": "All grades",
     "gradeTemplate": "Grade {n}",
