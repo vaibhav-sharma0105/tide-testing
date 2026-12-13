@@ -405,6 +405,28 @@ main[tabindex="-1"]:focus, h1[tabindex="-1"]:focus {
   .partner-3d-ground { display: none; }
 }
 
+/* THRIvE About statement (THRIvE.jsx AboutStatement): a highlighted phrase is inked as the pen
+   underlines it — left half brand blue (primary.dark), right half the statement's own colour
+   (tide.text, the class AboutStatement is given). The gradient is twice the phrase's width and
+   clipped to the letters; moving it from 100% to 0% moves the colour edge left to right. Its line
+   pieces share one background (slice), so the edge runs line after line. JS times the move to the
+   strokes; .pen-ink-done is the end state (also reduced motion). */
+.pen-ink {
+  background-image: linear-gradient(to right, theme('colors.primary.dark') 50%, theme('colors.tide.text') 50%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+.pen-ink.pen-ink-done { background-position: 0 0; }
+@media (forced-colors: active) {
+  .pen-ink { color: CanvasText; background: none; }
+}
+
 /* THRIvE About glows (THRIvE.jsx AboutBackdrop): a very fine, faint grain that dithers the pale
    blurred glows so they fade smoothly instead of showing bands ("rings") on 8-bit screens. Tiny
    SVG noise, tiled; at 6% it is not seen as texture. Decorative, no motion. */

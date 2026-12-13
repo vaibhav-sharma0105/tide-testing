@@ -151,14 +151,54 @@ function AboutStatement({ body, highlight, className }) {
   }, [key])
 
   const strokes = penStrokes(lines, seeds)
+  const show = drawn || reduce
+
+  // The ink follows the pen (owner request 2026-12-12): each phrase starts in the statement's own
+  // colour and turns brand blue exactly where its stroke has been drawn. `.pen-ink` (index.css) is a
+  // two-colour gradient clipped to the text; its edge is moved with keyframes timed to the strokes
+  // (same start, length and easing per line, holding still while the pen lifts). The phrase's line
+  // pieces share one background (box-decoration-break: slice), so the edge runs line after line.
+  // Once inked it stays inked (a later re-measure just shows the end state); reduced motion: at once.
+  const inked = useRef(false)
+  useEffect(() => {
+    const box = boxRef.current
+    if (!box || !show) return undefined
+    const els = Array.from(box.querySelectorAll('[data-pen]'))
+    if (reduce || inked.current || typeof els[0]?.animate !== 'function') {
+      els.forEach((el) => el.classList.add('pen-ink-done'))
+      return undefined
+    }
+    const anims = els.map((el, phrase) => {
+      const own = strokes.filter((s) => s.l.phrase === phrase)
+      if (!own.length) { el.classList.add('pen-ink-done'); return null }
+      const total = own.reduce((n, s) => n + s.l.w, 0)
+      const t0 = own[0].delay
+      const span = own.at(-1).delay + own.at(-1).dur - t0
+      const pos = (x) => `${(100 * (1 - Math.min(1, x / total))).toFixed(3)}% 0`
+      const ease = `cubic-bezier(${PEN.ease.join(',')})`
+      const frames = [{ offset: 0, backgroundPosition: pos(0), easing: ease }]
+      let done = 0
+      own.forEach((s) => {
+        frames.push({ offset: (s.delay - t0) / span, backgroundPosition: pos(done), easing: ease })
+        done += s.l.w
+        frames.push({ offset: (s.delay + s.dur - t0) / span, backgroundPosition: pos(done), easing: 'linear' })
+      })
+      const a = el.animate(frames, { duration: span * 1000, delay: t0 * 1000, fill: 'both' })
+      a.onfinish = () => { el.classList.add('pen-ink-done'); inked.current = true }
+      return a
+    })
+    return () => anims.forEach((a) => a?.cancel())
+    // strokes is rebuilt each render from `lines`; re-run only when the lines or `show` change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lines, show, reduce])
+
   return (
     <p ref={boxRef} className={`relative ${className}`}>
       {parts.map((p, i) => (p.mark
-        ? <span key={i} data-pen="" className="text-primary-dark">{p.text}</span>
+        ? <span key={i} data-pen="" className="pen-ink">{p.text}</span>
         : <span key={i}>{p.text}</span>))}
       {strokes.map(({ l, d, dur, delay }, i) => {
         const clip = `${id}-pen-${i}`
-        const show = drawn || reduce
         return (
           <svg
             key={i}
