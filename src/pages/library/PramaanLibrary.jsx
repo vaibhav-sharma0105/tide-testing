@@ -199,7 +199,7 @@ export default function PramaanLibrary() {
                   )}
                 </div>
 
-                <FilterChips chips={chips.map(c => ({ key: c.key, label: c.label, onRemove: () => change(c.next) }))} removeTemplate={data.filters.removeTemplate} />
+                <FilterChips chips={chips} onRemove={c => change(c.next)} removeTemplate={data.filters.removeTemplate} />
 
                 <div ref={gridRef}>
                   {pageItems.length === 0 ? (

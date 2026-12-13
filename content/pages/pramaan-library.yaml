@@ -63,7 +63,6 @@ grid:
   noResultsHint: "Try adjusting or clearing your filters"
 
 card:
-  viewTemplate: "View {name}"
   videoAvailable: "Video available"
   imageAltFallback: "Resource"
   ownedBy: "Owned by"
@@ -88,7 +87,6 @@ detail:
   openVideo: "Watch video"
   openFile: "Open the file"
   additionalInfo: "More links and information"
-  viewFullImageLabel: "View full image"
   viewLarger: "Tap to view larger"
   videoLogo: "assets/images/shared/tide-logo.png"
   coverageTitle: "Curricular alignment (NCERT chapters)"
@@ -97,6 +95,9 @@ detail:
   # chapter matches. Its tile shows this mark and cannot be opened.
   noChapterMark: "–"
   noChapterLabelTemplate: "{grade}: no textbook chapter linked"
+  # A grade tile's name for screen readers: it starts with what the tile shows ({count} and {short},
+  # e.g. "2 G1"), so voice-control users can say it (WCAG 2.5.3); then the full grade.
+  gradeTileLabelTemplate: "{count} {short}: {grade}, chapters linked: {count}"
   noChapterLegend: "{mark} = for this grade, not linked to a textbook chapter"
   # Purchase panel under the photo, for a resource with a purchase link in the Sheet.
   # {site} is the website's name, read from the link (e.g. "example.com").
@@ -114,6 +115,5 @@ pagination:
   showing: "Showing"
   of: "of"
   resources: "resources"
-  previousLabel: "Previous"
-  previousShort: "Prev"
+  previous: "Previous"
   next: "Next"

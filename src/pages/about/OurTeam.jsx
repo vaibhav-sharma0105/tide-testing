@@ -5,11 +5,11 @@ import PageHero from '../../components/ui/PageHero'
 import SectionHeader from '../../components/ui/SectionHeader'
 import data from '../../data/about-our-team.json'
 import site from '../../data/site.json'
-import common from '../../data/common.json'
 import Button from '../../components/ui/Button'
 import TiltGlare from '../../components/ui/TiltGlare'
 import { tiltProps } from '../../utils/tilt'
 import PhotoImg from '../../components/ui/Photo'
+import LinkedInName from '../../components/ui/LinkedInName'
 const TILT = tiltProps(8, 8)
 
 const getInitials = name => name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
@@ -24,30 +24,16 @@ const FRAME_TONES = [
   'bg-primary-light rotate-2',
 ]
 
-/* Wrapper: a LinkedIn link when the person has one, otherwise a plain block. */
-function Tile({ name, linkedin, delay = 0, className = '', children }) {
+/* Wrapper: the tile. With a LinkedIn address the name inside is the link (LinkedInName), stretched
+   over the whole tile. */
+function Tile({ delay = 0, className = '', children }) {
   const motionProps = {
     initial: { opacity: 0, y: 24 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, margin: '-40px' },
     transition: { duration: 0.55, delay, ease: EASE },
   }
-  if (!linkedin) {
-    return <motion.div {...motionProps} {...TILT} className={className}>{children}</motion.div>
-  }
-  return (
-    <motion.a
-      {...motionProps}
-      {...TILT}
-      href={linkedin}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={common.viewLinkedIn.replace('{name}', name)}
-      className={className}
-    >
-      {children}
-    </motion.a>
-  )
+  return <motion.div {...motionProps} {...TILT} className={className}>{children}</motion.div>
 }
 
 /* Small "opens LinkedIn" badge. Always visible on touch; on hover-capable
@@ -56,7 +42,7 @@ function LinkBadge({ className = '' }) {
   return (
     <span
       aria-hidden="true"
-      className={`absolute z-10 flex items-center justify-center rounded-full bg-primary-dark text-white shadow-float transition duration-300 [@media(hover:hover)]:scale-75 [@media(hover:hover)]:opacity-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 ${className}`}
+      className={`absolute z-10 flex items-center justify-center rounded-full bg-primary-dark text-white shadow-float transition duration-300 [@media(hover:hover)]:scale-75 [@media(hover:hover)]:opacity-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:scale-100 group-focus-within:opacity-100 ${className}`}
     >
       <ArrowUpRight size={18} strokeWidth={2.25} />
     </span>
@@ -89,8 +75,6 @@ function Photo({ photo, name, className, initialsClass = 'text-4xl' }) {
 function PersonCard({ name, role, bio, photo, suffix, linkedin, index }) {
   return (
     <Tile
-      name={name}
-      linkedin={linkedin}
       delay={(index % 3) * 0.08}
       className="group relative block rounded-3xl even:mt-8 md:even:mt-0 md:[&:nth-child(3n+2)]:mt-12"
     >
@@ -108,7 +92,7 @@ function PersonCard({ name, role, bio, photo, suffix, linkedin, index }) {
         {linkedin && <LinkBadge className="bottom-3 right-3 h-9 w-9" />}
       </div>
       <div className="px-1 pt-5">
-        <h3 className="font-display text-xl font-semibold leading-snug text-tide-text">{name}</h3>
+        <h3 className="font-display text-xl font-semibold leading-snug text-tide-text"><LinkedInName name={name} linkedin={linkedin} /></h3>
         {suffix && <p className="mt-0.5 font-body text-xs font-medium text-tide-muted">{suffix}</p>}
         <p className="mt-1 font-body text-sm font-bold text-primary-dark">{role}</p>
         {bio && <p className="mt-2 font-body text-sm leading-relaxed text-tide-muted">{bio}</p>}
@@ -122,8 +106,6 @@ function PersonCard({ name, role, bio, photo, suffix, linkedin, index }) {
 function AdvisorCard({ name, role, photo, linkedin, index }) {
   return (
     <Tile
-      name={name}
-      linkedin={linkedin}
       delay={(index % 3) * 0.08}
       className="group relative block text-center"
     >
@@ -140,7 +122,7 @@ function AdvisorCard({ name, role, photo, linkedin, index }) {
         />
         {linkedin && <LinkBadge className="bottom-1 right-1 h-9 w-9" />}
       </div>
-      <h3 className="mt-6 font-display text-lg font-semibold leading-snug text-white md:text-xl">{name}</h3>
+      <h3 className="mt-6 font-display text-lg font-semibold leading-snug text-white md:text-xl"><LinkedInName name={name} linkedin={linkedin} /></h3>
       <p className="mx-auto mt-1.5 max-w-[16rem] font-body text-sm leading-snug text-white/75">{role}</p>
     </Tile>
   )

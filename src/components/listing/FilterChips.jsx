@@ -1,8 +1,9 @@
 import { X } from 'lucide-react'
 
-// The active filters as removable chips above the results. chips: [{ key, label, onRemove }];
-// removeTemplate ("Remove filter: {name}") comes from the caller's YAML.
-export default function FilterChips({ chips, removeTemplate }) {
+// The active filters as removable chips above the results. chips: [{ key, label, … }];
+// onRemove(chip) is called with the clicked chip; removeTemplate ("Remove filter: {name}") comes
+// from the caller's YAML.
+export default function FilterChips({ chips, onRemove, removeTemplate }) {
   if (!chips.length) return null
   return (
     <ul className="mb-5 flex flex-wrap items-center gap-2">
@@ -10,7 +11,7 @@ export default function FilterChips({ chips, removeTemplate }) {
         <li key={c.key} className="min-w-0 max-w-full">
           <button
             type="button"
-            onClick={c.onRemove}
+            onClick={() => onRemove(c)}
             aria-label={removeTemplate.replace('{name}', () => c.label)}
             className="group inline-flex max-w-full items-center gap-1.5 rounded-full border border-primary/25 bg-primary-light py-1 pl-3 pr-2 font-body text-xs font-semibold text-primary-dark transition-all duration-200 hover:shadow-sm"
           >

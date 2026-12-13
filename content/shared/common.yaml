@@ -1,3 +1,4 @@
 # Short UI phrases reused identically on several pages (step labels, link labels).
 step: "Step"
-viewLinkedIn: "View {name} on LinkedIn (opens in a new tab)"
+# Read after a person's name on a portrait card that links to LinkedIn (screen readers only).
+linkedInSuffix: ", view on LinkedIn (opens in a new tab)"

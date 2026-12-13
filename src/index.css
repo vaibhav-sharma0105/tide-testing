@@ -110,6 +110,26 @@
   border-radius: 4px;
 }
 
+/* Card links ("stretched link"): only the card's name or title is the link, so its accessible name
+   is what the card shows (WCAG 2.5.3 Label in Name); this layer spreads its click area over the
+   whole card, which needs `relative`. The focus ring is drawn around the card, not the name. */
+.stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: 1.5rem;
+}
+.stretched-link:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.stretched-link:focus-visible::after {
+  outline: 2px solid theme('colors.primary.DEFAULT');
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
 /* WCAG 2.5.5 (AAA): a 44 x 44 px pointer target around a smaller control, without changing how it
    looks. Use on a positioned control (relative/absolute) whose parent doesn't clip, and only where
    there is room around it, so the enlarged areas of neighbours never overlap. */

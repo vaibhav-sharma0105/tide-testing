@@ -1,4 +1,4 @@
 {
   "step": "Step",
-  "viewLinkedIn": "View {name} on LinkedIn (opens in a new tab)"
+  "linkedInSuffix": ", view on LinkedIn (opens in a new tab)"
 }

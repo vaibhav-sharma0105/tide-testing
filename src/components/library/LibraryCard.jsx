@@ -25,9 +25,9 @@ export default function LibraryCard({ resource }) {
   const shown = grades.slice(0, 3)
   const buyable = Boolean(safeHttpUrl(resource.purchaseUrl))
   return (
-    <Link
-      to={`/pramaan/resource-centre/${encodeURIComponent(resource.id)}`}
-      aria-label={data.card.viewTemplate.replace('{name}', () => resource.name)}
+    // Only the name is the link (its accessible name is what the card shows, WCAG 2.5.3);
+    // `.stretched-link` spreads its click area over the whole card.
+    <div
       {...TILT}
       style={colors.style}
       className="tilt-3d tilt-lift group/card relative w-full bg-white rounded-3xl border border-tide-border shadow-card hover:shadow-card-hover overflow-hidden flex flex-col"
@@ -47,6 +47,7 @@ export default function LibraryCard({ resource }) {
         {resource.videoUrl && (
           <div
             className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-navy/60 ring-1 ring-white/30 backdrop-blur-sm flex items-center justify-center pointer-events-none"
+            role="img"
             aria-label={data.card.videoAvailable}
           >
             <Play className="w-3 h-3 text-white fill-white translate-x-px" />
@@ -59,7 +60,9 @@ export default function LibraryCard({ resource }) {
           <p className={`text-[11px] font-body font-bold uppercase tracking-widest ${colors.eyebrow}`}>{resource.subject}</p>
         )}
         <h2 className={`font-display text-base font-semibold text-tide-text leading-snug line-clamp-2 transition-colors ${colors.cardTitleHover}`}>
-          <LangText text={resource.name} />
+          <Link to={`/pramaan/resource-centre/${encodeURIComponent(resource.id)}`} className="stretched-link">
+            <LangText text={resource.name} />
+          </Link>
         </h2>
         {resource.description && (
           <p className="text-sm font-body text-tide-muted leading-relaxed line-clamp-3">{resource.description}</p>
@@ -96,6 +99,6 @@ export default function LibraryCard({ resource }) {
           </div>
         )}
       </div>
-    </Link>
+    </div>
   )
 }

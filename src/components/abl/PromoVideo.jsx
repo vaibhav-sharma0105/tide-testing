@@ -26,7 +26,7 @@ export default function PromoVideo() {
       >
         <span className="absolute left-1/2 -top-2 z-10 h-4 w-4 -translate-x-1/2 rounded-full bg-primary shadow-[0_2px_3px_rgba(0,0,0,0.35)]" aria-hidden="true" />
         <div className="relative aspect-video overflow-hidden rounded-sm bg-navy">
-          <button type="button" onClick={() => setOpen(true)} aria-label={promo.playLabel} aria-haspopup="dialog" className="group absolute inset-0 block w-full cursor-pointer overflow-hidden text-left">
+          <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="group absolute inset-0 block w-full cursor-pointer overflow-hidden text-left">
             <span className="absolute inset-0 bg-gradient-to-br from-navy via-[#12304f] to-primary-dark" aria-hidden="true" />
             {/* navy council circles, the site's motif, large and quiet behind the play button */}
             <svg viewBox="0 0 400 225" fill="none" className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

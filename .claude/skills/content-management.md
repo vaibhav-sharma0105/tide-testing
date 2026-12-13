@@ -113,7 +113,7 @@ The former "stranded" pages (Our Results, the six `projects-*` pages, Work With 
 |---|---|---|
 | `navigation.yaml` | `navigation.json` | `layout/Header.jsx`, `layout/Layout.jsx` (also skip-link, aria labels, Donate CTA labels) |
 | `footer.yaml` | `footer.json` | `layout/Footer.jsx` (plus `contact.json` for email/phone). No link columns. One compact row: logo, name + tagline byline left; email, phone, social icons and Donate button (`donateLabel`, `donateHref`) right. `rights` has a `{year}` token filled in at render |
-| `common.yaml` | `common.json` | Reused micro-copy: keys `step`, `viewLinkedIn` (OrganizeMCCx; OurTeam and THRIvE via `ArchPortrait`) |
+| `common.yaml` | `common.json` | Reused micro-copy: keys `step` (OrganizeMCCx), `linkedInSuffix` (screen-reader text after a name linked to LinkedIn: OurTeam and THRIvE via `LinkedInName`) |
 | `ui.yaml` | `ui.json` | `ui/Lightbox.jsx` (`lightbox.*` aria-labels; `goTo` has an `{n}` token); `abl/ImageLightbox.jsx`, `abl/VideoLightbox.jsx` (`mediaLightbox.*`) |
 | `loader.yaml` | `loader.json` | `ui/CreativeLoader.jsx` (rotating `messages`) |
 | `not-found.yaml` | `not-found.json` | `NotFound.jsx` (`/404` and unmatched URLs) |

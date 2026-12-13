@@ -79,16 +79,16 @@ export default function PickerField({ labelId, options, value, onSelect, allLabe
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={`${id}-list`}
-          aria-labelledby={`${labelId} ${id}-value`}
+          aria-labelledby={`${labelId} ${id}-value${fieldCount !== null ? ` ${id}-count` : ''}`}
           onClick={() => (open ? onOpenChange(false) : openList())}
           onKeyDown={onTriggerKeyDown}
           className={`flex w-full min-h-11 items-center gap-2 rounded-2xl border px-3.5 text-sm font-body transition-colors duration-150 ${focusRing('focus-visible:rounded-2xl')} ${chosen ? 'pr-[4.5rem]' : 'pr-10'} ${
             chosen ? 'border-primary/30 bg-primary-faint font-semibold text-primary-dark' : 'border-tide-border bg-white text-tide-text hover:border-primary/40 hover:bg-tide-subtle'
           } ${open ? 'rounded-b-none focus-visible:rounded-b-none border-b-transparent' : ''}`}
         >
-          <span id={`${id}-value`} className="flex-1 min-w-0 truncate text-left">{fieldLabel}</span>
+          <span id={`${id}-value`} className="flex-1 min-w-0 truncate text-left">{fieldLabel}</span>{' '}
           {fieldCount !== null && (
-            <span aria-hidden="true" className={`min-w-[2.5rem] flex-shrink-0 rounded-full px-2 py-0.5 text-center text-xs font-semibold tabular-nums ${chosen ? 'bg-white text-primary-dark ring-1 ring-primary/20' : 'bg-tide-subtle text-tide-text/80'}`}>
+            <span id={`${id}-count`} className={`min-w-[2.5rem] flex-shrink-0 rounded-full px-2 py-0.5 text-center text-xs font-semibold tabular-nums ${chosen ? 'bg-white text-primary-dark ring-1 ring-primary/20' : 'bg-tide-subtle text-tide-text/80'}`}>
               {fieldCount}
             </span>
           )}

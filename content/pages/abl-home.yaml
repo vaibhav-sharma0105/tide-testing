@@ -57,7 +57,6 @@ about:
 promo:
   youtubeId: "12Kzj8bgTQA"
   title: "Pramaan promo video"
-  playLabel: "Play the Pramaan promo video"
   # Text on the drawn poster. Every claim here comes from the page's own text (the reach figures);
   # keep it true if the figures change.
   posterTitle: "Learning to live in harmony."

@@ -16,7 +16,11 @@ import zlib from 'node:zlib'
 
 // Measured 2026-11-24 (P6, base-path build): first-load JS 163.9 kB gz (the entry chunk + the chunks
 // index.html preloads), largest chunk vendor-react 55.2 kB gz. Budgets leave ~10 % headroom.
-export const BUDGET = { firstLoadGzKb: 180, largestChunkGzKb: 61 }
+// 2026-12-14: React 19.2.4 → 19.3.1 made react-dom's production client 15.5 kB gz larger
+// (93.3 → 108.8 kB, measured on the npm packages); vendor-react went to 63.5 kB gz, first-load
+// to 178.5 kB. The chunk budget was raised 61 → 66 on purpose; the first-load budget (what a
+// visitor downloads) stays 180 — winning headroom back is part of the performance task.
+export const BUDGET = { firstLoadGzKb: 180, largestChunkGzKb: 66 }
 
 const DIST = path.resolve(process.argv[2] || 'dist')
 const isFile = (f) => { try { return fs.statSync(f).isFile() } catch { return false } }

@@ -5,6 +5,7 @@ import { test, expect, go } from './fixtures.js'
 import thriveText from '../../src/data/thrive-publications.json' with { type: 'json' }
 import contribute from '../../src/data/abl-contribute.json' with { type: 'json' }
 import publications from '../../src/data/sheets/publications.json' with { type: 'json' }
+import ablHome from '../../src/data/abl-home.json' with { type: 'json' }
 
 test('photo lightbox: the full photo loads under the base path; Escape closes and focus returns', async ({ page }) => {
   await go(page, '/pramaan')
@@ -24,7 +25,8 @@ test('photo lightbox: the full photo loads under the base path; Escape closes an
 
 test('promo video lightbox: the player frame points at the video host and the CSP allows it', async ({ page }) => {
   await go(page, '/pramaan')
-  await page.locator('main button[aria-haspopup="dialog"][aria-label]').first().click()
+  // The poster button is named by its visible text (title, line, "Watch the video"), not an aria-label.
+  await page.locator('main button[aria-haspopup="dialog"]', { hasText: ablHome.promo.playText }).click()
   const frame = page.getByRole('dialog').locator('iframe')
   await expect(frame).toHaveAttribute('src', /^https:\/\/(www\.youtube(-nocookie)?\.com\/embed\/|drive\.google\.com\/file\/d\/[^/]+\/preview)/)
   // The fixture fails the test on any CSP violation (frame-src).

@@ -454,7 +454,7 @@ function AreaNav({ items, label, heading }) {
               <li key={area.title}>
                 <a
                   href={`#${AREA_ID(i)}`}
-                  aria-label={area.title}
+                  aria-label={`${pad(i)} ${area.title}`}
                   title={area.title}
                   aria-current={active === i ? 'true' : undefined}
                   className={`hit-44 relative flex h-9 w-9 items-center justify-center rounded-full border font-body text-xs font-semibold transition-colors ${active === i ? 'border-primary bg-primary-dark text-white' : 'border-tide-border bg-white text-primary-dark hover:border-primary'}`}

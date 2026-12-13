@@ -47,7 +47,6 @@
     "noResultsHint": "Try adjusting or clearing your filters"
   },
   "card": {
-    "viewTemplate": "View {name}",
     "videoAvailable": "Video available",
     "imageAltFallback": "Resource",
     "ownedBy": "Owned by",
@@ -71,13 +70,13 @@
     "openVideo": "Watch video",
     "openFile": "Open the file",
     "additionalInfo": "More links and information",
-    "viewFullImageLabel": "View full image",
     "viewLarger": "Tap to view larger",
     "videoLogo": "assets/images/shared/tide-logo.png",
     "coverageTitle": "Curricular alignment (NCERT chapters)",
     "coverageHint": "Tap a grade to see its chapters.",
     "noChapterMark": "–",
     "noChapterLabelTemplate": "{grade}: no textbook chapter linked",
+    "gradeTileLabelTemplate": "{count} {short}: {grade}, chapters linked: {count}",
     "noChapterLegend": "{mark} = for this grade, not linked to a textbook chapter",
     "buyTitle": "Want the physical materials?",
     "buyButtonTemplate": "Buy on {site}",
@@ -92,8 +91,7 @@
     "showing": "Showing",
     "of": "of",
     "resources": "resources",
-    "previousLabel": "Previous",
-    "previousShort": "Prev",
+    "previous": "Previous",
     "next": "Next"
   }
 }

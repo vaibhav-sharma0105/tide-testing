@@ -174,16 +174,16 @@ export function FilterMenu({
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-labelledby={`${id}-label ${id}-value`}
+        aria-labelledby={`${id}-label ${id}-value${several ? '' : ` ${id}-count`}`}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={onTriggerKeyDown}
         className={`flex w-full min-h-11 items-center gap-2 rounded-full border bg-white py-2 pl-4 pr-3 text-left font-body text-sm shadow-sm transition-colors hover:border-primary/40 ${FOCUS_PILL} ${
           open ? 'border-primary ring-2 ring-primary/20' : hasValue ? 'border-primary/40' : 'border-tide-border'
         } ${hasValue ? 'text-primary-dark' : 'text-tide-text'}`}
       >
-        <span id={`${id}-value`} className={`min-w-0 flex-1 truncate ${hasValue ? 'font-semibold' : ''}`}>{buttonLabel}</span>
+        <span id={`${id}-value`} className={`min-w-0 flex-1 truncate ${hasValue ? 'font-semibold' : ''}`}>{buttonLabel}</span>{' '}
         {!several && (
-          <span aria-hidden="true" className={`min-w-[2.5rem] flex-shrink-0 rounded-full px-2 py-0.5 text-center text-xs font-semibold tabular-nums ${hasValue ? 'bg-primary-faint text-primary-dark' : 'bg-tide-subtle text-tide-text/80'}`}>
+          <span id={`${id}-count`} className={`min-w-[2.5rem] flex-shrink-0 rounded-full px-2 py-0.5 text-center text-xs font-semibold tabular-nums ${hasValue ? 'bg-primary-faint text-primary-dark' : 'bg-tide-subtle text-tide-text/80'}`}>
             {selected.count}
           </span>
         )}

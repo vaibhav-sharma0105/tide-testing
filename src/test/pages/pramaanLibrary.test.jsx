@@ -90,8 +90,10 @@ describe('Pramaan Library pages', () => {
 
   it('marks a resource that can be bought on another website, in words', () => {
     renderAt('/pramaan/resource-centre')
-    expect(screen.getByRole('link', { name: /Test kit/ }).textContent).toContain('Buy online')
-    expect(screen.getByRole('link', { name: /Test worksheet/ }).textContent).not.toContain('Buy online')
+    // Only the title is the link (stretched over the card); the marker is elsewhere on the card.
+    const card = name => screen.getByRole('link', { name }).closest('[class~="group/card"]')
+    expect(card(/Test kit/).textContent).toContain('Buy online')
+    expect(card(/Test worksheet/).textContent).not.toContain('Buy online')
   })
 
   it('ownership picker: keyboard choose, then clear with ×', () => {
@@ -144,7 +146,7 @@ describe('Pramaan Library pages', () => {
     expect(screen.getByText('Owner A')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Play explanation video/ })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'https://example.org/more' })).toHaveAttribute('rel', 'noopener noreferrer')
-    fireEvent.click(screen.getByRole('button', { name: 'Grade 1: 2' }))
+    fireEvent.click(screen.getByRole('button', { name: '2 G1: Grade 1, chapters linked: 2' }))
     expect(screen.getByText(/ch 2, ch 5/)).toBeInTheDocument()
     // Only the resource's own grades get a tile.
     for (const g of ['Foundational', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5']) expect(screen.queryByRole('button', { name: new RegExp(`^${g}`) })).not.toBeInTheDocument()
@@ -153,8 +155,8 @@ describe('Pramaan Library pages', () => {
 
   it('detail: a "No chapter" grade has a tile that opens nothing; the purchase link names the external site', () => {
     renderAt('/pramaan/resource-centre/K1')
-    expect(screen.getByRole('button', { name: 'Grade 3: 1' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /^Grade 8/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '1 G3: Grade 3, chapters linked: 1' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Grade 8/ })).not.toBeInTheDocument()
     expect(screen.getByRole('group', { name: 'Grade 8: no textbook chapter linked' })).toBeInTheDocument()
     const buy = screen.getByRole('link', { name: 'Buy on shop.example.org (external website, opens in a new tab)' })
     expect(buy).toHaveAttribute('href', 'https://www.shop.example.org/kit')

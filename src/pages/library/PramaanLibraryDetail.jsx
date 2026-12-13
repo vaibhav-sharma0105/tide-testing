@@ -70,7 +70,7 @@ function Coverage({ grades, chapters, accent }) {
               key={grade}
               type="button"
               aria-pressed={isActive}
-              aria-label={`${gradeLabel(grade)}: ${list.length}`}
+              aria-label={fill(d.gradeTileLabelTemplate, { count: list.length, short: shortGrade(grade), grade: gradeLabel(grade) })}
               onClick={() => setOpen(isActive ? null : grade)}
               className="flex min-w-11 flex-col items-center gap-1.5 cursor-pointer"
             >
@@ -79,7 +79,7 @@ function Coverage({ grades, chapters, accent }) {
               }`}
               >
                 {list.length}
-              </span>
+              </span>{' '}
               <span className="text-xs font-body text-tide-muted">{shortGrade(grade)}</span>
             </button>
           )
@@ -203,7 +203,7 @@ export default function PramaanLibraryDetail() {
                   <div className="relative aspect-[3/4] rounded-sm overflow-hidden">
                     <DriveImage src={photoFull} alt={resource.name} lang={textLang(resource.name)} />
                     {photoFull && (
-                      <button type="button" onClick={() => setLightboxOpen(true)} className="group/img absolute inset-0 w-full h-full cursor-zoom-in" aria-label={d.viewFullImageLabel}>
+                      <button type="button" onClick={() => setLightboxOpen(true)} className="group/img absolute inset-0 w-full h-full cursor-zoom-in">
                         <span className="absolute inset-0 bg-black/0 group-hover/img:bg-black/15 transition-colors duration-300" />
                         <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-navy/60 ring-1 ring-white/25 backdrop-blur-sm text-white text-xs font-body font-medium">
                           <Expand className="w-3.5 h-3.5" /> {d.viewLarger}

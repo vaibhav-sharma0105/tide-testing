@@ -46,12 +46,12 @@ export default function Pagination({ total, page, perPage = LIBRARY_PAGE_SIZE, o
           to={page > 1 ? page - 1 : null}
           onActivate={() => page > 1 && onChange(page - 1)}
           aria-disabled={page === 1 || undefined}
-          aria-label={labels.previousLabel}
+          aria-label={labels.previous}
           className={`sm:hit-44 relative flex items-center gap-1 px-2 sm:px-4 py-2 rounded-full text-sm font-body font-medium transition-colors ${
             page === 1 ? 'text-tide-border cursor-not-allowed' : 'text-tide-muted hover:bg-white hover:text-primary-dark hover:shadow-sm'
           }`}
         >
-          <ChevronLeft className="w-4 h-4" aria-hidden="true" /> <span className="hidden sm:inline">{labels.previousShort}</span>
+          <ChevronLeft className="w-4 h-4" aria-hidden="true" /> <span className="hidden sm:inline">{labels.previous}</span>
         </Control>
 
         {pages.map((p, i) =>
