@@ -50,11 +50,13 @@ export default function Footer() {
             </div>
 
             {/* social (one labelled group per organisation, split by a hairline) + donate: one row
-                from sm up; on phones the groups get their own row and Donate sits under them */}
+                from sm up; on phones the groups get their own row and Donate sits under them. Below sm the
+                icons and gaps are a little tighter so both groups fit a 320 px screen (WCAG 1.4.10); the
+                hit-44 area keeps each icon easy to tap */}
             <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
               <nav aria-label={footerData.socialHeading} className="flex items-center divide-x divide-white/15">
                 {footerData.socialGroups.map((group) => (
-                  <div key={group.label} className="flex items-center gap-1.5 px-3 first:pl-0 last:pr-0">
+                  <div key={group.label} className="flex items-center gap-1 px-2 first:pl-0 last:pr-0 sm:gap-1.5 sm:px-3">
                     <span className="font-body text-xs font-semibold tracking-wide text-white/70" aria-hidden="true">{group.label}</span>
                     <ul className="flex items-center">
                       {group.links.map(({ href, platform, name }) => {
@@ -63,7 +65,7 @@ export default function Footer() {
                           <li key={platform}>
                             <a href={href} target="_blank" rel="noopener noreferrer"
                               aria-label={footerData.socialAriaLabel.replace('{org}', group.org).replace('{platform}', name)}
-                              className="hit-44 relative flex h-10 w-10 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white transition-colors"
+                              className="hit-44 relative flex h-9 w-9 items-center justify-center rounded-full text-white/70 sm:h-10 sm:w-10 hover:bg-white/10 hover:text-white transition-colors"
                             >
                               <Icon className="h-[18px] w-[18px]" />
                             </a>

@@ -119,7 +119,7 @@ function WhatIs() {
               {/* The email link's tooltip: says it opens an email app and shows the address, so a
                   visitor without one still knows where to write (stakeholder report 2026-12-13). */}
               {whatIs.ctaTooltip && (
-                <span id={tipId} role="tooltip" className="pointer-events-none absolute left-0 top-full z-30 mt-2 whitespace-nowrap rounded-lg bg-white px-2.5 py-1.5 font-body text-xs font-semibold text-tide-text opacity-0 shadow-float ring-1 ring-black/5 transition duration-150 peer-focus-visible:opacity-100 [@media(hover:hover)]:peer-hover:opacity-100">
+                <span id={tipId} role="tooltip" className="pointer-events-none absolute left-0 top-full z-30 mt-2 w-max max-w-[16rem] rounded-lg bg-white px-2.5 py-1.5 font-body text-xs font-semibold text-tide-text opacity-0 shadow-float ring-1 ring-black/5 transition duration-150 peer-focus-visible:opacity-100 [@media(hover:hover)]:peer-hover:opacity-100">
                   {whatIs.ctaTooltip.replace('{email}', () => site.email)}
                 </span>
               )}
