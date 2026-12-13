@@ -490,7 +490,7 @@ The global `:focus-visible` rule in `src/index.css` draws a 2px outline in the b
 | `shadow-card` | Default card elevation |
 | `shadow-card-hover` | Card on hover |
 | `shadow-nav` | Fixed header when scrolled |
-| `section-padding` | `py-20 md:py-28 px-4 md:px-8 lg:px-16` (defined in `index.css`; `section-tight` is the smaller `py-14 md:py-20` variant) |
+| `section-padding` | `py-20 md:py-28 px-4 md:px-8 lg:px-16` (defined in `index.css`) |
 
 Max content widths: `max-w-5xl` for text-heavy pages, `max-w-7xl` for grid pages.
 
