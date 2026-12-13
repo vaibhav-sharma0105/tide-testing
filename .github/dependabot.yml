@@ -25,6 +25,22 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
+    # Major versions we stay off on purpose (owner decision 2026-12-14); minor, patch and security
+    # updates of these packages still come. Remove a line to be offered that major again.
+    #  - tailwindcss 4: needs Safari 16.4+ / Chrome 111+ / Firefox 128+ (official upgrade guide)
+    #    and rewrites the styling; v3.4 is what the guide recommends for older browsers.
+    #  - framer-motion 13+: v14 adds 12.5 kB gz to the first load (over the 180 kB budget).
+    #  - eslint / @eslint/js 10: eslint-plugin-react (runs the jsx-no-literals CMS guard) supports
+    #    ESLint <= 9 only, so npm ci refuses v10.
+    ignore:
+      - dependency-name: tailwindcss
+        update-types: ["version-update:semver-major"]
+      - dependency-name: framer-motion
+        update-types: ["version-update:semver-major"]
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
     groups:
       production:
         dependency-type: production
