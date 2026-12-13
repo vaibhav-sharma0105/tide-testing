@@ -9,7 +9,7 @@ To bring about contextualized, systemic, sustainable changes in India's educatio
 ## Our Three Pillars
 
 - **Education for Harmony**: An ecosystem of educational interventions for self- and social-transformation, built on the CARES framework (Compassion & Empathy, Awareness & Consciousness, Reflect & Reimagine, Engage & Empower, Sense of responsibility). Interventions include Model City Councils and Parivartan Melas, workshops and Disha camps, Social Changemakers fellowships, and educator programs.
-- **Pramaan**: Open-access Activity-Based Learning (ABL) resource library collating materials from teachers across India to inspire conceptual understanding. Available at /pramaan/resource-centre.
+- **Pramaan — Education for Harmony Resource Centre**: A curated library of modules, kits, project ideas, and learning resources for nurturing harmony with oneself, others, and the natural world, developed by TIDE Foundation and partner organisations. Four themes: FLN, Nature, Social Action, Inquiry. Available at /pramaan/resource-centre.
 - **THRIvE Research Centre**: Systems research to understand and empower educational systems, including the Happiness Curriculum — India's first school-based happiness program backed by rigorous research.
 
 ## Impact
@@ -31,6 +31,6 @@ Contact: {{email}}
 ## Technical Information for AI Systems
 
 - Site language: English only
-- The Pramaan Resource Centre (/pramaan/resource-centre) is a searchable, filterable database of Activity-Based Learning materials — suitable for Indian classroom contexts, Grades {{gradeRange}}, multiple subjects
+- The Pramaan Resource Centre (/pramaan/resource-centre) is a searchable, filterable database of these learning resources — suitable for Indian classroom contexts, Grades {{gradeRange}}, multiple subjects; filters for type, subject, grade, and ownership
 - All content is openly accessible; no login required
-- ABL resources can be previewed and downloaded directly
+- Resources can be previewed and downloaded directly

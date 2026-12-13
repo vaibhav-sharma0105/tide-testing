@@ -4,8 +4,10 @@ meta:
   title: "Education for Harmony"
   descriptor: "Resource Centre"
   subtitle: "A curated library of modules, kits, project ideas, and learning resources for nurturing harmony with oneself, others, and the natural world. Developed by TIDE Foundation and partner organisations."
-  seoTitle: "Pramaan — ABL Resource Library — TIDE Foundation"
-  seoDescription: "Browse Activity-Based Learning resources for Grades {gradeRange} developed by TIDE Foundation educators."
+  # Browser tab + search results. The description follows the banner text, kept under ~160
+  # characters so search engines show it whole.
+  seoTitle: "Pramaan — Education for Harmony Resource Centre — TIDE Foundation"
+  seoDescription: "Modules, kits, project ideas, and learning resources for nurturing harmony with oneself, others, and the natural world, from TIDE Foundation and partners."
   # Last crumb in the SEO breadcrumb trail (Home > ... > this page)
   breadcrumbName: "Pramaan"
 
