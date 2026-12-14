@@ -63,9 +63,13 @@ export default function PartnerIndexBar({ groups, activeKey, onJump, headingId, 
     const el = listRef.current
     const tab = el?.querySelector('[aria-current="location"]')
     if (!el || !tab) return
-    const left = tab.offsetLeft - el.offsetLeft
+    // The <ul> is `relative` (it holds the SlidingUnderline), so it is the tab's offsetParent:
+    // offsetLeft is already measured from the row's own start, whatever the row has scrolled.
+    const left = tab.offsetLeft
     if (left < el.scrollLeft || left + tab.offsetWidth > el.scrollLeft + el.clientWidth) {
-      el.scrollTo({ left: Math.max(0, left - 24), behavior: 'smooth' })
+      // 24 px of the previous tab stays visible, less when the tab is nearly as wide as the row.
+      const lead = Math.min(24, Math.max(0, el.clientWidth - tab.offsetWidth))
+      el.scrollTo({ left: Math.max(0, left - lead), behavior: 'smooth' })
     }
   }, [activeKey])
 

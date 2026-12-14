@@ -40,7 +40,7 @@ function TypePills({ types, selected, onChange }) {
               ? <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               : <TypeIcon type={libraryTypeKey(o.label) ?? o.label} className="h-3.5 w-3.5 shrink-0" />}
             <span className="min-w-0 break-words leading-tight">{o.label}</span>
-            <span className={`text-xs font-medium tabular-nums ${active ? 'text-white' : 'opacity-80'}`}>{o.count}</span>
+            <span className={`text-xs font-medium tabular-nums ${active ? 'text-white' : ''}`}>{o.count}</span>
           </button>
         )
       })}

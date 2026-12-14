@@ -581,7 +581,7 @@ export default function THRIvE() {
           third centred, instead of one long column. */}
       <section className="relative overflow-hidden bg-tide-bg px-4 py-12 md:px-8 md:py-14 lg:px-16">
         <div className={`${blob} -left-24 top-10 h-96 w-96 bg-accent/10`} aria-hidden="true" />
-        <div className={`${blob} -right-24 bottom-0 h-96 w-96 bg-primary-light`} aria-hidden="true" />
+        <div className={`${blob} -right-24 bottom-0 h-96 w-96 bg-primary-light/50`} aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl">
           <SectionHeader title={data.leaders.sectionTitle} center className="!mb-8 md:!mb-10" />
           <div className="mx-auto grid max-w-4xl grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-8 [&_p]:text-balance">
