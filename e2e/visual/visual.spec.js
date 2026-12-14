@@ -1,7 +1,7 @@
 // Screenshot baselines for a small, stable set (audit P6): header, footer, one banner per page
 // family and one card of each kind. How to run and update them: e2e/visual/README.md.
-// Stability: reduced motion + Playwright's `animations: 'disabled'`, fonts from other hosts stubbed
-// (system fallbacks, the same on every run), fixed 1366×768 viewport, fades waited out. Cards are
+// Stability: reduced motion + Playwright's `animations: 'disabled'`, self-hosted fonts (the real typefaces; other hosts stubbed)
+// (the same files on every run), fixed 1366×768 viewport, fades waited out. Cards are
 // picked by a fixed id from the committed snapshot, so only an edit of THAT row changes them.
 import { test, expect, go, still } from '../site/fixtures.js'
 import library from '../../src/data/sheets/pramaan-library.json' with { type: 'json' }

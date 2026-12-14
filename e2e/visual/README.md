@@ -19,5 +19,5 @@ Expect to update a baseline when:
   is the first partner with a website, the fellow card is the first fellow in the snapshot);
 - the banner photo or text of a page changed in YAML.
 
-Fonts from Google Fonts are stubbed in these runs (system fallbacks), so the screenshots show layout,
-colour and spacing, not the brand typefaces.
+The fonts are self-hosted (since 2026-12-14, src/fonts.js), so the screenshots show the real
+typefaces, the same on every run.

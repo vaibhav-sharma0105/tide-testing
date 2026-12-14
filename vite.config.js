@@ -12,6 +12,9 @@ export default defineConfig({
   plugins: [react(), siteDataPlugin(), imageVariantsPlugin(), homePartnersPlugin()],
   build: {
     target: 'es2020',
+    // Font files are never inlined as data: URLs (Vite inlines assets under 4 KB): the CSP allows
+    // fonts only from the site itself (font-src 'self'; self-hosted fonts, src/fonts.js).
+    assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
     rollupOptions: {
       output: {
         manualChunks(id) {

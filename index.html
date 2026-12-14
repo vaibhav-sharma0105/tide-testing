@@ -18,7 +18,7 @@
          pages use: Google Maps (Contact), YouTube / youtube-nocookie and Drive previews (videos),
          script.google.com (Education for Harmony dashboard), docs.google.com (Drive previews of Google
          Docs). frame-ancestors and HSTS can't be set from a meta tag (see docs/audits, P4). -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://docs.google.com https://drive.google.com https://script.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://docs.google.com https://drive.google.com https://script.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
     <!-- title/description/canonical/OG/Twitter are intentionally NOT set
          here — every page sets its own correct, specific values via
          SeoHead (src/components/ui/SeoHead.jsx) + react-helmet-async.
@@ -33,10 +33,7 @@
     <title></title>
     <meta name="theme-color" content="#1E6BAA" />
     <meta property="og:site_name" content="" />
-    <!-- Google Fonts: Plus Jakarta Sans + Playfair Display + Noto scripts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@300;400;500;600;700&family=Noto+Serif+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Web fonts are self-hosted (src/fonts.js, 2026-12-14): no Google Fonts link here. -->
     <!-- JSON-LD structured data (NGO + WebSite): generated at build/dev time
          from content/shared/site.yaml by scripts/siteDataPlugin.js. Do not
          hand-write it here — edit site.yaml instead. -->

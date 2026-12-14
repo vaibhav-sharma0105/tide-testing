@@ -77,7 +77,7 @@ Any image that fails to load is replaced at runtime by `public/assets/images/sha
 
 The site is English only. Page text comes straight from the YAML-generated JSON. The multilingual (English / Hindi / Gujarati) framework was removed; the last commit that contains it is kept under the local git tag `archive/multilingual-framework`. Recover a file with `git show archive/multilingual-framework:<path>` (for example `src/i18n/index.js`) or browse it with `git checkout archive/multilingual-framework`. The tag is local; push it (`git push origin archive/multilingual-framework`) if it needs to survive on the remote.
 
-`index.html` still loads the Noto Devanagari and Gujarati font families from Google Fonts, and `tailwind.config.js` lists them as glyph fallbacks after Playfair Display / Plus Jakarta Sans. Gujarati is needed because Pramaan resource data contains Gujarati titles; the owner chose to keep Devanagari as a fallback too.
+The site ships its fonts itself (self-hosted (`src/fonts.js`, Fontsource packages at exact versions; since 2026-12-14 — before, Google Fonts)), the Noto Devanagari and Gujarati families included, and `tailwind.config.js` lists them as glyph fallbacks after Playfair Display / Plus Jakarta Sans. Gujarati is needed because Pramaan resource data contains Gujarati titles; the owner chose to keep Devanagari as a fallback too.
 
 ## Deployment
 
