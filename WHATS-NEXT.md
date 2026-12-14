@@ -16,4 +16,4 @@ Open GitHub issues labelled `sheet-needs-attention` list the rows (checked 2026-
 
 ## Token expiry dates
 
-Each Sheet's GitHub token expires on its own date — `docs/OPERATIONS-INVENTORY.md` (e.g. Social Changemakers about 2027-11-23, MCC Sessions 2027-12-09). Renewal: `docs/MAINTENANCE-GITHUB-PAT-REFRESH.md`.
+Renew each Sheet's GitHub token by its date (set-up day + 360 days): Resource Centre 2027-11-11, Publications 2027-11-15, Social Changemakers 2027-11-18, Partners 2027-11-23, MCC Sessions 2027-12-05 (`docs/OPERATIONS-INVENTORY.md`). Renewal: `docs/MAINTENANCE-GITHUB-PAT-REFRESH.md`.

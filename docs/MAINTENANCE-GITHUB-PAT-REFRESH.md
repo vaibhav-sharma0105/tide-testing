@@ -11,8 +11,8 @@
 > | "Contributing to Pramaan; Educators' Resource Bank (Responses)" (Resource Centre) | `pramaan-library-sheet` | `[Pramaan Library website]` | **Sync Pramaan Library** |
 > | "TIDE THRIvE Publications (Responses)" (Publications pages) — set up 2026-11-20; the owner said (2026-11-21) its token has Actions read/write and a calendar reminder one year out | `publications-sheet` (recommended name; the name actually used was not recorded) | `[Publications website]` | **Sync Publications** |
 > | "TIDE/THRIvE Partners (Responses)" (Partners page) — live via the sync since 2026-11-28 | `partners-sheet` (recommended name) | `[Partners website]` | **Sync Partners** |
-> | "Social Changemakers' Fellowship Completion Form (Responses)" (Past SCF page) — set up 2026-11-23; token expiry about 2027-11-23 (`docs/OPERATIONS-INVENTORY.md`) | `social-changemakers-sheet` | `[Social Changemakers website]` | **Sync Social Changemakers** |
-> | "MCC and MCCx Overview for Website (Responses)" (Past MCC Sessions on the MCCx page) — set up 2026-12-10; token expires 2027-12-09 (`docs/OPERATIONS-INVENTORY.md`) | `mcc-sessions-sheet` | `[MCC Sessions website]` | **Sync MCC Sessions** |
+> | "Social Changemakers' Fellowship Completion Form (Responses)" (Past SCF page) — set up 2026-11-23; renew by 2027-11-18 (`docs/OPERATIONS-INVENTORY.md`) | `social-changemakers-sheet` | `[Social Changemakers website]` | **Sync Social Changemakers** |
+> | "MCC and MCCx Overview for Website (Responses)" (Past MCC Sessions on the MCCx page) — set up 2026-12-10; renew by 2027-12-05 (`docs/OPERATIONS-INVENTORY.md`) | `mcc-sessions-sheet` | `[MCC Sessions website]` | **Sync MCC Sessions** |
 >
 > The steps below are written for the Resource Centre Sheet. For the other Sheets do exactly the same in **their own** Apps Script, with that token name and workflow. Renewing one token never affects the others.
 >
