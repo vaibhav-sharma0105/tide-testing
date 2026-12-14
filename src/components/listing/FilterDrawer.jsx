@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
 import { FOCUS_PILL } from '../library/LibraryDropdown'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
@@ -17,7 +17,7 @@ export default function FilterDrawer({ open, onClose, title, closeLabel, clearLa
     <AnimatePresence>
       {open && (
         <>
-          <motion.div
+          <m.div
             key={`${idPrefix}-backdrop`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -26,7 +26,7 @@ export default function FilterDrawer({ open, onClose, title, closeLabel, clearLa
             className="fixed inset-0 bg-black/40 z-40 lg:hidden"
             onClick={onClose}
           />
-          <motion.div
+          <m.div
             key={`${idPrefix}-drawer`}
             initial={{ x: '-100%' }}
             animate={{ x: 0 }}
@@ -66,7 +66,7 @@ export default function FilterDrawer({ open, onClose, title, closeLabel, clearLa
                 {showResultsLabel}
               </button>
             </div>
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>

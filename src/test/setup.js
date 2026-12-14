@@ -23,6 +23,8 @@ vi.mock('framer-motion', async () => {
     m: motion,
     AnimatePresence: ({ children }) => children,
     MotionConfig: ({ children }) => children,
+    LazyMotion: ({ children }) => children,
+    domAnimation: {},
     useAnimation: () => ({ start: vi.fn(), stop: vi.fn(), set: vi.fn() }),
     useInView: () => [null, true],
     useReducedMotion: () => false,

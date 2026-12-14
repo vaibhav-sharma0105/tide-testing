@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import LinkedInName from './LinkedInName'
 import { fadeUp } from '../../utils/motionPresets'
@@ -35,7 +35,7 @@ export default function ArchPortrait({ name, role, suffix, photo, linkedin, inde
 
   // With a LinkedIn address the name is the link, stretched over the whole portrait (LinkedInName).
   return (
-    <motion.div
+    <m.div
       {...fadeUp(delay)}
       {...TILT}
       className={`group relative ${row ? 'flex items-center gap-5' : 'block'} ${className}`}
@@ -75,6 +75,6 @@ export default function ArchPortrait({ name, role, suffix, photo, linkedin, inde
         <p className={`mt-1 font-body font-bold text-primary-dark ${large ? 'text-base' : small ? 'text-xs' : 'text-sm'}`}>{role}</p>
         {suffix && <p className={`mt-0.5 font-body leading-relaxed text-tide-muted ${large ? 'text-sm' : 'text-xs'}`}>{keepSeparators(suffix)}</p>}
       </div>
-    </motion.div>
+    </m.div>
   )
 }

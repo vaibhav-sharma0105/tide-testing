@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowRight, BookOpen, Globe, GraduationCap, Heart, Lightbulb, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { fadeUp } from '../../utils/motionPresets'
@@ -23,14 +23,14 @@ export default function HomePrograms({ programs }) {
     <section className="section-padding relative overflow-hidden bg-white">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(theme(colors.primary.DEFAULT/0.08)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,#000,transparent)]" />
       <div className="container-wide relative mx-auto max-w-7xl">
-        <motion.div {...fadeUp()} className="mx-auto mb-16 max-w-2xl text-center">
+        <m.div {...fadeUp()} className="mx-auto mb-16 max-w-2xl text-center">
           <h2 className="display-md mt-3 text-tide-text text-balance">{programs.sectionTitle}</h2>
           <p className="body-md mx-auto mt-4 max-w-xl">{programs.sectionSubtitle}</p>
-        </motion.div>
+        </m.div>
 
         <div className="relative">
           {/* One line through the three numbers (wide screens). */}
-          <motion.div
+          <m.div
             aria-hidden="true"
             className="absolute left-[16.66%] right-[16.66%] top-0 hidden h-px origin-left bg-gradient-to-r from-sky-400 via-emerald-400 to-violet-400 md:block"
             initial={{ scaleX: 0 }}
@@ -42,7 +42,7 @@ export default function HomePrograms({ programs }) {
             {programs.items.map((p, i) => {
               const Icon = ICONS[p.iconKey] || Globe
               return (
-                <motion.li key={p.to} {...fadeUp(0)} className="relative flex flex-col items-center">
+                <m.li key={p.to} {...fadeUp(0)} className="relative flex flex-col items-center">
                   <span aria-hidden="true" className="relative z-10 mb-6 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-tide-border bg-white font-display text-sm font-semibold tabular-nums text-tide-text shadow-sm max-md:hidden">
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -72,7 +72,7 @@ export default function HomePrograms({ programs }) {
                       </div>
                     </div>
                   </Link>
-                </motion.li>
+                </m.li>
               )
             })}
           </ul>

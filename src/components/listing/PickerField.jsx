@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useId } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { X, ChevronDown, Check } from 'lucide-react'
 import { focusRing } from '../../utils/focusRing'
 
@@ -107,7 +107,7 @@ export default function PickerField({ labelId, options, value, onSelect, allLabe
       </div>
       <AnimatePresence initial={false}>
         {open && (
-          <motion.ul
+          <m.ul
             ref={listRef}
             id={`${id}-list`}
             role="listbox"
@@ -158,7 +158,7 @@ export default function PickerField({ labelId, options, value, onSelect, allLabe
                 </li>
               )
             })}
-          </motion.ul>
+          </m.ul>
         )}
       </AnimatePresence>
     </div>

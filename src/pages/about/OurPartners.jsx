@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { motion, useScroll } from 'framer-motion'
+import { m, useScroll } from 'framer-motion'
 import SeoHead from '../../components/ui/SeoHead'
 import PageHero from '../../components/ui/PageHero'
 import HeroStats from '../../components/ui/HeroStats'
@@ -173,7 +173,7 @@ export default function OurPartners() {
                 {searching && shown.length > 0 && (
                   <ul aria-label={resultLine} className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
                     {shown.flatMap(g => g.partners.map((p, i) => (
-                      <motion.li
+                      <m.li
                         key={p.id}
                         className="relative"
                         initial={{ opacity: 0, y: 12 }}
@@ -181,7 +181,7 @@ export default function OurPartners() {
                         transition={{ duration: 0.35, delay: Math.min(i, 10) * 0.03, ease: [0.16, 1, 0.3, 1] }}
                       >
                         <PartnerCard partner={p} text={text} caption={g.label} tier={partnerTier(p.priority)} />
-                      </motion.li>
+                      </m.li>
                     )))}
                   </ul>
                 )}
@@ -191,7 +191,7 @@ export default function OurPartners() {
                     <div ref={listRef} className="relative lg:pl-[4.75rem]">
                       {/* The spine (wide screens): a line through the section numbers that fills as you read. */}
                       <div aria-hidden="true" className="absolute bottom-6 left-6 top-6 hidden w-px bg-tide-border lg:block">
-                        <motion.div className="absolute inset-0 origin-top bg-gradient-to-b from-primary via-primary-mid to-primary/30" style={{ scaleY: scrollYProgress }} />
+                        <m.div className="absolute inset-0 origin-top bg-gradient-to-b from-primary via-primary-mid to-primary/30" style={{ scaleY: scrollYProgress }} />
                       </div>
                       <div className="space-y-16 md:space-y-20">
                         {groups.map((g, i) => (

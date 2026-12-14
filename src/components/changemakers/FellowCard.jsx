@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import FellowPhotos from './FellowPhotos'
 import TiltGlare from '../ui/TiltGlare'
@@ -29,7 +29,7 @@ export default function FellowCard({ fellow, text, index = 0, onOpen }) {
   }
 
   return (
-    <motion.li
+    <m.li
       initial={{ opacity: 0, y: REVEAL.y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: REVEAL.margin }}
@@ -64,6 +64,6 @@ export default function FellowCard({ fellow, text, index = 0, onOpen }) {
           </span>
         </div>
       </article>
-    </motion.li>
+    </m.li>
   )
 }

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useId } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { ChevronDown, Check } from 'lucide-react'
 
 // Rounded, styled replacement for <select> (the browser's own option list cannot be styled and
@@ -66,7 +66,7 @@ export default function LibraryDropdown({ value, options, onChange, ariaLabel, p
 
       <AnimatePresence>
         {open && (
-          <motion.ul
+          <m.ul
             ref={listRef}
             role="listbox"
             tabIndex={-1}
@@ -98,7 +98,7 @@ export default function LibraryDropdown({ value, options, onChange, ariaLabel, p
                 </li>
               )
             })}
-          </motion.ul>
+          </m.ul>
         )}
       </AnimatePresence>
     </div>

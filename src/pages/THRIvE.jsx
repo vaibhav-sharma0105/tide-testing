@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { m, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import {
   Microscope, BookOpen, TrendingUp, Lightbulb, Link2, Network, Users, ArrowRight,
   Landmark, HandHeart, Presentation, Blocks, Scale, MessagesSquare, Sprout, School,
@@ -212,7 +212,7 @@ function AboutStatement({ body, highlight, className }) {
             <defs>
               <clipPath id={clip}>
                 {/* Fixed at the left; grows to the right as the pen moves. */}
-                <motion.rect
+                <m.rect
                   x="-4"
                   y="-6"
                   height={PEN.height + 12}
@@ -238,10 +238,10 @@ function ResearchFoci({ foci }) {
     // A light blue panel makes the block one unit under the statement; the heading is clearly
     // larger than the cards (serif, brand blue, amber bar) and the labels are lighter, so it leads.
     <div data-foci="" className="relative mx-auto mt-14 max-w-5xl rounded-[2rem] bg-primary-faint/70 px-4 py-10 backdrop-blur-[2px] ring-1 ring-primary/10 sm:px-8 md:mt-16 md:py-12">
-      <motion.div {...fadeUp()} className="text-center">
+      <m.div {...fadeUp()} className="text-center">
         <h3 className="font-display text-2xl font-bold leading-tight text-primary-dark md:text-[2rem]">{foci.title}</h3>
         <div className="mx-auto mt-3 h-1 w-10 rounded-full bg-accent" aria-hidden="true" />
-      </motion.div>
+      </m.div>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:mt-10 md:gap-4">
         {foci.items.map((f, i) => {
           const Icon = FOCUS_ICONS[f.iconKey] || BookOpen
@@ -249,14 +249,14 @@ function ResearchFoci({ foci }) {
             // Subtle hover (owner request 2026-12-12: minimal, not the site's tilt): the blue-tinted
             // border deepens, the card lifts 2px with a softer shadow and the icon disc fills blue.
             // The card is an inner div because the reveal sets an inline transform on the <li>.
-            <motion.li key={f.label} {...fadeUp(i * 0.06)} className="group">
+            <m.li key={f.label} {...fadeUp(i * 0.06)} className="group">
               <div className="flex h-full items-center gap-4 rounded-2xl border border-primary/20 bg-white px-4 py-4 text-left shadow-sm transition-[border-color,box-shadow,transform] duration-300 ease-out group-hover:border-primary/50 group-hover:shadow-[0_10px_24px_-12px_rgba(21,83,138,0.35)] motion-safe:group-hover:-translate-y-0.5">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-faint text-primary-dark ring-1 ring-primary/15 transition-colors duration-300 ease-out group-hover:bg-primary-dark group-hover:text-white group-hover:ring-primary-dark">
                   <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <span className="font-body text-[0.9375rem] font-medium leading-snug text-tide-text">{f.label}</span>
               </div>
-            </motion.li>
+            </m.li>
           )
         })}
       </ul>
@@ -317,7 +317,7 @@ function AboutBackdrop({ sectionRef }) {
   return (
     <>
       <div aria-hidden="true" className="pointer-events-none absolute top-0 -translate-x-1/2 -translate-y-1/3" style={{ left: `${b.from * 100}%` }}>
-        <motion.div
+        <m.div
           className="h-[20rem] w-[26rem] rounded-full bg-primary/25 blur-[90px] will-change-transform md:h-[26rem] md:w-[34rem]"
           initial={blueStart}
           animate={reduce || !go ? blueStart : blueEnd}
@@ -329,7 +329,7 @@ function AboutBackdrop({ sectionRef }) {
         />
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${a.left * 100}%`, top: box.fociTop }}>
-        <motion.div
+        <m.div
           className="h-[18rem] w-[20rem] rounded-full bg-accent/30 blur-[90px] will-change-transform md:h-[22rem] md:w-[24rem]"
           initial={amberStart}
           animate={reduce || !go ? amberStart : amberEnd}
@@ -387,7 +387,7 @@ function ResearchArea({ area, index, readMore }) {
       className={`px-4 py-16 md:px-8 md:py-24 lg:px-16 ${tinted ? 'bg-white' : 'bg-tide-bg'}`}
     >
       <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-2 lg:gap-16">
-        <motion.div {...fadeUp()} className="self-start lg:sticky lg:top-40">
+        <m.div {...fadeUp()} className="self-start lg:sticky lg:top-40">
           <span className="block font-display text-6xl font-semibold leading-none text-primary/20" aria-hidden="true" data-a11y-decorative>{pad(index)}</span>
           <h3 className="mt-3 font-display text-2xl font-semibold leading-snug text-tide-text md:text-3xl">{area.title}</h3>
           <div className="mt-4 mb-5 h-1 w-12 rounded-full bg-accent" aria-hidden="true" />
@@ -395,7 +395,7 @@ function ResearchArea({ area, index, readMore }) {
           <div className="relative mt-8">
             <div className="absolute -bottom-3 -right-3 h-3/4 w-3/4 rounded-[2.5rem] bg-primary-light" aria-hidden="true" />
             <div className="relative aspect-[16/10] overflow-hidden rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-2xl rounded-bl-2xl border border-tide-border bg-primary-light">
-              <Photo as={motion.img}
+              <Photo as={m.img}
                 src={area.photo}
                 alt={area.title}
                 loading="lazy"
@@ -405,8 +405,8 @@ function ResearchArea({ area, index, readMore }) {
               />
             </div>
           </div>
-        </motion.div>
-        <motion.div {...fadeUp(0.1)} className="space-y-5 lg:pt-[4.5rem]">
+        </m.div>
+        <m.div {...fadeUp(0.1)} className="space-y-5 lg:pt-[4.5rem]">
           {area.paragraphs.map((para, j) => (
             <p
               key={para}
@@ -418,7 +418,7 @@ function ResearchArea({ area, index, readMore }) {
             </p>
           ))}
           <ReadMore url={area.readMoreUrl} label={readMore.label} aria={readMore.template.replace('{title}', () => area.title)} />
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )
@@ -486,14 +486,14 @@ function Principles({ principles }) {
           {principles.items.map((p, i) => {
             const Icon = ICONS[p.iconKey] || BookOpen
             return (
-              <motion.div key={p.title} {...fadeUp(i * 0.06)} className="relative border-t border-tide-border pt-6">
+              <m.div key={p.title} {...fadeUp(i * 0.06)} className="relative border-t border-tide-border pt-6">
                 <span className="absolute -top-px left-0 h-0.5 w-10 rounded-full bg-accent" aria-hidden="true" />
                 <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-faint text-primary-dark ring-1 ring-primary/10">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <h3 className="font-display text-xl font-semibold text-tide-text">{p.title}</h3>
                 <p className="mt-2 font-body text-sm leading-relaxed text-tide-muted">{p.desc}</p>
-              </motion.div>
+              </m.div>
             )
           })}
         </div>
@@ -523,20 +523,20 @@ export default function THRIvE() {
       <section className="relative overflow-hidden bg-primary-faint px-4 py-12 md:px-8 md:py-16">
         <div className={`${blob} -left-24 -top-32 h-72 w-72 bg-white/80`} aria-hidden="true" />
         <div className={`${blob} -bottom-32 -right-24 h-72 w-72 bg-accent/10`} aria-hidden="true" />
-        <motion.p
+        <m.p
           {...fadeUp()}
           className="relative mx-auto max-w-xl text-center font-display text-xl font-normal italic leading-relaxed tracking-[-0.005em] text-primary-dark text-balance md:text-2xl"
         >
           <span className="font-semibold not-italic text-accent-deeper" aria-hidden="true">“</span>
           {data.meta.tagline}
           <span className="font-semibold not-italic text-accent-deeper" aria-hidden="true">”</span>
-        </motion.p>
+        </m.p>
       </section>
 
       {/* About */}
       <section ref={aboutRef} className="relative overflow-hidden bg-tide-bg px-4 py-16 md:px-8 md:py-24 lg:px-16">
         <AboutBackdrop sectionRef={aboutRef} />
-        <motion.div {...fadeUp()} className="relative mx-auto max-w-4xl text-center">
+        <m.div {...fadeUp()} className="relative mx-auto max-w-4xl text-center">
           <h2 className="font-display text-3xl font-semibold leading-tight text-tide-text md:text-4xl">{data.about.sectionTitle}</h2>
           <div className="mx-auto mt-4 mb-8 h-1 w-12 rounded-full bg-accent" aria-hidden="true" />
           {/* The statement: serif, larger, dark navy — the loudest text of the section. */}
@@ -545,7 +545,7 @@ export default function THRIvE() {
             highlight={data.about.highlight}
             className="font-display text-[1.375rem] font-medium leading-[1.55] tracking-[-0.005em] text-tide-text text-pretty md:text-[1.75rem] md:leading-[1.5]"
           />
-        </motion.div>
+        </m.div>
         <ResearchFoci foci={data.about.foci} />
       </section>
 

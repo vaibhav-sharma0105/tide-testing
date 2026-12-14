@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import Header from './Header'
 import Footer from './Footer'
 import ErrorBoundary from '../ErrorBoundary'
@@ -69,7 +69,7 @@ export default function Layout({ children }) {
       </a>
       <Header />
       <AnimatePresence mode="wait" initial={false}>
-        <motion.main
+        <m.main
           id="main-content"
           role="main"
           tabIndex={-1}
@@ -84,7 +84,7 @@ export default function Layout({ children }) {
         >
           {/* One boundary per page (this <main> is keyed by address): a crash keeps the header. */}
           <ErrorBoundary inline>{children}</ErrorBoundary>
-        </motion.main>
+        </m.main>
       </AnimatePresence>
       <Footer />
     </div>

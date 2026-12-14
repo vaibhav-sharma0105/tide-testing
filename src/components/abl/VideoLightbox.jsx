@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { useModalBehavior } from '../../hooks/useModalBehavior'
@@ -19,7 +19,7 @@ export default function VideoLightbox({ src: rawSrc, title, onClose, translucent
   return (
     <AnimatePresence>
       {src && (
-        <motion.div
+        <m.div
           ref={containerRef}
           role="dialog"
           aria-modal="true"
@@ -29,7 +29,7 @@ export default function VideoLightbox({ src: rawSrc, title, onClose, translucent
           onClick={onClose}
         >
           {/* Backdrop: the tint and the blur ease in together (fading a parent that holds a backdrop-filter pops) */}
-          <motion.div
+          <m.div
             className="absolute inset-0"
             initial={CLEAR}
             animate={translucent ? TRANSLUCENT : DARK}
@@ -38,16 +38,16 @@ export default function VideoLightbox({ src: rawSrc, title, onClose, translucent
           />
 
           {/* Close button */}
-          <motion.button {...{ initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0, transition: { duration: 0.12 } }, transition: { duration: 0.22 } }}
+          <m.button {...{ initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0, transition: { duration: 0.12 } }, transition: { duration: 0.22 } }}
             onClick={onClose}
             aria-label={ui.mediaLightbox.closeVideo}
             className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors duration-150"
           >
             <X className="w-5 h-5" />
-          </motion.button>
+          </m.button>
 
           {/* Video frame */}
-          <motion.div
+          <m.div
             key="video-lightbox-frame"
             initial={{ opacity: 0, scale: 0.92, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -69,8 +69,8 @@ export default function VideoLightbox({ src: rawSrc, title, onClose, translucent
                 allowFullScreen
               />
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

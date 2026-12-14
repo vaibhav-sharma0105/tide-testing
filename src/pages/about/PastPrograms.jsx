@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import SeoHead from '../../components/ui/SeoHead'
 import { Link } from 'react-router-dom'
@@ -28,13 +28,13 @@ export default function PastPrograms() {
 
       <section className="section-padding bg-tide-bg">
         <div className="max-w-5xl mx-auto">
-          <motion.p {...fadeUp()} className="text-lg font-body text-tide-muted leading-relaxed mb-16 max-w-3xl">
+          <m.p {...fadeUp()} className="text-lg font-body text-tide-muted leading-relaxed mb-16 max-w-3xl">
             {data.intro}
-          </motion.p>
+          </m.p>
 
           <div className="space-y-12">
             {data.programs.map((prog, i) => (
-              <motion.div key={prog.id} {...fadeUp(i * 0.08)}
+              <m.div key={prog.id} {...fadeUp(i * 0.08)}
                 className="bg-white rounded-2xl border border-tide-border p-5 md:p-8 grid md:grid-cols-[1fr_19rem] md:grid-rows-[auto_1fr] gap-x-10 gap-y-5"
               >
                 <div className="md:col-start-1 md:row-start-1">
@@ -57,7 +57,7 @@ export default function PastPrograms() {
                 <div className="md:col-start-1 md:row-start-2 space-y-4 font-body text-tide-muted leading-relaxed">
                   {prog.description.map(para => <p key={para}>{para}</p>)}
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -65,10 +65,10 @@ export default function PastPrograms() {
 
       <section className="section-padding bg-white border-t border-tide-border">
         <div className="max-w-5xl mx-auto">
-          <motion.div {...fadeUp()} className="text-center max-w-3xl mx-auto">
+          <m.div {...fadeUp()} className="text-center max-w-3xl mx-auto">
             <h2 className="font-display text-3xl font-semibold text-tide-text mb-4">{data.cta.title}</h2>
             <p className="font-body text-tide-muted leading-relaxed">{data.cta.body}</p>
-          </motion.div>
+          </m.div>
           <ul className="mt-10 grid sm:grid-cols-3 gap-4 md:gap-5">
             {data.cta.links.map(link => (
               <li key={link.to}>

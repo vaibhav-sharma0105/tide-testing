@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, ChevronLeft, ChevronRight, FileText, Play, RefreshCcw, Sprout, X } from 'lucide-react'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { useModalBehavior } from '../../hooks/useModalBehavior'
@@ -75,7 +75,7 @@ function Portrait({ fellow, photos, text }) {
       {/* Clipped in its own layer: an overflow-hidden panel would stop the photo from being sticky. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <AnimatePresence initial={false}>
-        <motion.img key={main.src} src={main.src} alt=""
+        <m.img key={main.src} src={main.src} alt=""
           initial={{ opacity: 0 }} animate={{ opacity: 0.55 }} exit={{ opacity: 0 }} transition={{ duration: 0.45 }}
           className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl saturate-150" />
       </AnimatePresence>
@@ -85,7 +85,7 @@ function Portrait({ fellow, photos, text }) {
       <div className="relative flex justify-center p-4 md:sticky md:top-0 md:h-full md:max-h-[calc(100dvh-10rem)] md:min-h-[20rem] md:items-center md:p-5">
         <div className="relative max-w-full">
           <AnimatePresence initial={false} mode="popLayout">
-            <motion.img
+            <m.img
               key={main.src}
               src={main.src}
               width={main.width}
@@ -250,9 +250,9 @@ export default function FellowProfile({ fellow, prev, next, text, onClose, onGo,
   return (
     <AnimatePresence>
       {open && (
-        <motion.div key="backdrop" className="fixed inset-0 z-[90] flex items-end justify-center bg-navy/70 backdrop-blur-sm sm:items-center sm:p-4"
+        <m.div key="backdrop" className="fixed inset-0 z-[90] flex items-end justify-center bg-navy/70 backdrop-blur-sm sm:items-center sm:p-4"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onClick={onClose}>
-          <motion.div
+          <m.div
             ref={ref}
             role="dialog"
             aria-modal="true"
@@ -289,17 +289,17 @@ export default function FellowProfile({ fellow, prev, next, text, onClose, onGo,
               </div>
               <h2 id={titleId} ref={headingRef} tabIndex={-1} className="relative col-span-2 row-start-2 mt-1 font-display text-[1.75rem] font-semibold leading-tight outline-none focus-visible:shadow-none focus-visible:outline-none sm:text-3xl md:col-span-1 lg:text-[2.125rem]">
                 <AnimatePresence mode="wait" initial={false} custom={dir}>
-                  <motion.span key={fellow.id} custom={dir} variants={axis} initial="initial" animate="animate" exit="exit" className="block">
+                  <m.span key={fellow.id} custom={dir} variants={axis} initial="initial" animate="animate" exit="exit" className="block">
                     {fellow.name}
-                  </motion.span>
+                  </m.span>
                 </AnimatePresence>
               </h2>
               <AnimatePresence mode="wait" initial={false} custom={dir}>
                 {fellow.project && (
-                  <motion.p key={fellow.id} custom={dir} variants={axis} initial="initial" animate="animate" exit="exit"
+                  <m.p key={fellow.id} custom={dir} variants={axis} initial="initial" animate="animate" exit="exit"
                     className="relative col-span-2 row-start-3 mt-1 max-w-3xl font-body text-base leading-snug text-white/80 sm:text-[1.0625rem] md:col-span-1">
                     {fellow.project}
-                  </motion.p>
+                  </m.p>
                 )}
               </AnimatePresence>
             </header>
@@ -307,7 +307,7 @@ export default function FellowProfile({ fellow, prev, next, text, onClose, onGo,
             {/* overflow-x: clip — the sideways slide between fellows must never flash a scrollbar. */}
             <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain" data-profile-body>
               <AnimatePresence mode="wait" initial={false} custom={dir}>
-                <motion.div key={fellow.id} custom={dir} variants={axis} initial="initial" animate="animate" exit="exit"
+                <m.div key={fellow.id} custom={dir} variants={axis} initial="initial" animate="animate" exit="exit"
                   className="md:grid md:min-h-full md:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-[13.5rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)]">
                   <Portrait fellow={fellow} photos={photos} text={text} />
 
@@ -357,11 +357,11 @@ export default function FellowProfile({ fellow, prev, next, text, onClose, onGo,
                       <p className="font-display text-lg italic text-tide-mutedOnLight md:max-w-md">{text.profile.empty}</p>
                     )}
                   </div>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

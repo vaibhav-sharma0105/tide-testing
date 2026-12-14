@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { getPartnerLogo } from '../../utils/partnerPhotos'
 import { partnerInitials, websiteLabel } from '../../utils/partnerFilters'
@@ -76,7 +76,7 @@ export default function PartnerCard({ partner, text, caption, tier = '', order =
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[15px]">
               <span className="tilt-3d-glare absolute inset-0" />
               {tier === 'feature' && (
-                <motion.span
+                <m.span
                   className="absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/70 to-transparent"
                   initial={{ x: '-150%' }}
                   whileInView={{ x: '300%' }}

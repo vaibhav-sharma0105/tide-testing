@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import withValue from '../ui/withValue'
@@ -28,7 +28,7 @@ export default function HomePartners({ text }) {
   return (
     <section className="section-padding relative overflow-hidden bg-white">
       <div className="container-wide mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <motion.div {...fadeUp()}>
+        <m.div {...fadeUp()}>
           <h2 className="display-md text-tide-text text-balance">{text.title}</h2>
           <p className="mt-4 font-body text-lg text-tide-muted">
             {withValue(total === 1 ? text.countOne : text.count, 'n', total, 'font-display text-2xl text-primary-dark')}
@@ -40,10 +40,10 @@ export default function HomePartners({ text }) {
             {text.linkLabel}
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1" aria-hidden="true" />
           </Link>
-        </motion.div>
+        </m.div>
 
         {/* The logos arrive as one group (one fade), not one by one. */}
-        <motion.ul {...fadeUp(0.1)} aria-hidden="true" className="grid grid-cols-3 gap-3 sm:grid-cols-5 sm:gap-4">
+        <m.ul {...fadeUp(0.1)} aria-hidden="true" className="grid grid-cols-3 gap-3 sm:grid-cols-5 sm:gap-4">
           {logos.map((p, i) => {
             return (
               <li
@@ -61,7 +61,7 @@ export default function HomePartners({ text }) {
               </li>
             )
           })}
-        </motion.ul>
+        </m.ul>
       </div>
     </section>
   )

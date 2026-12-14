@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
 import { Search, X } from 'lucide-react'
 import SearchField from '../listing/SearchField'
 import { FOCUS_PILL } from '../library/LibraryDropdown'
+import SlidingUnderline from '../ui/SlidingUnderline'
 
 // The bar that stays under the site header while the partner list scrolls: one tab per section
 // (with its count) and the name search. It is the "table of contents" of the sliders below it:
@@ -77,7 +77,7 @@ export default function PartnerIndexBar({ groups, activeKey, onJump, headingId, 
         {/* While searching, the results are one grid — the tabs have nothing to point at. */}
         {searching ? <div className="hidden flex-1 sm:block" /> : (
         <nav aria-label={text.jumpLabel} className={`min-w-0 flex-1 ${searchOpen ? 'hidden sm:block' : ''}`}>
-          <ul ref={listRef} className={`-mb-px flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${edges.left && edges.right ? FADE.both : edges.right ? FADE.right : edges.left ? FADE.left : ''}`}>
+          <ul ref={listRef} className={`relative -mb-px flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${edges.left && edges.right ? FADE.both : edges.right ? FADE.right : edges.left ? FADE.left : ''}`}>
             {groups.map(g => {
               const active = g.key === activeKey
               return (
@@ -86,23 +86,19 @@ export default function PartnerIndexBar({ groups, activeKey, onJump, headingId, 
                     href={`#${headingId(g.key)}`}
                     onClick={(e) => onJump(e, g.key)}
                     aria-current={active ? 'location' : undefined}
+                    data-underline={active || undefined}
                     className={`group relative flex h-16 items-center gap-1.5 whitespace-nowrap px-3 font-body text-sm font-semibold transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/50 focus-visible:rounded-lg ${active ? 'text-tide-text' : 'text-tide-muted hover:text-tide-text'}`}
                   >
                     {g.label}
                     <span className={`rounded-full px-1.5 py-px text-[11px] tabular-nums transition-colors ${active ? 'bg-primary-dark text-white' : 'bg-tide-border/60 text-tide-mutedOnLight group-hover:bg-primary-light group-hover:text-primary-dark'}`}>
                       {g.partners.length}
                     </span>
-                    {active && (
-                      <motion.span
-                        layoutId="partners-index-underline"
-                        className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-primary"
-                        transition={{ type: 'spring', stiffness: 420, damping: 36 }}
-                      />
-                    )}
                   </a>
                 </li>
               )
             })}
+            {/* The bar under the section being read; glides between tabs and scrolls with them. */}
+            <SlidingUnderline as="li" containerRef={listRef} activeKey={activeKey} inset={12} thickness={3} className="rounded-t-full bg-primary" />
           </ul>
         </nav>
         )}

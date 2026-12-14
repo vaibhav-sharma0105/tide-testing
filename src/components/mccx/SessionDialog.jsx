@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { CalendarDays, ChevronLeft, ChevronRight, GraduationCap, Landmark, Lightbulb, Users, X } from 'lucide-react'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { useModalBehavior } from '../../hooks/useModalBehavior'
@@ -158,9 +158,9 @@ export default function SessionDialog({ session, prev, next, text, onClose, onGo
   return (
     <AnimatePresence>
       {open && (
-        <motion.div key="backdrop" className="fixed inset-0 z-[90] flex items-end justify-center bg-navy/70 backdrop-blur-sm sm:items-center sm:p-4"
+        <m.div key="backdrop" className="fixed inset-0 z-[90] flex items-end justify-center bg-navy/70 backdrop-blur-sm sm:items-center sm:p-4"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onClick={onClose}>
-          <motion.div
+          <m.div
             ref={ref}
             role="dialog"
             aria-modal="true"
@@ -204,9 +204,9 @@ export default function SessionDialog({ session, prev, next, text, onClose, onGo
               </div>
               <h2 id={titleId} ref={headingRef} tabIndex={-1} className="relative col-span-2 row-start-2 mt-2 font-display text-[1.75rem] font-semibold leading-tight outline-none focus-visible:shadow-none focus-visible:outline-none sm:text-3xl md:col-span-1">
                 <AnimatePresence mode="wait" initial={false} custom={dir}>
-                  <motion.span key={session.id} custom={dir} variants={axis} initial="initial" animate="animate" exit="exit" className="block">
+                  <m.span key={session.id} custom={dir} variants={axis} initial="initial" animate="animate" exit="exit" className="block">
                     {host}
-                  </motion.span>
+                  </m.span>
                 </AnimatePresence>
               </h2>
               {host !== session.name && (
@@ -216,7 +216,7 @@ export default function SessionDialog({ session, prev, next, text, onClose, onGo
 
             <div ref={bodyRef} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
               <AnimatePresence mode="wait" initial={false} custom={dir}>
-                <motion.div key={session.id} custom={dir} variants={axis} initial="initial" animate="animate" exit="exit"
+                <m.div key={session.id} custom={dir} variants={axis} initial="initial" animate="animate" exit="exit"
                   className="md:grid md:min-h-full md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)]">
                   {/* Left rail: the cell stretches (its colour fills the column), the inner part sticks. */}
                   <div className="bg-tide-warm md:border-r md:border-tide-border">
@@ -269,11 +269,11 @@ export default function SessionDialog({ session, prev, next, text, onClose, onGo
                       <p className="font-display text-lg italic text-tide-mutedOnLight">{t.empty}</p>
                     )}
                   </div>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

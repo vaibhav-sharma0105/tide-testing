@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import { Play } from 'lucide-react'
 import VideoLightbox from './VideoLightbox'
 import ablData from '../../data/abl-home.json'
@@ -17,7 +17,7 @@ export default function PromoVideo() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <motion.figure
+      <m.figure
         initial={reduce ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
@@ -53,7 +53,7 @@ export default function PromoVideo() {
             </span>
           </button>
         </div>
-      </motion.figure>
+      </m.figure>
 
       <VideoLightbox
         src={open ? `https://www.youtube.com/embed/${promo.youtubeId}?autoplay=1&rel=0` : null}

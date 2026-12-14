@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, BookOpen, Compass, HeartHandshake, Layers, Library, Network, School, Shapes, Sprout, Users } from 'lucide-react'
 import SeoHead from '../../components/ui/SeoHead'
 import PageHero from '../../components/ui/PageHero'
@@ -107,25 +107,25 @@ export default function AblHome() {
               ].map((cell, i) => {
                 const Icon = STAT_ICONS[i]
                 return (
-                  <motion.div key={cell.key} {...fadeUp(i * 0.08)} className="flex flex-col items-center">
+                  <m.div key={cell.key} {...fadeUp(i * 0.08)} className="flex flex-col items-center">
                     <span className="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-primary-light text-primary-dark" aria-hidden="true">
                       <Icon className="h-4 w-4" />
                     </span>
                     {cell}
-                  </motion.div>
+                  </m.div>
                 )
               })}
           </div>
 
           {/* Freshness is reassurance, not a headline number: a quiet chip under the stats */}
           {formatDate(snapshot.lastUpdated) && (
-            <motion.p {...fadeUp(0.3)} className="mt-8 flex items-center justify-center gap-2 text-center font-body text-xs text-tide-muted">
+            <m.p {...fadeUp(0.3)} className="mt-8 flex items-center justify-center gap-2 text-center font-body text-xs text-tide-muted">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping [animation-iteration-count:5] rounded-full bg-emerald-500/50 motion-reduce:animate-none" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
               </span>
               <span>{ablData.stats.lastSynced} {formatDate(snapshot.lastUpdated)}</span>
-            </motion.p>
+            </m.p>
           )}
         </div>
       </section>
@@ -135,7 +135,7 @@ export default function AblHome() {
         <div className="max-w-6xl mx-auto grid items-start gap-12 lg:grid-cols-2 lg:items-stretch lg:gap-16">
           {/* On wide screens the button sits at the foot of the column, level with the bottom of the
               boxes beside it, so both columns share the same top and bottom edges. */}
-          <motion.div {...fadeUp()} className="lg:flex lg:flex-col">
+          <m.div {...fadeUp()} className="lg:flex lg:flex-col">
             <h2 className="mb-6 font-display text-3xl font-semibold leading-tight text-tide-text text-balance md:text-4xl">{ablData.about.title}</h2>
             {/* one block, one voice: the idea in full colour, the rest softer, same size and measure */}
             <div className="mb-9 max-w-prose space-y-4 border-l-2 border-accent pl-6 font-body text-base leading-relaxed md:text-lg">
@@ -149,11 +149,11 @@ export default function AblHome() {
               {ablData.about.browseButton}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
-          </motion.div>
+          </m.div>
 
           <div className="space-y-5">
           {/* The reach: one card, the two figures side by side, the caption saying where they come from */}
-          <motion.div {...fadeUp(0.1)} className="rounded-3xl border border-tide-border bg-white px-5 py-3.5 shadow-card md:px-6">
+          <m.div {...fadeUp(0.1)} className="rounded-3xl border border-tide-border bg-white px-5 py-3.5 shadow-card md:px-6">
             <div className="grid grid-cols-2 divide-x divide-tide-border">
               {ablData.about.reach.map((r, i) => {
                 const Icon = REACH_ICONS[i] || School
@@ -173,9 +173,9 @@ export default function AblHome() {
             {ablData.about.reachCaption && (
               <p className="mt-3 border-t border-tide-border pt-2.5 text-center font-body text-sm italic text-tide-muted">{ablData.about.reachCaption}</p>
             )}
-          </motion.div>
+          </m.div>
 
-          <motion.div {...fadeUp(0.2)} className="rounded-3xl border border-tide-border bg-white px-6 py-5 shadow-card md:px-7 md:py-6">
+          <m.div {...fadeUp(0.2)} className="rounded-3xl border border-tide-border bg-white px-6 py-5 shadow-card md:px-7 md:py-6">
             <h3 className="mb-2 font-display text-xl font-semibold text-tide-text">{ablData.about.whyTitle}</h3>
             <span className="mb-2 block h-0.5 w-10 bg-accent" aria-hidden="true" />
             <ul>
@@ -191,27 +191,27 @@ export default function AblHome() {
                 )
               })}
             </ul>
-          </motion.div>
+          </m.div>
           </div>
         </div>
       </section>
 
       {/* Gallery: a slow strip of sessions and materials, the proof between the idea and the action */}
       <section className="overflow-hidden border-t border-tide-border bg-tide-warm py-16 md:py-20">
-        <motion.div {...fadeUp()} className="mx-auto mb-10 max-w-3xl px-4 text-center md:mb-12">
+        <m.div {...fadeUp()} className="mx-auto mb-10 max-w-3xl px-4 text-center md:mb-12">
           <span className="mx-auto mb-5 block h-0.5 w-10 bg-accent" aria-hidden="true" />
           <h2 className="font-display text-3xl font-semibold leading-tight text-tide-text text-balance md:text-4xl">{ablData.gallery.title}</h2>
           <p className="mx-auto mt-3 max-w-xl font-body text-base leading-relaxed text-tide-muted md:text-lg">{ablData.gallery.subtitle}</p>
-        </motion.div>
+        </m.div>
         <PhotoStrip />
       </section>
 
       {/* Resource type cards: where it all leads */}
       <section className="section-padding bg-white border-t border-tide-border">
         <div className="max-w-5xl mx-auto">
-          <motion.div {...fadeUp()} className="mb-12 text-center md:mb-14">
+          <m.div {...fadeUp()} className="mb-12 text-center md:mb-14">
             <h2 className="font-display text-3xl font-semibold leading-tight text-tide-text text-balance md:text-4xl lg:text-5xl">{ablData.resourceTypes.title}</h2>
-          </motion.div>
+          </m.div>
 
           {/* Up to TYPE_COMPACT_AFTER types: large cards, the last row centred (7 types = 4 + 3). */}
           {TYPES.length > 0 && TYPES.length <= TYPE_COMPACT_AFTER && (
@@ -220,7 +220,7 @@ export default function AblHome() {
                 const style = getTabStyle(tab)
                 const colors = getTypeColors(tab)
                 return (
-                  <motion.div key={value} {...fadeUp(i * 0.08)} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
+                  <m.div key={value} {...fadeUp(i * 0.08)} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
                     <Link
                       to={`/pramaan/resource-centre?type=${encodeURIComponent(value)}`}
                       {...TILT}
@@ -240,7 +240,7 @@ export default function AblHome() {
                         <span className="font-semibold text-tide-text">{count}</span> {count === 1 ? (ablData.resourceTypes.resourcesCountOne ?? ablData.resourceTypes.resourcesCount) : ablData.resourceTypes.resourcesCount}
                       </div>
                     </Link>
-                  </motion.div>
+                  </m.div>
                 )
               })}
             </div>
@@ -249,7 +249,7 @@ export default function AblHome() {
           {/* More than TYPE_COMPACT_AFTER types: one centred wrap of pills in each type's own colour,
               largest first; a pill fills with its colour on hover. */}
           {TYPES.length > TYPE_COMPACT_AFTER && (
-            <motion.ul {...fadeUp()} className="flex flex-wrap justify-center gap-2.5 md:gap-3">
+            <m.ul {...fadeUp()} className="flex flex-wrap justify-center gap-2.5 md:gap-3">
               {[...TYPES].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)).map(({ tab, value, label, count }) => {
                 const colors = getTypeColors(tab)
                 return (
@@ -270,7 +270,7 @@ export default function AblHome() {
                   </li>
                 )
               })}
-            </motion.ul>
+            </m.ul>
           )}
 
         </div>

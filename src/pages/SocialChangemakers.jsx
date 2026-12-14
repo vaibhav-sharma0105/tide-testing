@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { motion, useAnimation, useInView, useReducedMotion } from 'framer-motion'
+import { m, useAnimation, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowLeft, CalendarDays, GraduationCap, Leaf, Lightbulb, Pause, Play, RotateCcw, Sprout, User, Users } from 'lucide-react'
 import SeoHead from '../components/ui/SeoHead'
 import PageHero from '../components/ui/PageHero'
@@ -130,7 +130,7 @@ function Intro() {
   return (
     <section className="section-padding bg-tide-bg">
       <div className="max-w-5xl mx-auto">
-        <motion.div {...fadeUp()} className="mb-10 max-w-3xl md:mb-12">
+        <m.div {...fadeUp()} className="mb-10 max-w-3xl md:mb-12">
           <Link
             to={meta.backHref}
             className="group inline-flex items-center gap-2 font-body text-sm font-semibold text-tide-muted underline-offset-4 transition-colors hover:text-primary-dark hover:underline"
@@ -138,15 +138,15 @@ function Intro() {
             <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" aria-hidden="true" />
             {meta.backLabel}
           </Link>
-        </motion.div>
+        </m.div>
 
-        <motion.header {...fadeUp()} className="mb-10 max-w-3xl md:mb-12">
+        <m.header {...fadeUp()} className="mb-10 max-w-3xl md:mb-12">
           <p className="mb-3 flex items-center gap-3 font-body text-xs font-bold uppercase tracking-[0.18em] text-accent-deeper">
             <span aria-hidden="true" className="h-px w-8 bg-accent-deeper" />
             {intro.eyebrow}
           </p>
           <h2 className="font-display text-3xl font-semibold leading-tight text-tide-text md:text-4xl">{intro.heading}</h2>
-        </motion.header>
+        </m.header>
 
         <div className="relative max-w-3xl">
           {!reduce && (
@@ -179,7 +179,7 @@ function Intro() {
           {sentences.map((text, i) => {
             const stop = STOPS[i]
             return (
-              <motion.li key={text} {...fadeUp(i * 0.08)} className="relative pb-10 pl-[4.5rem] last:pb-0 md:pl-24">
+              <m.li key={text} {...fadeUp(i * 0.08)} className="relative pb-10 pl-[4.5rem] last:pb-0 md:pl-24">
                 <span
                   ref={(el) => { pinRefs.current[i] = el }}
                   className={`absolute left-0 top-0 z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 ${stop.final ? 'bg-navy' : 'bg-white'}`}
@@ -197,7 +197,7 @@ function Intro() {
                     <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
                   </Button>
                 )}
-              </motion.li>
+              </m.li>
             )
           })}
         </ol>
@@ -224,7 +224,7 @@ function ProfileCard({ index, beat, reduce }) {
   }, [beat])
 
   return (
-    <motion.li
+    <m.li
       {...fadeUp((index % 3) * 0.1)}
       {...TILT}
       className="group"
@@ -238,7 +238,7 @@ function ProfileCard({ index, beat, reduce }) {
           <span className="block h-2 w-10 rounded-full bg-tide-border" />
         </span>
         {!reduce && (
-          <motion.span
+          <m.span
             className="pointer-events-none absolute inset-y-0 -inset-x-1/4 bg-gradient-to-r from-transparent via-white/60 to-transparent"
             initial={{ x: '-130%', opacity: 0 }}
             animate={sheen}
@@ -258,7 +258,7 @@ function ProfileCard({ index, beat, reduce }) {
         </div>
       </div>
       </div>
-    </motion.li>
+    </m.li>
   )
 }
 
@@ -280,12 +280,12 @@ function PlaceholderProfiles() {
   return (
     <section id="profiles" className="section-padding border-t border-tide-border bg-tide-warm">
       <div className="max-w-5xl mx-auto">
-        <motion.div {...fadeUp()} className="mb-10 text-center md:mb-12">
+        <m.div {...fadeUp()} className="mb-10 text-center md:mb-12">
           <span className="mb-4 inline-block rounded-full border border-accent-dark/40 bg-accent-faint px-3 py-1 font-body text-xs font-semibold uppercase tracking-widest text-accent-deeper">
             {comingSoon.badge}
           </span>
           <p className="mx-auto max-w-xl font-body text-lg leading-relaxed text-tide-muted">{grid.note}</p>
-        </motion.div>
+        </m.div>
         <ul ref={gridRef} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {Array.from({ length: PLACEHOLDER_COUNT }, (_, i) => (
             <ProfileCard key={i} index={i} beat={beat} reduce={reduce} />
@@ -370,10 +370,10 @@ function Profiles({ batches }) {
   return (
     <section id="profiles" className="section-padding border-t border-tide-border bg-tide-warm">
       <div className="mx-auto max-w-5xl">
-        <motion.header {...fadeUp()} className="mb-8 max-w-2xl md:mb-10">
+        <m.header {...fadeUp()} className="mb-8 max-w-2xl md:mb-10">
           <h2 className="font-display text-3xl font-semibold leading-tight text-tide-text md:text-4xl">{text.list.heading}</h2>
           <p className="mt-3 font-body text-base leading-relaxed text-tide-muted md:text-lg">{text.list.intro}</p>
-        </motion.header>
+        </m.header>
 
         <div role="search" className="rounded-2xl border border-tide-border bg-white p-4 shadow-card sm:p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end">

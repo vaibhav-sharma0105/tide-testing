@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { imgSrc } from '../../utils/imgSrc'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
@@ -39,7 +39,7 @@ export default function Lightbox({ images, currentIndex, onClose, onPrev, onNext
   const multi  = total > 1
 
   return (
-    <motion.div
+    <m.div
       ref={containerRef}
       role="dialog"
       aria-modal="true"
@@ -48,7 +48,7 @@ export default function Lightbox({ images, currentIndex, onClose, onPrev, onNext
       onClick={onClose}
     >
       {/* ── backdrop: the tint and the blur ease in together (fading a parent that holds a backdrop-filter pops) ── */}
-      <motion.div
+      <m.div
         className="absolute inset-0"
         initial={{ ...CLEAR }}
         animate={translucent ? TRANSLUCENT : OPAQUE}
@@ -57,7 +57,7 @@ export default function Lightbox({ images, currentIndex, onClose, onPrev, onNext
       />
 
       {/* ── top bar ────────────────────────────────────────────── */}
-      <motion.div {...FADE} className="absolute top-0 left-0 right-0 flex items-center justify-between px-5 pt-5 pb-3 z-10">
+      <m.div {...FADE} className="absolute top-0 left-0 right-0 flex items-center justify-between px-5 pt-5 pb-3 z-10">
         {/* counter */}
         {multi && (
           <span className="font-body text-xs font-semibold text-white/50 tracking-widest tabular-nums">
@@ -74,33 +74,33 @@ export default function Lightbox({ images, currentIndex, onClose, onPrev, onNext
         >
           <X className="w-4 h-4" />
         </button>
-      </motion.div>
+      </m.div>
 
       {/* ── prev / next arrows ─────────────────────────────────── */}
       {multi && (
         <>
-          <motion.button
+          <m.button
             {...FADE}
             onClick={e => { e.stopPropagation(); onPrev() }}
             className="absolute left-3 md:left-6 z-10 w-11 h-11 rounded-full flex items-center justify-center text-white/55 hover:text-white border border-white/12 hover:border-white/30 hover:bg-white/8 transition-all duration-200"
             aria-label={ui.lightbox.previous}
           >
             <ChevronLeft className="w-5 h-5" />
-          </motion.button>
-          <motion.button
+          </m.button>
+          <m.button
             {...FADE}
             onClick={e => { e.stopPropagation(); onNext() }}
             className="absolute right-3 md:right-6 z-10 w-11 h-11 rounded-full flex items-center justify-center text-white/55 hover:text-white border border-white/12 hover:border-white/30 hover:bg-white/8 transition-all duration-200"
             aria-label={ui.lightbox.next}
           >
             <ChevronRight className="w-5 h-5" />
-          </motion.button>
+          </m.button>
         </>
       )}
 
       {/* ── image ──────────────────────────────────────────────── */}
       <AnimatePresence mode="wait">
-        <motion.figure
+        <m.figure
           key={currentIndex}
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -116,12 +116,12 @@ export default function Lightbox({ images, currentIndex, onClose, onPrev, onNext
             style={{ boxShadow: '0 32px 96px rgba(0,0,0,0.55), 0 4px 16px rgba(0,0,0,0.35)' }}
             draggable={false}
           />
-        </motion.figure>
+        </m.figure>
       </AnimatePresence>
 
       {/* ── dot strip ──────────────────────────────────────────── */}
       {multi && total <= 20 && (
-        <motion.div {...FADE} className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
+        <m.div {...FADE} className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
           {images.map((_, i) => (
             <button
               key={i}
@@ -134,8 +134,8 @@ export default function Lightbox({ images, currentIndex, onClose, onPrev, onNext
               aria-label={ui.lightbox.goTo.replace('{n}', i + 1)}
             />
           ))}
-        </motion.div>
+        </m.div>
       )}
-    </motion.div>
+    </m.div>
   )
 }

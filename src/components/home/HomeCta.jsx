@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowRight, Heart, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { fadeUp } from '../../utils/motionPresets'
@@ -14,7 +14,7 @@ const tilt = tiltHandler(6, 5)
 
 function Door({ to, label, icon: Icon, accent, delay }) {
   return (
-    <motion.li {...fadeUp(delay)}>
+    <m.li {...fadeUp(delay)}>
       <Link
         to={to}
         onPointerMove={tilt}
@@ -39,7 +39,7 @@ function Door({ to, label, icon: Icon, accent, delay }) {
           </span>
         </div>
       </Link>
-    </motion.li>
+    </m.li>
   )
 }
 
@@ -61,10 +61,10 @@ export default function HomeCta({ cta }) {
 
       <div className="section-padding relative z-10">
         <div className="container-wide mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <motion.div {...fadeUp()}>
+          <m.div {...fadeUp()}>
             <h2 className="display-md text-white text-balance">{cta.sectionTitle}</h2>
             <p className="body-lg mt-4 max-w-lg text-white/80">{cta.body}</p>
-          </motion.div>
+          </m.div>
           <ul className="grid gap-4 sm:grid-cols-2">
             <Door to={cta.volunteerHref} label={cta.volunteerLabel} icon={Users} delay={0.1} />
             <Door to={cta.donateHref} label={cta.donateLabel} icon={Heart} accent delay={0.2} />

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import SeoHead from '../../components/ui/SeoHead'
 import PageHero from '../../components/ui/PageHero'
@@ -33,7 +33,7 @@ function Tile({ delay = 0, className = '', children }) {
     viewport: { once: true, margin: '-40px' },
     transition: { duration: 0.55, delay, ease: EASE },
   }
-  return <motion.div {...motionProps} {...TILT} className={className}>{children}</motion.div>
+  return <m.div {...motionProps} {...TILT} className={className}>{children}</m.div>
 }
 
 /* Small "opens LinkedIn" badge. Always visible on touch; on hover-capable

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useAnimation, useReducedMotion } from 'framer-motion'
+import { m, useAnimation, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { BookOpen, Users, Briefcase, ArrowRight, ArrowUpRight, ExternalLink, Mail } from 'lucide-react'
 import SeoHead from '../../components/ui/SeoHead'
@@ -84,8 +84,8 @@ function PinThread({ pts, reduce }) {
         // The shadow is a second, offset stroke: far cheaper to repaint than a CSS filter on a moving path.
         return (
           <g key={i}>
-            <motion.path {...move} stroke="rgba(13,31,60,0.22)" style={{ transform: 'translateY(2.5px)' }} />
-            <motion.path {...move} stroke="#D97706" />
+            <m.path {...move} stroke="rgba(13,31,60,0.22)" style={{ transform: 'translateY(2.5px)' }} />
+            <m.path {...move} stroke="#D97706" />
           </g>
         )
       })}
@@ -107,7 +107,7 @@ function Pin({ color, pinRef }) {
 // hover, and swings again on a touch tap (a finger can't hover).
 function Swing({ as = 'div', tilt, kick, delay, reduce, className, style, children }) {
   const controls = useAnimation()
-  const Tag = motion[as]
+  const Tag = m[as]
   const swing = (e) => {
     if (reduce || e?.pointerType === 'mouse') return
     controls.start({ rotate: [tilt + kick, tilt], transition: PENDULUM })
@@ -228,7 +228,7 @@ function PhotoWall({ images }) {
         }
         // Taped: fixed in place, only fades in.
         return (
-          <motion.figure
+          <m.figure
             key={item.src}
             className={className}
             style={{ rotate: p.tilt }}
@@ -239,7 +239,7 @@ function PhotoWall({ images }) {
           >
             {img}
             <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 rotate-[-3deg] w-14 h-5 bg-amber-200/80 border-x border-dashed border-amber-300/70 shadow-sm" aria-hidden="true" />
-          </motion.figure>
+          </m.figure>
         )
       })}
 
@@ -268,7 +268,7 @@ export default function Volunteer() {
       {/* Section 1: volunteer / intern — warm, photo-led */}
       <section className="section-padding bg-tide-bg overflow-x-clip">
         <div className="max-w-5xl mx-auto grid md:grid-cols-[1.05fr_0.95fr] gap-14 lg:gap-20 items-center">
-          <motion.div {...fadeUp()}>
+          <m.div {...fadeUp()}>
             <p className="flex items-center gap-3 text-sm font-body font-semibold text-primary-dark mb-4">
               <span className="h-0.5 w-8 bg-accent" aria-hidden="true" />
               {volunteer.sectionBadge}
@@ -282,7 +282,7 @@ export default function Volunteer() {
             <Button href={volunteer.ctaHref} external size="lg">
               {volunteer.ctaLabel} <ArrowRight className="w-4 h-4" />
             </Button>
-          </motion.div>
+          </m.div>
 
           <Collage images={volunteer.images} stat={site.livesImpacted} statLabel={volunteer.statLabel} />
         </div>
@@ -291,7 +291,7 @@ export default function Volunteer() {
       {/* Section 2: join the team */}
       <section className="section-padding bg-tide-warm overflow-x-clip">
         <div className="max-w-5xl mx-auto grid md:grid-cols-[0.95fr_1.05fr] gap-14 lg:gap-20 items-center">
-          <motion.div {...fadeUp()}>
+          <m.div {...fadeUp()}>
             <p className="flex items-center gap-3 text-sm font-body font-semibold text-primary-dark mb-4">
               <span className="h-0.5 w-8 bg-accent" aria-hidden="true" />
               {join.sectionBadge}
@@ -314,7 +314,7 @@ export default function Volunteer() {
               <span>{join.contactLabel}</span>
               <a href={`mailto:${join.contactEmail}`} className="font-semibold text-primary-dark hover:underline">{join.contactEmail}</a>
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="md:order-first">
             <PhotoWall images={join.images} />

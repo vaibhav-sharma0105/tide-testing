@@ -8,7 +8,7 @@ import { LOOP_BUDGET_MS } from '../utils/motionPresets'
  * looping animation plays for a few seconds and comes to rest:
  *
  *   const looping = useLoopWindow(inView)
- *   <motion.div animate={looping ? { y: [0, -6, 0] } : { y: 0 }} transition={{ repeat: Infinity, … }} />
+ *   <m.div animate={looping ? { y: [0, -6, 0] } : { y: 0 }} transition={{ repeat: Infinity, … }} />
  *
  * Reduced motion is handled by the caller as before (these loops don't start at all).
  */

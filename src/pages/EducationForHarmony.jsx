@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, ExternalLink, Mail, Maximize2, Play, Sprout } from 'lucide-react'
 import SeoHead from '../components/ui/SeoHead'
 import PageHero from '../components/ui/PageHero'
@@ -29,7 +29,7 @@ function Highlight({ text, words }) {
 function AimRow({ aim, first, last, active, dimmed, onEnter, onLeave, onTap }) {
   const [seen, setSeen] = useState(false)
   return (
-    <motion.li
+    <m.li
       {...fadeUp()}
       onViewportEnter={() => setSeen(true)}
       onPointerEnter={onEnter}
@@ -37,7 +37,7 @@ function AimRow({ aim, first, last, active, dimmed, onEnter, onLeave, onTap }) {
       onPointerDown={onTap}
       className={`relative cursor-default pl-8 transition-opacity duration-300 motion-reduce:transition-none ${dimmed ? 'opacity-[0.72]' : ''}`}
     >
-      <motion.span
+      <m.span
         className={`absolute left-[4px] w-0.5 bg-accent-dark/55 ${first ? 'top-[1.65rem] bottom-0' : last ? 'top-0 h-[1.65rem]' : 'inset-y-0'}`}
         aria-hidden="true"
         initial={{ clipPath: 'inset(0 0 100% 0)' }}
@@ -53,7 +53,7 @@ function AimRow({ aim, first, last, active, dimmed, onEnter, onLeave, onTap }) {
       <div className={`py-3.5 ${last ? '' : 'border-b border-tide-border'}`}>
         <span className={`block font-body text-[15px] leading-relaxed text-tide-text transition-transform duration-300 motion-reduce:transition-none ${active ? 'translate-x-1' : ''}`}>{aim}</span>
       </div>
-    </motion.li>
+    </m.li>
   )
 }
 
@@ -87,7 +87,7 @@ function Intro() {
         {/* One layered object (src/index.css .tilt-depth-*): photo and card tilt together towards the mouse;
             the card floats 40px above the photo, so it slides against it; the picture drifts inside its
             frame like a window. Gentle angles (long text). tilt-3d sits on a child: fadeUp owns this transform. */}
-        <motion.div {...fadeUp()} {...tiltProps(5, 4)} className="group relative self-center">
+        <m.div {...fadeUp()} {...tiltProps(5, 4)} className="group relative self-center">
           <div className="tilt-3d tilt-lift">
             <div className="tilt-depth-photo relative aspect-[16/10] overflow-hidden rounded-3xl shadow-card">
               <Photo src={intro.image} alt="" aria-hidden="true" className="tilt-depth-img h-full w-full object-cover object-[74%_center]" />
@@ -101,14 +101,14 @@ function Intro() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.div {...fadeUp(0.1)} className="flex flex-col justify-center">
+        <m.div {...fadeUp(0.1)} className="flex flex-col justify-center">
           <p className="font-display text-2xl md:text-3xl leading-snug text-tide-text text-balance mb-6">
             <Highlight text={intro.lead} words={intro.leadHighlights} />
           </p>
           <Aims aims={intro.aims} />
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )
@@ -129,16 +129,16 @@ function Cares() {
   return (
     <section className="section-padding bg-navy">
       <div className="max-w-6xl mx-auto">
-        <motion.h2 {...fadeUp()} className="font-display text-3xl md:text-4xl font-semibold leading-tight text-white text-balance max-w-3xl mb-12 md:mb-14">
+        <m.h2 {...fadeUp()} className="font-display text-3xl md:text-4xl font-semibold leading-tight text-white text-balance max-w-3xl mb-12 md:mb-14">
           {cares.title}
-        </motion.h2>
+        </m.h2>
 
         <div className="grid lg:grid-cols-[1fr_1fr] gap-12 lg:gap-14 items-center">
           <ol className="order-2 lg:order-1">
             {cares.dimensions.map((d, i) => {
               const lit = active === i
               return (
-                <motion.li
+                <m.li
                   key={d.key}
                   {...fadeUp(i * 0.06)}
                   onPointerEnter={(e) => { if (e.pointerType === 'mouse') on.hover(i) }}
@@ -152,12 +152,12 @@ function Cares() {
                     <span className="block font-display text-lg font-semibold text-white">{d.name}</span>
                     <span className="mt-1 block font-body text-sm leading-relaxed text-white/70">{d.desc}</span>
                   </span>
-                </motion.li>
+                </m.li>
               )
             })}
           </ol>
 
-          <motion.figure
+          <m.figure
             {...fadeUp(0.1)}
             className="order-1 lg:order-2 mx-auto w-full max-w-[520px] lg:max-w-none rounded-3xl bg-white p-5 md:p-7 shadow-float ring-1 ring-white/20"
           >
@@ -169,7 +169,7 @@ function Cares() {
               loading="lazy"
               className="h-auto w-full"
             />
-          </motion.figure>
+          </m.figure>
         </div>
       </div>
     </section>
@@ -186,7 +186,7 @@ function EcoRow({ item, last, index, reduce }) {
   const [seen, setSeen] = useState(false)
   const [focus, setFocus] = useState(false)
   return (
-    <motion.li
+    <m.li
       {...fadeUp()}
       onViewportEnter={() => setSeen(true)}
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') setFocus(true) }}
@@ -198,7 +198,7 @@ function EcoRow({ item, last, index, reduce }) {
       {last ? (
         <span className="absolute left-[7px] top-[2.9rem] h-14 border-l-2 border-dashed border-accent-dark/60" aria-hidden="true" />
       ) : (
-        <motion.span
+        <m.span
           className="absolute left-[7px] top-[2.9rem] bottom-0 w-0.5 bg-accent-dark"
           aria-hidden="true"
           initial={reduce ? false : { clipPath: 'inset(0 0 100% 0)' }}
@@ -256,7 +256,7 @@ function EcoRow({ item, last, index, reduce }) {
           )}
         </div>
       </div>
-    </motion.li>
+    </m.li>
   )
 }
 
@@ -266,12 +266,12 @@ function Ecosystem() {
   return (
     <section className="section-padding bg-white">
       <div className="max-w-5xl mx-auto">
-        <motion.div {...fadeUp()} className="mb-8 md:mb-10">
+        <m.div {...fadeUp()} className="mb-8 md:mb-10">
           <span className="block h-0.5 w-10 bg-accent mb-5" aria-hidden="true" />
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight text-tide-text text-balance">
             {ecosystem.title}
           </h2>
-        </motion.div>
+        </m.div>
         <ol>
           {ecosystem.items.map((item, i) => (
             <EcoRow key={item.name} item={item} index={i} last={i === ecosystem.items.length - 1} reduce={reduce} />
@@ -289,10 +289,10 @@ function Video() {
   return (
     <section id="glimpses" className="section-padding bg-tide-warm">
       <div className="max-w-4xl mx-auto">
-        <motion.h2 {...fadeUp()} className="mb-10 text-center font-display text-3xl md:text-4xl font-semibold leading-tight text-tide-text text-balance">
+        <m.h2 {...fadeUp()} className="mb-10 text-center font-display text-3xl md:text-4xl font-semibold leading-tight text-tide-text text-balance">
           {video.title}
-        </motion.h2>
-        <motion.div
+        </m.h2>
+        <m.div
           initial={{ opacity: 0, y: 24, rotate: -1.5 }}
           whileInView={{ opacity: 1, y: 0, rotate: -0.8 }}
           viewport={{ once: true }}
@@ -326,7 +326,7 @@ function Video() {
               </button>
             )}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )
@@ -365,7 +365,7 @@ function Screen({ url, title, reduce, still }) {
       <div className="col-span-3 rounded-lg bg-white p-4 shadow-sm md:p-6">
         <div className="flex h-40 items-end gap-2 md:h-64 md:gap-4">
           {BARS.map((h, i) => (
-            <motion.span
+            <m.span
               key={i}
               className={`flex-1 origin-bottom rounded-t ${i === BARS.length - 2 ? 'bg-accent' : 'bg-primary/70'}`}
               style={{ height: `${h}%` }}
@@ -388,15 +388,15 @@ function Dashboard() {
   return (
     <section className="section-padding border-t border-tide-border bg-white">
       <div className="max-w-6xl mx-auto">
-        <motion.div {...fadeUp()} className="mb-8 md:mb-10">
+        <m.div {...fadeUp()} className="mb-8 md:mb-10">
           <div className="max-w-xl">
             <span className="block h-0.5 w-10 bg-accent mb-5" aria-hidden="true" />
             <h2 className="mb-3 font-display text-3xl md:text-4xl font-semibold leading-tight text-tide-text text-balance">{dashboard.title}</h2>
             <p className="font-body text-lg leading-relaxed text-tide-muted">{dashboard.body}</p>
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.div {...fadeUp(0.1)} className="relative h-[520px] overflow-hidden sm:h-[580px]">
+        <m.div {...fadeUp(0.1)} className="relative h-[520px] overflow-hidden sm:h-[580px]">
           <Screen url={dashboard.embedUrl} title={dashboard.title} reduce={reduce} />
           <a
             href={dashboard.ctaHref}
@@ -412,7 +412,7 @@ function Dashboard() {
               {canHover ? <ArrowUpRight className="h-4 w-4" aria-hidden="true" /> : <Maximize2 className="h-4 w-4" aria-hidden="true" />}
             </span>
           </a>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )
@@ -545,7 +545,7 @@ function Rings({ reduce }) {
   }
 
   return (
-    <motion.div
+    <m.div
       ref={boxRef}
       className="relative mx-auto aspect-square w-full max-w-[300px] touch-manipulation select-none"
       onPointerEnter={(e) => touch(e, true)}
@@ -557,7 +557,7 @@ function Rings({ reduce }) {
     >
       <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="absolute inset-0 h-full w-full overflow-visible">
         {SHAPES.map((sh, i) => (
-          <motion.g
+          <m.g
             key={sh.stroke}
             style={{ transformOrigin: 'center', transformBox: 'fill-box' }}
             initial={reduce ? false : { opacity: 0, scale: 0.4 }}
@@ -573,10 +573,10 @@ function Rings({ reduce }) {
               strokeWidth="2"
               strokeLinejoin="round"
             />
-          </motion.g>
+          </m.g>
         ))}
       </svg>
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -586,7 +586,7 @@ function Collaborate() {
   return (
     <section className="section-padding border-t border-tide-border bg-tide-bg">
       <div className="max-w-5xl mx-auto grid items-center gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-16">
-        <motion.div {...fadeUp()}>
+        <m.div {...fadeUp()}>
           <span className="block h-0.5 w-10 bg-accent mb-5" aria-hidden="true" />
           <h2 className="font-display text-3xl md:text-4xl font-semibold leading-tight text-tide-text text-balance mb-5">
             {collaborate.title}
@@ -596,7 +596,7 @@ function Collaborate() {
             <Mail className="h-4 w-4" aria-hidden="true" />
             {collaborate.ctaLabel}
           </Button>
-        </motion.div>
+        </m.div>
         <Rings reduce={reduce} />
       </div>
     </section>

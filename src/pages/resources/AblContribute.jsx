@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowUpRight, BookOpen, CheckCircle2, ClipboardList } from 'lucide-react'
 import SeoHead from '../../components/ui/SeoHead'
 import PageHero from '../../components/ui/PageHero'
@@ -42,11 +42,11 @@ export default function AblContribute() {
       {/* The invitation, then the three steps as one short journey */}
       <section className="section-padding bg-tide-bg">
         <div className="mx-auto max-w-5xl">
-          <motion.div {...fadeUp()} className="mx-auto mb-14 max-w-2xl text-center md:mb-16">
+          <m.div {...fadeUp()} className="mx-auto mb-14 max-w-2xl text-center md:mb-16">
             <span className="mx-auto mb-5 block h-0.5 w-10 bg-accent" aria-hidden="true" />
             <h2 className="mb-4 font-display text-3xl font-semibold leading-tight text-tide-text text-balance md:text-4xl">{ablContributeData.shareSection.title}</h2>
             <p className="font-body text-base leading-relaxed text-tide-muted md:text-lg">{ablContributeData.shareSection.body}</p>
-          </motion.div>
+          </m.div>
 
           <ol className="relative grid gap-6 sm:grid-cols-3 sm:gap-8">
             {/* the thread the steps hang from, running through the number badges (wide screens) */}
@@ -54,7 +54,7 @@ export default function AblContribute() {
             {steps.map((step, i) => {
               const Icon = STEP_ICONS[i] || BookOpen
               return (
-                <motion.li key={step.title} {...fadeUp(i * 0.12)} {...TILT} className="group relative">
+                <m.li key={step.title} {...fadeUp(i * 0.12)} {...TILT} className="group relative">
                   <div className="relative mx-auto mb-5 flex h-[4.2rem] w-[4.2rem] items-center justify-center rounded-full border-4 border-tide-bg bg-primary-dark font-display text-2xl font-bold text-white shadow-card transition-transform duration-300 group-hover:scale-105">
                     <span aria-hidden="true">{i + 1}</span>
                   </div>
@@ -66,7 +66,7 @@ export default function AblContribute() {
                     <h3 className="mb-2 font-display text-lg font-semibold text-tide-text">{step.title}</h3>
                     <p className="font-body text-sm leading-relaxed text-tide-muted">{step.desc}</p>
                   </div>
-                </motion.li>
+                </m.li>
               )
             })}
           </ol>
@@ -75,7 +75,7 @@ export default function AblContribute() {
 
       {/* The call to action, on its own dark panel so it is the one thing left to do */}
       <section className="border-t border-tide-border bg-white px-4 pb-20 pt-4 md:px-8 md:pb-28 lg:px-16">
-        <motion.div {...fadeUp()} className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-[#1c314d] px-6 py-12 text-center shadow-float md:px-12 md:py-14">
+        <m.div {...fadeUp()} className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-[#1c314d] px-6 py-12 text-center shadow-float md:px-12 md:py-14">
           {/* the council circles, the site's motif, quiet behind the text */}
           <svg viewBox="0 0 400 200" fill="none" className="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <circle cx="40" cy="30" r="80" fill="rgba(255,255,255,0.03)" stroke="#fff" strokeOpacity="0.1" strokeWidth="1.5" />
@@ -101,7 +101,7 @@ export default function AblContribute() {
               </div>
             )}
           </div>
-        </motion.div>
+        </m.div>
       </section>
     </>
   )

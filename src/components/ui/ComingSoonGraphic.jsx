@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 
 /**
  * The coming-soon illustration: three blocks drop in and settle (spring
@@ -95,7 +95,7 @@ export default function ComingSoonGraphic() {
   return (
     <svg width="140" height="120" viewBox="0 0 140 120" fill="none" className="mx-auto mb-6" aria-hidden="true">
       {!reduced && CLOUDS.map((c) => (
-        <motion.g
+        <m.g
           key={c.y}
           initial={{ x: c.from }}
           animate={{ x: c.to }}
@@ -107,24 +107,24 @@ export default function ComingSoonGraphic() {
             <ellipse cx="19" cy="5" rx="7" ry="4.5" />
             <ellipse cx="26" cy="8" rx="8" ry="3.8" />
           </g>
-        </motion.g>
+        </m.g>
       ))}
 
-      {!reduced && MOTES.map((m) => (
-        <motion.circle
-          key={m.x}
-          cx={m.x}
+      {!reduced && MOTES.map((mote) => (
+        <m.circle
+          key={mote.x}
+          cx={mote.x}
           cy="100"
-          r={m.size}
+          r={mote.size}
           fill="#A8D4F0"
           initial={{ opacity: 0, y: 0, x: 0 }}
-          animate={{ opacity: [0, 0.7, 0], y: -m.rise, x: [0, m.sway, 0] }}
-          transition={{ duration: m.duration, delay: m.delay, repeat: Infinity, ease: 'easeOut' }}
+          animate={{ opacity: [0, 0.7, 0], y: -mote.rise, x: [0, mote.sway, 0] }}
+          transition={{ duration: mote.duration, delay: mote.delay, repeat: Infinity, ease: 'easeOut' }}
         />
       ))}
 
       {BLOCKS.map((b, i) => (
-        <motion.rect
+        <m.rect
           key={b.x}
           x={b.x}
           y={b.y}
@@ -146,26 +146,26 @@ export default function ComingSoonGraphic() {
         />
       ))}
 
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.3 }}>
+      <m.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.3 }}>
         <line x1="70" y1="36" x2="70" y2="16" stroke="#15538A" strokeWidth="2" strokeLinecap="round" />
-        <motion.g
+        <m.g
           style={{ transformBox: 'fill-box', transformOrigin: '0% 50%' }}
           animate={gusting ? { scaleX: 1.14, rotate: -4 } : { scaleX: 1, rotate: 0 }}
           transition={gusting
             ? { duration: 0.3, ease: 'easeOut' }
             : { type: 'spring', stiffness: 150, damping: 5, mass: 0.6 }}
         >
-          <motion.path
+          <m.path
             fill="#F59E0B"
             initial={{ d: FLAG_SHAPES[0] }}
             animate={{ d: reduced ? FLAG_SHAPES[0] : FLAG_SHAPES }}
             transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', times: [0, 0.3, 0.62, 1] }}
           />
-        </motion.g>
+        </m.g>
 
         {!reduced && (
           <>
-            <motion.path
+            <m.path
               d="M100 17 C107 15 114 17 121 15"
               stroke="#A8D4F0"
               strokeWidth="1.5"
@@ -174,7 +174,7 @@ export default function ComingSoonGraphic() {
               animate={{ opacity: [0, 0.6, 0], x: [-3, 1, 5] }}
               transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', times: [0, 0.45, 1] }}
             />
-            <motion.path
+            <m.path
               d="M102 28 C108 26 114 28 119 27"
               stroke="#D4EBF8"
               strokeWidth="1.5"
@@ -187,7 +187,7 @@ export default function ComingSoonGraphic() {
         )}
 
         {streak && (
-          <motion.path
+          <m.path
             key={streak.id}
             d="M92 0 C100 -2 108 2 118 0"
             stroke="#A8D4F0"
@@ -198,7 +198,7 @@ export default function ComingSoonGraphic() {
             transition={{ duration: 1.5, ease: 'easeOut', times: [0, 0.4, 1] }}
           />
         )}
-      </motion.g>
+      </m.g>
     </svg>
   )
 }

@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useId, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { CalendarArrowDown, CalendarArrowUp, Check, ChevronDown, FileText, Search, X } from 'lucide-react'
 import { FOCUS_PILL } from '../library/LibraryDropdown'
 import { focusRing } from '../../utils/focusRing'
@@ -192,7 +192,7 @@ export function FilterMenu({
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
@@ -224,7 +224,7 @@ export function FilterMenu({
                 </Fragment>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

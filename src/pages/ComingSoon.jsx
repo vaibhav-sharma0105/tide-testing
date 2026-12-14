@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import Button from '../components/ui/Button'
 import ComingSoonGraphic from '../components/ui/ComingSoonGraphic'
@@ -38,12 +38,12 @@ export default function ComingSoon({ badge, title, message, ctaLabel, ctaHref })
         <div className="max-w-lg w-full mx-auto text-center">
           <ComingSoonGraphic />
 
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }}>
+          <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }}>
             <p className="font-body text-tide-muted leading-relaxed mb-8 max-w-md mx-auto">
               {copy.message}
             </p>
             <Button to={copy.ctaHref} variant="accent">{copy.ctaLabel}</Button>
-          </motion.div>
+          </m.div>
         </div>
       </section>
     </>

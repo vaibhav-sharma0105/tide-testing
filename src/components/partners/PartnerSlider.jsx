@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import PartnerCard from './PartnerCard'
 import { useConductedSlider } from './sliderConductor'
@@ -62,7 +62,7 @@ export default function PartnerSlider({ group, index, text, suspended = false, h
   const [playing, setPlaying] = useState(() => !SLIDES_START_PAUSED && !prefersReducedMotion())
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
-  const [m, setM] = useState({ overflows: false, start: true, end: false, ratio: 1, progress: 0, first: 1, last: 1 })
+  const [metrics, setMetrics] = useState({ overflows: false, start: true, end: false, ratio: 1, progress: 0, first: 1, last: 1 })
 
   const fill = (template) => template.replace('{group}', () => group.label)
   const count = group.partners.length
@@ -82,7 +82,7 @@ export default function PartnerSlider({ group, index, text, suspended = false, h
       first: first || 1,
       last: last || 1,
     }
-    setM(prev => (Object.keys(next).every(k => prev[k] === next[k]) ? prev : next))
+    setMetrics(prev => (Object.keys(next).every(k => prev[k] === next[k]) ? prev : next))
   }, [])
 
   useEffect(() => {
@@ -122,7 +122,7 @@ export default function PartnerSlider({ group, index, text, suspended = false, h
   useEffect(() => {
     member.current = {
       el: trackRef.current,
-      canMove: () => playing && !hovered && !focused && !suspended && m.overflows && Date.now() >= holdUntil.current,
+      canMove: () => playing && !hovered && !focused && !suspended && metrics.overflows && Date.now() >= holdUntil.current,
       advance,
     }
   })
@@ -136,20 +136,20 @@ export default function PartnerSlider({ group, index, text, suspended = false, h
     const rail = railRef.current
     if (!el || !rail) return
     const r = rail.getBoundingClientRect()
-    const thumb = r.width * m.ratio
+    const thumb = r.width * metrics.ratio
     const share = Math.min(1, Math.max(0, (clientX - r.left - thumb / 2) / Math.max(1, r.width - thumb)))
     el.scrollTo({ left: share * (el.scrollWidth - el.clientWidth), behavior: dragging.current ? 'auto' : behavior() })
   }
 
-  const fade = !m.overflows || focused ? '' : m.start ? FADE.right : m.end ? FADE.left : FADE.both
+  const fade = !metrics.overflows || focused ? '' : metrics.start ? FADE.right : metrics.end ? FADE.left : FADE.both
   const position = text.slider.position
-    .replace('{from}', String(m.first))
-    .replace('{to}', String(m.last))
+    .replace('{from}', String(metrics.first))
+    .replace('{to}', String(metrics.last))
     .replace('{total}', String(count))
   const btn = 'group/btn flex h-11 w-11 items-center justify-center rounded-full text-tide-text transition duration-200 hover:bg-primary-faint hover:text-primary-dark active:scale-90 disabled:pointer-events-none disabled:opacity-30 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60'
 
   return (
-    <motion.section ref={sectionRef} aria-labelledby={headingId} className="partner-row relative" {...reveal()}>
+    <m.section ref={sectionRef} aria-labelledby={headingId} className="partner-row relative" {...reveal()}>
       {/* The spine node (wide screens): this section's number, filled while it is the one being read. */}
       <span
         aria-hidden="true"
@@ -171,13 +171,13 @@ export default function PartnerSlider({ group, index, text, suspended = false, h
           </p>
         </div>
 
-        {m.overflows && (
+        {metrics.overflows && (
           <div className="flex flex-none items-center rounded-full border border-tide-border/80 bg-white p-1 shadow-[0_1px_2px_rgba(13,31,60,0.06),0_6px_16px_-8px_rgba(13,31,60,0.18)]">
-            <button type="button" className={btn} onClick={() => page(-1)} disabled={m.start} aria-label={fill(text.slider.previous)}>
+            <button type="button" className={btn} onClick={() => page(-1)} disabled={metrics.start} aria-label={fill(text.slider.previous)}>
               <ChevronLeft className="h-5 w-5 transition-transform duration-200 group-hover/btn:-translate-x-0.5" aria-hidden="true" />
             </button>
             <span className="hidden min-w-[4.75rem] px-1 text-center font-body text-xs font-semibold tabular-nums text-tide-mutedOnLight sm:block">{position}</span>
-            <button type="button" className={btn} onClick={() => page(1)} disabled={m.end} aria-label={fill(text.slider.next)}>
+            <button type="button" className={btn} onClick={() => page(1)} disabled={metrics.end} aria-label={fill(text.slider.next)}>
               <ChevronRight className="h-5 w-5 transition-transform duration-200 group-hover/btn:translate-x-0.5" aria-hidden="true" />
             </button>
             <span aria-hidden="true" className="mx-1 h-6 w-px bg-tide-border" />
@@ -213,7 +213,7 @@ export default function PartnerSlider({ group, index, text, suspended = false, h
       <ul
         ref={trackRef}
         // Focusable so the row can be scrolled with the arrow keys even where no card has a link.
-        tabIndex={m.overflows ? 0 : undefined}
+        tabIndex={metrics.overflows ? 0 : undefined}
         aria-label={fill(text.slider.listLabel)}
         onScroll={measure}
         onPointerEnter={() => setHovered(true)}
@@ -232,7 +232,7 @@ export default function PartnerSlider({ group, index, text, suspended = false, h
           // The slide-in moves an inner wrapper, never the <li>: a transformed <li> would shift its snap
           // point and leave the row scrolled a little on load.
           <li key={p.id} className="relative w-[40%] flex-none snap-start sm:w-44 lg:w-[11.5rem]">
-            <motion.div
+            <m.div
               className="h-full"
               initial={{ opacity: 0, x: 16 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -240,12 +240,12 @@ export default function PartnerSlider({ group, index, text, suspended = false, h
               transition={{ duration: 0.45, ease: EASE_OUT, delay: Math.min(i, 4) * 0.05 }}
             >
               <PartnerCard partner={p} text={text} tier={partnerTier(p.priority)} order={i} showLogo={nearScreen} />
-            </motion.div>
+            </m.div>
           </li>
         ))}
       </ul>
 
-      {m.overflows && (
+      {metrics.overflows && (
         <div
           ref={railRef}
           aria-hidden="true"
@@ -258,11 +258,11 @@ export default function PartnerSlider({ group, index, text, suspended = false, h
           <div className="relative h-1 w-full overflow-hidden rounded-full bg-tide-border/70 transition-[height] duration-200 group-hover/rail:h-1.5">
             <div
               className="absolute inset-y-0 rounded-full bg-gradient-to-r from-primary to-primary-mid transition-[left] duration-150 ease-out"
-              style={{ width: `${m.ratio * 100}%`, left: `${m.progress * (1 - m.ratio) * 100}%` }}
+              style={{ width: `${metrics.ratio * 100}%`, left: `${metrics.progress * (1 - metrics.ratio) * 100}%` }}
             />
           </div>
         </div>
       )}
-    </motion.section>
+    </m.section>
   )
 }

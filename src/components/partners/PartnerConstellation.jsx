@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { m, useInView, useReducedMotion } from 'framer-motion'
 import { getPartnerLogo } from '../../utils/partnerPhotos'
 import { useLoopWindow } from '../../hooks/useLoopWindow'
 
@@ -72,7 +72,7 @@ export default function PartnerConstellation({ partners }) {
           </radialGradient>
         </defs>
         {threads.map(({ i, d }, n) => (
-          <motion.path
+          <m.path
             key={i}
             d={d}
             fill="none"
@@ -93,7 +93,7 @@ export default function PartnerConstellation({ partners }) {
         ))}
       </svg>
       {items.map(({ p, slot, logo }, i) => (
-        <motion.div
+        <m.div
           key={p.id}
           className="absolute -translate-x-1/2 -translate-y-1/2"
           style={{ left: `${slot.x}%`, top: `${slot.y}%`, width: `${slot.s * 30}%` }}
@@ -101,7 +101,7 @@ export default function PartnerConstellation({ partners }) {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ type: 'spring', stiffness: 160, damping: 18, delay: 0.05 + Math.min(i, 6) * 0.04 }}
         >
-          <motion.div
+          <m.div
             className="relative aspect-square w-full overflow-hidden rounded-full bg-white shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)] ring-1 ring-white/40"
             animate={inView && looping ? { y: [0, i % 2 ? 7 : -7, 0] } : { y: 0 }}
             transition={{ duration: 5.5 + (i % 3) * 1.4, repeat: Infinity, ease: 'easeInOut', delay: i * 0.35 }}
@@ -117,16 +117,16 @@ export default function PartnerConstellation({ partners }) {
                 className="absolute inset-[16%] h-[68%] w-[68%] object-contain"
               />
             )}
-          </motion.div>
+          </m.div>
           {i === 0 && (
             // A slow ring that breathes out from the centre disc.
-            <motion.span
+            <m.span
               className="absolute inset-0 rounded-full ring-2 ring-white/30"
               animate={inView && looping ? { scale: [1, 1.35], opacity: [0.6, 0] } : { opacity: 0 }}
               transition={{ duration: 3.2, repeat: Infinity, ease: 'easeOut', delay: 1.4 }}
             />
           )}
-        </motion.div>
+        </m.div>
       ))}
     </div>
   )

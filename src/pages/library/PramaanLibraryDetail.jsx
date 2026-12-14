@@ -2,7 +2,7 @@ import { useState } from 'react'
 import LangText from '../../components/ui/LangText'
 import { textLang } from '../../utils/scriptLang'
 import { useParams, Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, BookOpen, Expand, ExternalLink, Play, ShoppingBag } from 'lucide-react'
 import { Helmet } from 'react-helmet-async'
 import SeoHead from '../../components/ui/SeoHead'
@@ -88,12 +88,12 @@ function Coverage({ grades, chapters, accent }) {
       {anyWithout && <p className="mt-3 text-xs font-body text-tide-muted">{fill(d.noChapterLegend, { mark: d.noChapterMark })}</p>}
       <AnimatePresence mode="wait">
         {active && (
-          <motion.div key={active.grade} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2 }} className="overflow-hidden">
+          <m.div key={active.grade} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2 }} className="overflow-hidden">
             <div className="mt-3 px-4 py-3 rounded-2xl bg-tide-subtle text-sm font-body text-tide-text/80">
               <span className="font-semibold text-tide-text">{gradeLabel(active.grade)}</span>
               {d.chapterSeparator}{active.list.join(', ')}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
@@ -231,8 +231,8 @@ export default function PramaanLibraryDetail() {
             </div>
 
             {/* Right: what it is (C, D), who owns it (K), video (I), more links (J), grade alignment */}
-            <motion.div className="min-w-0 space-y-6" initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.08 } } }}>
-              <motion.div variants={fadeUp} className="relative overflow-hidden rounded-3xl border border-tide-border bg-white p-6 shadow-card md:p-8">
+            <m.div className="min-w-0 space-y-6" initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.08 } } }}>
+              <m.div variants={fadeUp} className="relative overflow-hidden rounded-3xl border border-tide-border bg-white p-6 shadow-card md:p-8">
                 <span className={`absolute inset-x-0 top-0 h-1.5 ${accent.solid}`} aria-hidden="true" />
                 <div className="flex flex-col gap-7 md:flex-row md:items-start lg:flex-col lg:items-stretch xl:flex-row xl:items-start">
                   <div className="min-w-0 flex-1 space-y-5">
@@ -288,31 +288,31 @@ export default function PramaanLibraryDetail() {
                     </div>
                   )}
                 </div>
-              </motion.div>
+              </m.div>
 
               {resource.description && (
-                <motion.div variants={fadeUp} className="relative overflow-hidden rounded-3xl border border-tide-border bg-white p-6 pl-8 shadow-card md:p-8 md:pl-10">
+                <m.div variants={fadeUp} className="relative overflow-hidden rounded-3xl border border-tide-border bg-white p-6 pl-8 shadow-card md:p-8 md:pl-10">
                   <span className={`absolute inset-y-0 left-0 w-1.5 ${accent.solid}`} aria-hidden="true" />
                   <Eyebrow className={`${accent.eyebrow} mb-3`}>{d.about}</Eyebrow>
                   <p className="max-w-3xl font-body leading-relaxed text-tide-text">{resource.description}</p>
-                </motion.div>
+                </m.div>
               )}
 
               {extra.length > 0 && (
-                <motion.div variants={fadeUp} className="rounded-3xl border border-tide-border bg-white p-6 shadow-card md:p-8">
+                <m.div variants={fadeUp} className="rounded-3xl border border-tide-border bg-white p-6 shadow-card md:p-8">
                   <Eyebrow className={`${accent.eyebrow} mb-3`}>{d.additionalInfo}</Eyebrow>
                   <p className="font-body leading-relaxed text-tide-text break-words">
                     {extra.map((part, i) => part.href
                       ? <a key={i} href={part.href} target="_blank" rel="noopener noreferrer" className="text-primary-dark underline underline-offset-2 hover:text-primary-deeper">{part.text}</a>
                       : <span key={i}>{part.text}</span>)}
                   </p>
-                </motion.div>
+                </m.div>
               )}
 
-              <motion.div variants={fadeUp} className="rounded-3xl border border-tide-border bg-white p-6 shadow-card md:p-8 empty:hidden">
+              <m.div variants={fadeUp} className="rounded-3xl border border-tide-border bg-white p-6 shadow-card md:p-8 empty:hidden">
                 <Coverage grades={resource.grades} chapters={resource.chapters} accent={accent} />
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           </div>
         </div>
       </section>

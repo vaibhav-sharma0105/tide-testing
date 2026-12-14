@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { m, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import Button from '../ui/Button'
 import CountUpText from '../ui/CountUpText'
@@ -75,8 +75,8 @@ export default function HomeHero({ hero, site }) {
   return (
     // bg-navy matches the overlay's darkest tone: before the photo arrives the banner is a deliberate dark stage.
     <section ref={heroRef} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} className="relative flex min-h-[100svh] items-center overflow-hidden bg-navy">
-      <motion.div style={{ y: photoY }} className="absolute inset-0 -bottom-[12%] -top-[12%] will-change-transform">
-        <Photo as={motion.img}
+      <m.div style={{ y: photoY }} className="absolute inset-0 -bottom-[12%] -top-[12%] will-change-transform">
+        <Photo as={m.img}
           ref={heroImgRef}
           src={hero.backgroundImage}
           alt=""
@@ -87,12 +87,12 @@ export default function HomeHero({ hero, site }) {
           transition={{ duration: reduce ? 0.3 : 0.9, ease: EASE_OUT_EXPO }}
           className="h-full w-full object-cover object-center"
         />
-      </motion.div>
+      </m.div>
       <div className="absolute inset-0 photo-overlay-hero" />
       {/* A slow light from the top left, so the photo reads as lit, not just darkened. */}
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-primary/30 blur-[120px]" />
 
-      <motion.div style={{ opacity: copyOpacity }} className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-28 pt-32 md:px-8 md:pb-32 md:pt-40 lg:px-16">
+      <m.div style={{ opacity: copyOpacity }} className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-28 pt-32 md:px-8 md:pb-32 md:pt-40 lg:px-16">
         <div className="relative max-w-3xl">
           <div aria-hidden="true" className="hero-copy-scrim" />
           <h1 className="font-display text-[2.25rem] min-[360px]:text-[2.6rem] font-bold leading-[1.04] tracking-tight text-white text-balance sm:text-6xl lg:text-[5.25rem]">
@@ -103,7 +103,7 @@ export default function HomeHero({ hero, site }) {
               {hero.taglineHighlight}
               {/* A hand-drawn stroke under the key words, drawing itself once. */}
               <svg aria-hidden="true" viewBox="0 0 300 18" preserveAspectRatio="none" className="absolute -bottom-[0.32em] left-0 h-[0.28em] w-full overflow-visible">
-                <motion.path
+                <m.path
                   d="M3 12 C 60 4, 120 3, 180 7 S 270 13, 297 6"
                   fill="none"
                   stroke="currentColor"
@@ -148,32 +148,32 @@ export default function HomeHero({ hero, site }) {
         {/* Floating photos of the work (wide screens), moving with the mouse at two depths. */}
         <div aria-hidden="true" className="absolute right-16 top-1/2 hidden -translate-y-1/2 xl:block">
           <div className="relative h-[420px] w-[300px]">
-            <motion.div style={{ x: farX, y: farY }} className="absolute right-0 top-0 h-64 w-52">
-              <motion.div
+            <m.div style={{ x: farX, y: farY }} className="absolute right-0 top-0 h-64 w-52">
+              <m.div
                 initial={{ opacity: 0, x: 12, rotate: 3 }}
                 animate={{ opacity: 1, x: 0, rotate: 3 }}
                 transition={{ delay: 0.15, duration: 0.5, ease: EASE_OUT_EXPO }}
                 className="relative h-full w-full overflow-hidden rounded-2xl border-2 border-white/25 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]"
               >
                 <Photo src={hero.floatPhotos[0].src} alt="" className="h-full w-full object-cover" />
-              </motion.div>
-            </motion.div>
-            <motion.div style={{ x: nearX, y: nearY }} className="absolute bottom-0 left-0 h-56 w-44">
-              <motion.div
+              </m.div>
+            </m.div>
+            <m.div style={{ x: nearX, y: nearY }} className="absolute bottom-0 left-0 h-56 w-44">
+              <m.div
                 initial={{ opacity: 0, x: -10, rotate: -4 }}
                 animate={{ opacity: 1, x: 0, rotate: -4 }}
                 transition={{ delay: 0.25, duration: 0.5, ease: EASE_OUT_EXPO }}
                 className="relative h-full w-full overflow-hidden rounded-2xl border-2 border-white/25 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]"
               >
                 <Photo src={hero.floatPhotos[1].src} alt="" className="h-full w-full object-cover" />
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           </div>
         </div>
-      </motion.div>
+      </m.div>
 
       {/* Scroll cue: a small capsule with a dot that slides down. */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -181,14 +181,14 @@ export default function HomeHero({ hero, site }) {
         className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex"
       >
         <span className="flex h-9 w-5 justify-center rounded-full border border-white/35 pt-1.5">
-          <motion.span
+          <m.span
             className="h-1.5 w-1 rounded-full bg-white/80"
             animate={reduce ? undefined : cueLooping ? { y: [0, 12, 0], opacity: [1, 0.2, 1] } : { y: 0, opacity: 1 }}
             transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
           />
         </span>
         <span className="font-body text-[10px] uppercase tracking-[0.3em] text-white/50">{hero.scroll}</span>
-      </motion.div>
+      </m.div>
     </section>
   )
 }

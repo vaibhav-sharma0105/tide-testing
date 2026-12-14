@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import { LOOP_BUDGET_MS } from '../../utils/motionPresets'
 
 // One period (25% of the doubled width) took 16 s; at the same speed the wave drifts for 5 s and stops
@@ -12,7 +12,7 @@ export default function WaveDivider({ className = '' }) {
   const reduce = useReducedMotion()
   return (
     <div className={`pointer-events-none absolute inset-x-0 top-0 h-5 overflow-hidden ${className}`} aria-hidden="true">
-      <motion.svg
+      <m.svg
         viewBox="0 0 1600 20"
         preserveAspectRatio="none"
         className="block h-5 fill-current"
@@ -21,7 +21,7 @@ export default function WaveDivider({ className = '' }) {
         transition={{ duration: LOOP_BUDGET_MS / 1000, ease: 'linear' }}
       >
         <path d="M0 10 Q100 0 200 10 T400 10 T600 10 T800 10 T1000 10 T1200 10 T1400 10 T1600 10 V0 H0 Z" />
-      </motion.svg>
+      </m.svg>
     </div>
   )
 }

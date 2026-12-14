@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import SeoHead from '../../components/ui/SeoHead'
 import { BadgeCheck, Handshake, Mail, MessageCircle, Copy, Check, Heart, ChevronDown, Landmark } from 'lucide-react'
 import PageHero from '../../components/ui/PageHero'
@@ -63,7 +63,7 @@ export default function Donate() {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-start">
 
-            <motion.div {...fadeUp()}>
+            <m.div {...fadeUp()}>
               <h2 className="font-display text-2xl md:text-3xl font-semibold text-tide-text mb-4">
                 {data.hero.heading}
               </h2>
@@ -88,9 +88,9 @@ export default function Donate() {
                   )
                 })}
               </ul>
-            </motion.div>
+            </m.div>
 
-            <motion.div {...fadeUp(0.15)} className="rounded-3xl border border-tide-border bg-tide-bg p-3 sm:p-4">
+            <m.div {...fadeUp(0.15)} className="rounded-3xl border border-tide-border bg-tide-bg p-3 sm:p-4">
               <div className="flex items-center gap-3 px-2 pt-1 pb-3">
                 <span className="w-10 h-10 shrink-0 rounded-full bg-primary/10 flex items-center justify-center">
                   <Landmark className="w-5 h-5 text-primary-dark" aria-hidden="true" />
@@ -107,7 +107,7 @@ export default function Donate() {
                 <BankRow label={data.bank.ifscLabel} value={data.bank.ifsc} />
                 <BankRow label={data.bank.branchLabel} value={data.bank.branch} />
               </ul>
-            </motion.div>
+            </m.div>
 
           </div>
 

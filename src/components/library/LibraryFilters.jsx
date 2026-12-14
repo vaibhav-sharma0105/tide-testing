@@ -1,5 +1,5 @@
 import { useState, useId } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { X, ChevronDown, Check, LayoutGrid } from 'lucide-react'
 import { TypeIcon } from '../abl/typeIcons'
 // The Subject / Ownership picker and the focus-ring helper are shared with other listing pages.
@@ -81,7 +81,7 @@ function FilterSection({ title, children, open, onToggle, labelId }) {
       </button>
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div
+          <m.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -89,7 +89,7 @@ function FilterSection({ title, children, open, onToggle, labelId }) {
             className="overflow-hidden"
           >
             <div className="px-3 pb-4 pt-0.5">{children}</div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

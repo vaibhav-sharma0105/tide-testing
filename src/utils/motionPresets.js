@@ -9,7 +9,7 @@
    Nothing on the first screen of a page waits to appear (banners are static; see PageHero).
    "Reduce motion": <MotionConfig reducedMotion="user"> in App.jsx drops the movement (fade only).
 
-   fadeUp(delay) returns motion props: <motion.div {...fadeUp(0.1)}>. Older call sites pass delays
+   fadeUp(delay) returns motion props: <m.div {...fadeUp(0.1)}>. Older call sites pass delays
    written for slower timings (0.1 + i * 0.15 …); they are scaled down and capped here, so callers
    don't each need their own numbers. For a row, revealDelay(i) gives the stagger directly. */
 

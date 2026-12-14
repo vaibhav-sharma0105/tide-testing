@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { SlidersHorizontal, BookOpen } from 'lucide-react'
 import SeoHead from '../../components/ui/SeoHead'
 import PageHero from '../../components/ui/PageHero'
@@ -211,7 +211,7 @@ export default function PramaanLibrary() {
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
                       {pageItems.map((r, i) => (
-                        <motion.div
+                        <m.div
                           key={r.id}
                           initial={{ opacity: 0, y: 14 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -219,7 +219,7 @@ export default function PramaanLibrary() {
                           className="flex"
                         >
                           <LibraryCard resource={r} />
-                        </motion.div>
+                        </m.div>
                       ))}
                     </div>
                   )}

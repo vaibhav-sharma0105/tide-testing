@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useLoopWindow } from '../hooks/useLoopWindow'
 import { Helmet } from 'react-helmet-async'
 import Button from '../components/ui/Button'
@@ -40,7 +40,7 @@ export default function NotFound() {
             </defs>
 
             {/* Dotted flight path */}
-            <motion.path
+            <m.path
               d="M10,95 Q50,90 75,70 T120,35"
               stroke="#D4EBF8" strokeWidth="2.5" strokeDasharray="1 7" strokeLinecap="round"
               initial={{ pathLength: 0, opacity: 0 }}
@@ -53,7 +53,7 @@ export default function NotFound() {
                 tail sways on its own, faster and wider than the body, for a
                 layered "whipping in the wind" feel rather than one stiff,
                 uniform sway. */}
-            <motion.g
+            <m.g
               initial={{ opacity: 0, y: 8, rotate: -6 }}
               animate={flying ? { opacity: 1, y: [0, -6, 0], rotate: [-8, 8, -8] } : { opacity: 1, y: 0, rotate: 0 }}
               transition={{
@@ -65,7 +65,7 @@ export default function NotFound() {
               filter="url(#kiteShadow)"
             >
               {/* tail, with its own independent flutter */}
-              <motion.g
+              <m.g
                 initial={{ rotate: -10 }}
                 animate={flying ? { rotate: [-10, 14, -10] } : { rotate: 0 }}
                 transition={{ duration: 1.7, delay: 0.9, repeat: Infinity, ease: 'easeInOut' }}
@@ -75,7 +75,7 @@ export default function NotFound() {
                   stroke="#A8D4F0" strokeWidth="2" strokeLinecap="round" fill="none" />
                 <circle cx="113" cy="60" r="3.2" fill="#F59E0B" stroke="#B45309" strokeWidth="1" />
                 <circle cx="116" cy="74" r="3.2" fill="#1E6BAA" stroke="#103E63" strokeWidth="1" />
-              </motion.g>
+              </m.g>
               {/* diamond frame — two-tone, gradient-shaded halves */}
               <path d="M118,13 L106,31 L118,49 Z" fill="url(#kiteBlue)" stroke="#0D3A5F" strokeWidth="1.5" strokeLinejoin="round" />
               <path d="M118,13 L130,31 L118,49 Z" fill="url(#kiteAmber)" stroke="#92400E" strokeWidth="1.5" strokeLinejoin="round" />
@@ -83,10 +83,10 @@ export default function NotFound() {
               <line x1="118" y1="13" x2="118" y2="49" stroke="#FFFFFF" strokeWidth="1.2" strokeOpacity="0.85" />
               <line x1="106" y1="31" x2="130" y2="31" stroke="#FFFFFF" strokeWidth="1" strokeOpacity="0.6" />
               <path d="M118,16 L112,29" stroke="#FFFFFF" strokeWidth="1.5" strokeOpacity="0.5" strokeLinecap="round" />
-            </motion.g>
+            </m.g>
           </svg>
 
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }}>
+          <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }}>
             <p className="font-body text-tide-muted leading-relaxed mb-8 max-w-md mx-auto">
               {data.message}
             </p>
@@ -94,7 +94,7 @@ export default function NotFound() {
               <Button to={data.ctaHref} variant="accent">{data.ctaLabel}</Button>
               <Button to={data.secondaryHref} variant="secondary">{data.secondaryLabel}</Button>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
     </>

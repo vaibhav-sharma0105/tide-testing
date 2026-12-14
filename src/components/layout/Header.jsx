@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef, useId } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { Menu, X, ChevronDown, ChevronRight, Heart } from 'lucide-react'
 
 import navData from '../../data/navigation.json'
+import SlidingUnderline from '../ui/SlidingUnderline'
 import { activeTopIndex, activeLeaf } from '../../utils/navActive'
 
 /* ── Nested group inside a dropdown (third menu level) ─────────────────── */
@@ -78,7 +79,7 @@ function SubGroup({ item, onClose, currentLeaf }) {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             ref={listRef}
             id={id}
             initial={{ opacity: 0, x: -8, scale: 0.97 }}
@@ -111,7 +112,7 @@ function SubGroup({ item, onClose, currentLeaf }) {
                 </div>
               </Link>
             ))}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
@@ -123,7 +124,7 @@ function SubGroup({ item, onClose, currentLeaf }) {
 // "Our Publications" group inside it is a small menu of its own (SubGroup, with arrow keys).
 function Dropdown({ id, items, onClose, currentLeaf }) {
   return (
-    <motion.div
+    <m.div
       id={id}
       initial={{ opacity: 0, y: 10, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -157,7 +158,7 @@ function Dropdown({ id, items, onClose, currentLeaf }) {
           </Link>
         )
       )}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -172,6 +173,7 @@ export default function Header() {
   const [prevLocation, setPrevLocation] = useState(location)
   const leaveTimer = useRef(null)
   const hamburgerRef = useRef(null)
+  const navRef = useRef(null)
 
   /* close on route change */
   if (location !== prevLocation) {
@@ -255,7 +257,7 @@ export default function Header() {
         </Link>
 
         {/* ── Desktop Nav ────────────────────────────────────────────── */}
-        <nav aria-label={navData.ariaMain} className="hidden lg:flex items-center gap-0.5 flex-1 justify-center">
+        <nav ref={navRef} aria-label={navData.ariaMain} className="relative hidden lg:flex items-center gap-0.5 flex-1 justify-center">
           {nav.map((item, idx) => (
             <div
               key={idx}
@@ -268,6 +270,7 @@ export default function Header() {
                 <Link
                   to={item.to}
                   aria-current={isActive(item) ? 'page' : undefined}
+                  data-underline={isActive(item) || undefined}
                   className={`hit-44 relative px-3.5 py-2 text-sm font-body font-medium rounded-lg flex items-center gap-1 transition-colors duration-200 ${
                     isActive(item)
                       ? scrolled ? 'text-primary-dark' : 'text-white font-semibold'
@@ -275,12 +278,6 @@ export default function Header() {
                   }`}
                 >
                   {item.label}
-                  {isActive(item) && scrolled && (
-                    <motion.div
-                      layoutId="nav-underline"
-                      className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-primary"
-                    />
-                  )}
                 </Link>
               ) : (
                 <button
@@ -288,6 +285,7 @@ export default function Header() {
                   onClick={() => toggleDropdown(idx)}
                   aria-expanded={openDropdown === idx}
                   aria-controls={`dropdown-${idx}`}
+                  data-underline={isActive(item) || undefined}
                   className={`hit-44 relative px-3.5 py-2 text-sm font-body font-medium rounded-lg flex items-center gap-1 transition-colors duration-200 ${
                     isActive(item)
                       ? scrolled ? 'text-primary-dark' : 'text-white font-semibold'
@@ -296,12 +294,6 @@ export default function Header() {
                 >
                   {item.label}
                   <ChevronDown className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${openDropdown === idx ? 'rotate-180' : ''}`} />
-                  {isActive(item) && scrolled && (
-                    <motion.div
-                      layoutId="nav-underline"
-                      className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-primary"
-                    />
-                  )}
                 </button>
               )}
               <AnimatePresence>
@@ -311,6 +303,8 @@ export default function Header() {
               </AnimatePresence>
             </div>
           ))}
+          {/* The bar under the current section; glides when it changes (shown once the header turns white). */}
+          <SlidingUnderline containerRef={navRef} activeKey={activeIdx} show={scrolled && activeIdx >= 0} inset={12} thickness={2} className="rounded-full bg-primary" />
         </nav>
 
         {/* ── Right side ─────────────────────────────────────────────── */}
@@ -336,8 +330,8 @@ export default function Header() {
           >
             <AnimatePresence mode="wait" initial={false}>
               {mobileOpen
-                ? <motion.div key="x"    initial={{ rotate: -45, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 45, opacity: 0 }} transition={{ duration: 0.15 }}><X className="w-5 h-5" /></motion.div>
-                : <motion.div key="menu" initial={{ rotate: 45, opacity: 0 }}  animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -45, opacity: 0 }} transition={{ duration: 0.15 }}><Menu className="w-5 h-5" /></motion.div>
+                ? <m.div key="x"    initial={{ rotate: -45, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 45, opacity: 0 }} transition={{ duration: 0.15 }}><X className="w-5 h-5" /></m.div>
+                : <m.div key="menu" initial={{ rotate: 45, opacity: 0 }}  animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -45, opacity: 0 }} transition={{ duration: 0.15 }}><Menu className="w-5 h-5" /></m.div>
               }
             </AnimatePresence>
           </button>
@@ -347,7 +341,7 @@ export default function Header() {
       {/* ── Mobile Menu ──────────────────────────────────────────────── */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
@@ -387,7 +381,7 @@ export default function Header() {
                       </button>
                       <AnimatePresence>
                         {mobileExpanded === idx && (
-                          <motion.div
+                          <m.div
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
@@ -416,7 +410,7 @@ export default function Header() {
                                       </button>
                                       <AnimatePresence>
                                         {mobileSubExpanded === child.label && (
-                                          <motion.div
+                                          <m.div
                                             initial={{ height: 0, opacity: 0 }}
                                             animate={{ height: 'auto', opacity: 1 }}
                                             exit={{ height: 0, opacity: 0 }}
@@ -440,7 +434,7 @@ export default function Header() {
                                                 </Link>
                                               ))}
                                             </div>
-                                          </motion.div>
+                                          </m.div>
                                         )}
                                       </AnimatePresence>
                                     </>
@@ -461,7 +455,7 @@ export default function Header() {
                                 </div>
                               ))}
                             </div>
-                          </motion.div>
+                          </m.div>
                         )}
                       </AnimatePresence>
                     </>
@@ -478,7 +472,7 @@ export default function Header() {
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

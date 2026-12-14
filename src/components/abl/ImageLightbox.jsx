@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { textLang } from '../../utils/scriptLang'
 import { X } from 'lucide-react'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
@@ -17,7 +17,7 @@ export default function ImageLightbox({ id, alt, onClose, src }) {
   return (
     <AnimatePresence>
       {id && (
-        <motion.div
+        <m.div
           ref={containerRef}
           role="dialog"
           aria-modal="true"
@@ -27,7 +27,7 @@ export default function ImageLightbox({ id, alt, onClose, src }) {
           onClick={onClose}
         >
           {/* Backdrop: the tint and the blur ease in together */}
-          <motion.div
+          <m.div
             className="absolute inset-0"
             initial={CLEAR}
             animate={TRANSLUCENT}
@@ -36,16 +36,16 @@ export default function ImageLightbox({ id, alt, onClose, src }) {
           />
 
           {/* Close button */}
-          <motion.button {...{ initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0, transition: { duration: 0.12 } }, transition: { duration: 0.22 } }}
+          <m.button {...{ initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0, transition: { duration: 0.12 } }, transition: { duration: 0.22 } }}
             onClick={onClose}
             aria-label={ui.mediaLightbox.closePreview}
             className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors duration-150"
           >
             <X className="w-5 h-5" />
-          </motion.button>
+          </m.button>
 
           {/* Image container */}
-          <motion.div
+          <m.div
             key="lightbox-image"
             initial={{ opacity: 0, scale: 0.9, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -66,8 +66,8 @@ export default function ImageLightbox({ id, alt, onClose, src }) {
                 <span className="text-white/50 text-sm font-body">{ui.mediaLightbox.noImage}</span>
               </div>
             )}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ExternalLink } from 'lucide-react'
 import PublicationCover from './PublicationCover'
 import PublicationMedia from './PublicationMedia'
@@ -75,7 +75,7 @@ function Spotlight({ row, data, sameType, onSeeAll }) {
         </span>
       )}
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] md:gap-16 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)] lg:gap-24">
-        <motion.div
+        <m.div
           initial={reduce ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
@@ -84,7 +84,7 @@ function Spotlight({ row, data, sameType, onSeeAll }) {
           {link
             ? <a href={link} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="group/media block">{cover}</a>
             : <div className="group/media">{cover}</div>}
-        </motion.div>
+        </m.div>
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-3 font-body text-sm font-semibold text-accent-deeper">
             <span className="h-px w-8 bg-accent-deeper/60" aria-hidden="true" />

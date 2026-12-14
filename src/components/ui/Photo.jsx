@@ -10,7 +10,7 @@ import { imgSrc, photoEntry, applyPhoto } from '../../utils/imgSrc'
  * a measured sizes list (scripts/prerender.mjs), so the first load needs no JavaScript to pick.
  * Photos without copies (dev, unit tests, Sheet folders, external links) get their original src,
  * exactly like <img src={imgSrc()}>.
- * Pass every other <img> prop as usual; `ref` reaches the <img>. `as={motion.img}` renders it as a
+ * Pass every other <img> prop as usual; `ref` reaches the <img>. `as={m.img}` renders it as a
  * Framer Motion element (animation props pass through).
  * Checked on every page by e2e/site/images.spec.js: a YAML photo shown through a plain <img> instead
  * fails the deploy when it downloads more than it needs.

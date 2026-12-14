@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Mail, Phone, MapPin, Clock, MessageCircle, ArrowUpRight } from 'lucide-react'
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from '../components/ui/SocialIcons'
 import SeoHead from '../components/ui/SeoHead'
@@ -46,7 +46,7 @@ export default function Contact() {
       <section className="bg-tide-bg py-10 md:py-12 px-4 md:px-8 lg:px-16">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-14 items-stretch">
 
-          <motion.div {...fadeUp()}>
+          <m.div {...fadeUp()}>
             <h2 className="font-display text-2xl md:text-3xl font-semibold text-tide-text mb-3">{data.labels.getInTouch}</h2>
             <div className="w-12 h-1 rounded-full bg-accent mb-4" aria-hidden="true" />
 
@@ -91,9 +91,9 @@ export default function Contact() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div {...fadeUp(0.15)} className="flex flex-col rounded-3xl border border-tide-border bg-tide-bg p-3 sm:p-4">
+          <m.div {...fadeUp(0.15)} className="flex flex-col rounded-3xl border border-tide-border bg-tide-bg p-3 sm:p-4">
             <div className="flex items-center gap-3 px-2 pt-1 pb-3">
               <span className="w-10 h-10 shrink-0 rounded-full bg-primary/10 flex items-center justify-center">
                 <MapPin className="w-5 h-5 text-primary-dark" aria-hidden="true" />
@@ -121,7 +121,7 @@ export default function Contact() {
               {data.map.mapsLabel}
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />
             </a>
-          </motion.div>
+          </m.div>
 
         </div>
       </section>

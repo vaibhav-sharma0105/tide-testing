@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { fadeUp } from '../../utils/motionPresets'
@@ -23,12 +23,12 @@ export default function HomeMission({ mission, founded }) {
     <section ref={ref} className="section-padding overflow-hidden bg-tide-bg">
       <div className="container-wide mx-auto max-w-7xl">
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
-          <motion.div {...fadeUp(0)} className="order-2 lg:order-1">
+          <m.div {...fadeUp(0)} className="order-2 lg:order-1">
             <h2 className="display-lg text-tide-text text-balance">{mission.title}</h2>
             <p className="body-lg mt-5">{mission.body}</p>
 
             <figure className="relative mt-10 pl-7">
-              <motion.span
+              <m.span
                 aria-hidden="true"
                 className="absolute left-0 top-0 w-1 origin-top rounded-full bg-gradient-to-b from-accent to-accent-deeper"
                 style={{ height: '100%' }}
@@ -49,23 +49,23 @@ export default function HomeMission({ mission, founded }) {
               {mission.learnMore}
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/more:translate-x-1" aria-hidden="true" />
             </Link>
-          </motion.div>
+          </m.div>
 
           <div className="relative order-1 lg:order-2">
             <div className="relative h-[340px] sm:h-[440px] md:h-[540px]">
-              <motion.div style={{ y: backY }} className="absolute right-0 top-0 h-[85%] w-[75%] overflow-hidden rounded-3xl shadow-[0_40px_80px_-30px_rgba(13,31,60,0.45)]">
+              <m.div style={{ y: backY }} className="absolute right-0 top-0 h-[85%] w-[75%] overflow-hidden rounded-3xl shadow-[0_40px_80px_-30px_rgba(13,31,60,0.45)]">
                 <Photo src={mission.image1} alt={mission.image1Alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-              </motion.div>
-              <motion.div style={{ y: frontY }} className="absolute bottom-0 left-0 h-[55%] w-[52%] overflow-hidden rounded-2xl border-[6px] border-tide-bg shadow-[0_30px_60px_-20px_rgba(13,31,60,0.5)]">
+              </m.div>
+              <m.div style={{ y: frontY }} className="absolute bottom-0 left-0 h-[55%] w-[52%] overflow-hidden rounded-2xl border-[6px] border-tide-bg shadow-[0_30px_60px_-20px_rgba(13,31,60,0.5)]">
                 <Photo src={mission.image2} alt={mission.image2Alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-              </motion.div>
-              <motion.div
+              </m.div>
+              <m.div
                 {...fadeUp(0.3)}
                 className="absolute left-4 top-6 rounded-2xl px-4 py-3 text-tide-text shadow-float gradient-accent sm:left-6"
               >
                 <div className="font-display text-2xl font-bold leading-none">{founded.value}</div>
                 <div className="mt-0.5 font-body text-xs text-tide-text/85">{founded.label}</div>
-              </motion.div>
+              </m.div>
             </div>
           </div>
         </div>

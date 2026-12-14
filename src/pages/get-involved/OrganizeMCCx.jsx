@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { motion, useAnimation, useInView, useReducedMotion } from 'framer-motion'
+import { m, useAnimation, useInView, useReducedMotion } from 'framer-motion'
 import { Mail, ArrowUpRight, Users, Vote, Lightbulb, Globe, MessagesSquare, Leaf, Landmark } from 'lucide-react'
 import SeoHead from '../../components/ui/SeoHead'
 import PageHero from '../../components/ui/PageHero'
@@ -53,7 +53,7 @@ function PinnedPrint({ photo, spec, index, reduce }) {
     controls.start({ rotate: [spec.tilt + kick, spec.tilt], transition: SOFT_SWING })
   }
   return (
-    <motion.figure
+    <m.figure
       style={{ transformOrigin: '50% 0' }}
       initial={reduce ? { rotate: spec.tilt } : { opacity: 0, rotate: spec.tilt + kick }}
       whileInView={{ opacity: 1, rotate: spec.tilt }}
@@ -69,7 +69,7 @@ function PinnedPrint({ photo, spec, index, reduce }) {
         <Photo src={photo.src} alt="" aria-hidden="true" loading="lazy" className={`h-full w-full object-cover ${spec.fit}`} />
       </div>
       <figcaption className="py-1.5 text-center font-hand text-lg leading-none text-tide-text md:py-2 md:text-xl">{photo.label}</figcaption>
-    </motion.figure>
+    </m.figure>
   )
 }
 
@@ -80,7 +80,7 @@ function WhatIs() {
   return (
     <section className="section-padding bg-tide-bg">
       <div className="max-w-6xl mx-auto grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <motion.div {...fadeUp()}>
+        <m.div {...fadeUp()}>
           <span className="mb-5 block h-0.5 w-10 bg-accent" aria-hidden="true" />
           <h2 className="mb-5 font-display text-3xl font-semibold leading-tight text-tide-text text-balance md:text-4xl lg:text-5xl">{whatIs.title}</h2>
           <p className="mb-8 max-w-prose font-body text-lg leading-relaxed text-tide-muted">{whatIs.body1}</p>
@@ -89,7 +89,7 @@ function WhatIs() {
             {whatIs.highlights.map((h, i) => {
               const Icon = HIGHLIGHT_ICONS[h.iconKey] || Globe
               return (
-                <motion.li
+                <m.li
                   key={h.label}
                   {...fadeUp(0.1 + i * 0.08)}
                   {...TILT}
@@ -102,7 +102,7 @@ function WhatIs() {
                   </span>
                   <span className="font-body text-sm font-semibold leading-snug text-tide-text">{h.label}</span>
                   </div>
-                </motion.li>
+                </m.li>
               )
             })}
           </ul>
@@ -129,7 +129,7 @@ function WhatIs() {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
-        </motion.div>
+        </m.div>
 
         <div className="relative mx-auto aspect-square w-full max-w-[34rem] lg:max-w-none">
           {whatIs.photos.map((p, i) => (
@@ -147,7 +147,7 @@ function WhatIs() {
 function Step({ step, index, lit, onLight }) {
   const Icon = STEP_ICONS[step.iconKey] || Globe
   return (
-    <motion.li
+    <m.li
       {...fadeUp(index * 0.1)}
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') onLight(index) }}
       onPointerLeave={(e) => { if (e.pointerType === 'mouse') onLight(null) }}
@@ -170,7 +170,7 @@ function Step({ step, index, lit, onLight }) {
         <h3 className="mb-2 font-display text-xl font-semibold text-tide-text">{step.title}</h3>
         <p className="font-body text-sm leading-relaxed text-tide-muted">{step.desc}</p>
       </div>
-    </motion.li>
+    </m.li>
   )
 }
 
@@ -182,7 +182,7 @@ function Steps() {
       <div className="max-w-6xl mx-auto">
         <SectionHeader title={steps.sectionTitle} subtitle={steps.sectionSubtitle} center />
         <div className="relative">
-          <motion.span
+          <m.span
             className="absolute bottom-8 left-[21px] top-5 w-0.5 bg-accent-dark/60 lg:hidden"
             aria-hidden="true"
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
@@ -190,7 +190,7 @@ function Steps() {
             viewport={{ once: true, margin: '0px 0px -32px 0px' }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           />
-          <motion.span
+          <m.span
             className="absolute left-[12.5%] right-[12.5%] top-[21px] hidden h-0.5 bg-accent-dark/60 lg:block"
             aria-hidden="true"
             initial={{ clipPath: 'inset(0 100% 0 0)' }}
@@ -236,7 +236,7 @@ function SessionPrint({ spec, index, beat, reduce }) {
   }, [beat])
 
   return (
-    <motion.figure
+    <m.figure
       style={{ transformOrigin: '50% 0' }}
       initial={reduce ? { rotate: spec.tilt } : { opacity: 0, rotate: spec.tilt + kick }}
       whileInView={{ opacity: 1, rotate: spec.tilt }}
@@ -257,7 +257,7 @@ function SessionPrint({ spec, index, beat, reduce }) {
         <span className="mx-auto block h-2 w-3/4 rounded-full bg-tide-border" />
         <span className="mx-auto block h-1.5 w-2/5 rounded-full bg-tide-subtle" />
       </div>
-    </motion.figure>
+    </m.figure>
   )
 }
 
@@ -278,18 +278,18 @@ function PlaceholderSessions() {
   return (
     <section className="section-padding overflow-hidden border-t border-tide-border bg-tide-warm">
       <div className="max-w-5xl mx-auto text-center">
-        <motion.div {...fadeUp()} className="mb-12 md:mb-16">
+        <m.div {...fadeUp()} className="mb-12 md:mb-16">
           <span className="mx-auto mb-5 block h-0.5 w-10 bg-accent" aria-hidden="true" />
           <span className="mb-4 inline-block rounded-full border border-accent-dark/40 bg-accent-faint px-3 py-1 font-body text-xs font-semibold uppercase tracking-widest text-accent-deeper">
             {comingSoon.badge}
           </span>
           <h2 className="mb-4 font-display text-3xl font-semibold leading-tight text-tide-text text-balance md:text-4xl lg:text-5xl">{past.title}</h2>
           <p className="mx-auto max-w-xl font-body text-lg leading-relaxed text-tide-muted">{past.body}</p>
-        </motion.div>
+        </m.div>
 
         <div ref={rowRef} className="relative mx-auto max-w-4xl pt-2" aria-hidden="true">
           {/* the thread the prints hang from; it draws itself once */}
-          <motion.span
+          <m.span
             className="absolute -inset-x-3 top-[7px] h-0.5 bg-accent-dark/60"
             initial={reduce ? false : { clipPath: 'inset(0 100% 0 0)' }}
             whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
@@ -388,7 +388,7 @@ function PastSessions({ sessions }) {
   return (
     <section id="past-sessions" className="section-padding border-t border-tide-border bg-tide-warm">
       <div className="mx-auto max-w-6xl">
-        <motion.header {...fadeUp()} className="mb-8 max-w-3xl md:mb-10">
+        <m.header {...fadeUp()} className="mb-8 max-w-3xl md:mb-10">
           <p className="mb-3 flex items-center gap-3 font-body text-xs font-bold uppercase tracking-[0.18em] text-accent-deeper">
             <span aria-hidden="true" className="h-px w-8 bg-accent-deeper" />
             {text.eyebrow}
@@ -400,7 +400,7 @@ function PastSessions({ sessions }) {
               <li key={i} className={i > 0 ? 'ml-4 border-l border-tide-border pl-4' : ''}>{node}</li>
             ))}
           </ul>
-        </motion.header>
+        </m.header>
 
         <div role="search" className="rounded-2xl border border-tide-border bg-white p-4 shadow-card sm:p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
