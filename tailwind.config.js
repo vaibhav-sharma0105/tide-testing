@@ -40,8 +40,10 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Playfair Display Variable"', '"Playfair Display"', '"Noto Serif Devanagari"', '"Noto Serif Gujarati"', 'serif'],
-        body:    ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', '"Noto Sans Devanagari"', '"Noto Sans Gujarati"', 'sans-serif'],
+        // Gujarati before Devanagari: characters both alphabets share (zero-width joiners, ₹, the danda)
+        // then come from the Gujarati file Pramaan pages already load, not a second 54 KB file (measured 2026-12-14).
+        display: ['"Playfair Display Variable"', '"Playfair Display"', '"Noto Serif Gujarati"', '"Noto Serif Devanagari"', 'serif'],
+        body:    ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', '"Noto Sans Gujarati"', '"Noto Sans Devanagari"', 'sans-serif'],
         hand:    ['"Caveat Variable"', 'Caveat', 'cursive'],
       },
       boxShadow: {

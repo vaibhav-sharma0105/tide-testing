@@ -17,7 +17,8 @@ url: "https://tideinternational.org"
 indexable: false
 logo: "/assets/images/shared/tide-logo.png"
 # The small icon in the browser tab (PNG, SVG or ICO). Put the file under public/.
-favicon: "/assets/images/shared/tide-logo.png"
+# A 96 px copy of the logo (6 KB; every visitor's browser fetches it; Google asks for a multiple of 48 px).
+favicon: "/assets/images/shared/tide-favicon-96.png"
 # Shown in place of any image that fails to load (see src/utils/imagePlaceholder.js).
 placeholderImage: "/assets/images/shared/placeholder.svg"
 # Faint texture behind the dark banner at the top of every inner page (PageHero).
