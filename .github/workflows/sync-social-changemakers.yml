@@ -7,7 +7,8 @@ name: Sync Social Changemakers
 # Triggers:
 #   - workflow_dispatch: sent by the Social Changemakers Apps Script after Sheet edits / form submissions, by
 #     its daily heartbeat, or by a person (Actions → Sync Social Changemakers → Run workflow).
-#   - schedule: every 6 hours at :17 (Pramaan Library uses :47, Publications :27, Partners :07).
+#   - schedule: every 12 hours (owner decision 2026-12-14; was 6 — a Sheet edit still starts a sync
+#     within minutes, so this is only the backup) at :17 (Pramaan Library uses :47, Publications :27, Partners :07).
 # Until the secrets SOCIAL_CHANGEMAKERS_API_URL and SOCIAL_CHANGEMAKERS_SYNC_TOKEN exist, the run stops
 # early with a notice and no alert (the Social Changemakers sync is not set up yet).
 # No pull_request trigger: this workflow uses secrets and must never run fork code.
@@ -20,7 +21,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 */12 * * *'
 
 permissions: {}
 

@@ -27,7 +27,7 @@ apps-script/<slug>/Code.gs           (lives inside the Sheet; this repo file is 
    │  • ?action=fetchImage  → one photo, only for an id that is publishable right now
    │  • On change / On form submit / 5-min tick → asks GitHub to run the sync (debounced) + daily heartbeat
    ▼
-.github/workflows/sync-<slug>.yml    (own queue, schedule every 6 h, dispatch from the script, manual run)
+.github/workflows/sync-<slug>.yml    (own queue, schedule every 12 h, dispatch from the script, manual run)
    ▼
 scripts/sync-<slug>.js  +  scripts/lib/<slug>-snapshot.js   (pure, unit-tested rules)
    │  allowlist → privacy scrub → safety limits → photos as WebP → report
@@ -70,7 +70,7 @@ Pick a short kebab-case slug (e.g. `pramaan-library`, `social-changemakers`) and
 | Apps Script source | `apps-script/<slug>/Code.gs` | `apps-script/pramaan-library/Code.gs` |
 | Workflow (keep the file name — the script calls it by name) | `.github/workflows/sync-<slug>.yml` | `sync-pramaan-library.yml` |
 | Concurrency group | `<slug>-sync` | `pramaan-library-sync` |
-| Cron | every 6 h at a **minute not used by another sync** (taken: `:47` Resource Centre / library, `:27` Publications, `:07` Partners, `:17` Social Changemakers, `:37` MCC Sessions — `:57` is free) | `47 */6 * * *` |
+| Cron | every 12 h at a **minute not used by another sync** (taken: `:47` Resource Centre / library, `:27` Publications, `:07` Partners, `:17` Social Changemakers, `:37` MCC Sessions — `:57` is free) | `47 */12 * * *` |
 | Sync script + rules | `scripts/sync-<slug>.js` (built on the shared `scripts/lib/sync-runner.js` — never copy its plumbing), `scripts/lib/<slug>-snapshot.js` | `sync-pramaan-library.js`, `library-snapshot.js` |
 | npm script | `content:sync-<slug>` | `content:sync-pramaan-library` |
 | GitHub secrets | `<PREFIX>_API_URL`, `<PREFIX>_SYNC_TOKEN` | `PRAMAAN_LIBRARY_API_URL`, `PRAMAAN_LIBRARY_SYNC_TOKEN` |

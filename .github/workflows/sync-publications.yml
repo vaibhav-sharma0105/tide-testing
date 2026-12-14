@@ -7,7 +7,8 @@ name: Sync Publications
 # Triggers:
 #   - workflow_dispatch: sent by the publications Apps Script after Sheet edits / form submissions, by
 #     its daily heartbeat, or by a person (Actions → Sync Publications → Run workflow).
-#   - schedule: every 6 hours at :27 (the Pramaan Library sync uses :47).
+#   - schedule: every 12 hours (owner decision 2026-12-14; was 6 — a Sheet edit still starts a sync
+#     within minutes, so this is only the backup) at :27 (the Pramaan Library sync uses :47).
 # Until the secrets PUBLICATIONS_API_URL and PUBLICATIONS_SYNC_TOKEN exist, the run stops
 # early with a notice and no alert (the publications sync is not set up yet).
 # No pull_request trigger: this workflow uses secrets and must never run fork code.
@@ -20,7 +21,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '27 */6 * * *'
+    - cron: '27 */12 * * *'
 
 permissions: {}
 

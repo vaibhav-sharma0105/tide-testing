@@ -423,12 +423,12 @@ tide-new/
 ├── .claude/skills/              ← agent skills: content-management.md, cms-integrity/, doc-sync/, sheet-integration/
 └── .github/workflows/           ← (and .github/dependabot.yml: monthly pull requests updating the SHA-pinned actions)
     ├── deploy.yml                  ← lint → content:validate → unit tests → build (+ prerender) → check:dist → test:e2e:site → deploy to GitHub Pages; alert Issue on failure
-    ├── e2e-nightly.yml             ← 02:41 UTC + manual: build, check:dist, test:e2e:full (3 browsers); alert "Nightly end-to-end tests failed"; never deploys
-    ├── sync-pramaan-library.yml    ← runs scripts/sync-pramaan-library.js every 6 h at :47, on Sheet change and manually; own concurrency group
-    ├── sync-publications.yml       ← runs scripts/sync-publications.js every 6 h at :27, on Sheet change and manually; own concurrency group publications-sync
-    ├── sync-partners.yml           ← runs scripts/sync-partners.js every 6 h at :07, on Sheet change and manually; own concurrency group partners-sync
-    ├── sync-social-changemakers.yml ← runs scripts/sync-social-changemakers.js every 6 h at :17, on Sheet change and manually; group social-changemakers-sync
-    └── sync-mcc-sessions.yml ← runs scripts/sync-mcc-sessions.js every 6 h at :37, on Sheet change and manually; group mcc-sessions-sync
+    ├── e2e-nightly.yml             ← Sundays 02:41 UTC + manual: build, check:dist, test:e2e:full (3 browsers); alert "Weekly end-to-end tests failed"; never deploys
+    ├── sync-pramaan-library.yml    ← runs scripts/sync-pramaan-library.js every 12 h at :47, on Sheet change and manually; own concurrency group
+    ├── sync-publications.yml       ← runs scripts/sync-publications.js every 12 h at :27, on Sheet change and manually; own concurrency group publications-sync
+    ├── sync-partners.yml           ← runs scripts/sync-partners.js every 12 h at :07, on Sheet change and manually; own concurrency group partners-sync
+    ├── sync-social-changemakers.yml ← runs scripts/sync-social-changemakers.js every 12 h at :17, on Sheet change and manually; group social-changemakers-sync
+    └── sync-mcc-sessions.yml ← runs scripts/sync-mcc-sessions.js every 12 h at :37, on Sheet change and manually; group mcc-sessions-sync
 apps-script/pramaan-library/Code.gs ← the Resource Centre Sheet's Apps Script v2 (source of truth, pasted into Google by the owner; no public listing; consent filter; fixed tab + column names via readTab_/mapColumns_, 2026-12-09)
 apps-script/publications/Code.gs    ← the Publications Sheet's Apps Script v1 (same pattern; no approval column — every TIDE/THRIvE row with a title)
 apps-script/partners/Code.gs        ← the Partners Sheet's Apps Script v1 (same pattern; no approval column — every row with a type and a name)
@@ -1069,7 +1069,7 @@ A Resource Centre row's type is matched to these keys by `libraryTypeKey` (`src/
 Google Sheet "Contributing to Pramaan; Educators' Resource Bank (Responses)" (private, has personal data)
   → apps-script/pramaan-library/Code.gs — token-gated export/fetchImage only; publishes a row only when the
     three consent columns (Q, R, S) start with "Yes"; never reads out columns L–P
-  → .github/workflows/sync-pramaan-library.yml (every 6 h at :47, on Sheet change, manually; concurrency group
+  → .github/workflows/sync-pramaan-library.yml (every 12 h at :47, on Sheet change, manually; concurrency group
     pramaan-library-sync) → scripts/sync-pramaan-library.js
   → rules: scripts/lib/library-snapshot.js (allowlist, email scrub incl. chapters, photo file-name clash)
     + scripts/lib/snapshot-core.js (shared: safe ids, content hash, photo plan, removal/photo-deletion limits)
@@ -1110,7 +1110,7 @@ Google Sheet "TIDE THRIvE Publications (Responses)" (Google Form responses; "Ema
     Never reads the email column; id = "P-" + 10 hex chars of a SHA-256 of the Timestamp — or, for a row typed
     in by hand without a Timestamp, of org + title + date (counted in stats.idFromContent). A link typed as
     "www.…" or "doi.org/…" gets https:// added (script and sync). Heartbeat 05:00 UTC.
-  → .github/workflows/sync-publications.yml (every 6 h at :27, on Sheet change, manually; concurrency group
+  → .github/workflows/sync-publications.yml (every 12 h at :27, on Sheet change, manually; concurrency group
     publications-sync) → scripts/sync-publications.js (npm run content:sync-publications)
   → rules: scripts/lib/publications-snapshot.js (allowlist, FIELDS_WITH_COMMAS, email scrub, removal limits per page)
     + scripts/lib/snapshot-core.js; run plumbing: scripts/lib/sync-runner.js (same as the library sync)
@@ -1136,7 +1136,7 @@ Google Sheet "TIDE/THRIvE Partners (Responses)" (one tab "Form Responses 1"; 113
     Publishes a row with a type and a name ("Hide from website" removed 2026-12-09). id = "PA-" + 10 hex of SHA-256 of the
     Timestamp (or of type + name for a row without one). fetchImage: PNG/JPEG/WebP/GIF ≤ 8 MB as the original
     file (transparency), else Drive's thumbnail renderer. Heartbeat 06:00 UTC.
-  → .github/workflows/sync-partners.yml (every 6 h at :07; group partners-sync) → scripts/sync-partners.js (npm run content:sync-partners)
+  → .github/workflows/sync-partners.yml (every 12 h at :07; group partners-sync) → scripts/sync-partners.js (npm run content:sync-partners)
   → rules: scripts/lib/partners-snapshot.js (allowlist id/type/priority/name/website/photoUrl, PRIORITY_ORDER check,
     www. completion, http(s) only, name-is-link, missing-logo, possible-duplicate within a section, email scrub, removal limits)
   → logos: scripts/lib/partners-images.js → <id>-logo.webp (≤ 400×400); manifest entry { fileId, modifiedTime, thumbWidth, thumbHeight, thumb }
@@ -1272,7 +1272,7 @@ Local builds use `base: '/'`. To reproduce the GitHub Pages path bugs (e.g. doub
 
 Any failing step stops the deploy — including a deploy started by a sync, so a Sheet value that breaks a page keeps the previous version live and opens the alert. The dev-server specs (`npm run test:e2e`) and the visual baselines are not run in CI.
 
-**`.github/workflows/e2e-nightly.yml`** — 02:41 UTC daily and manual: builds, runs `check:dist` and `npm run test:e2e:full` (Chromium, Firefox, WebKit, full responsive matrix; 45-minute cap); `contents: read`, `issues: write` only for its alert job; no secrets; never deploys. Failure → `automation-alert` Issue "Nightly end-to-end tests failed" (closed on the next pass).
+**`.github/workflows/e2e-nightly.yml`** — Sundays 02:41 UTC (weekly since 2026-12-14) and manual: builds, runs `check:dist` and `npm run test:e2e:full` (Chromium, Firefox, WebKit, full responsive matrix; 45-minute cap); `contents: read`, `issues: write` only for its alert job; no secrets; never deploys. Failure → `automation-alert` Issue "Weekly end-to-end tests failed" (closed on the next pass).
 
 Hardening (2026-11-21): the workflow's top-level permission is `contents: read`; `pages: write` + `id-token: write` are granted to the `deploy` job only (the build job runs npm install scripts and never gets them), and `notify` gets `contents: read` + `issues: write`. In all six workflows every action is pinned to a full commit SHA with the version in a comment (e.g. `actions/checkout@d23441a… # v6.1.0`); `.github/dependabot.yml` opens monthly pull requests for actions and for npm (grouped production / development, 7-day cooldown). `scripts/ci/alert-issue.sh` cuts an issue body at 60,000 characters (GitHub's limit is 65,536; the run summary keeps the full report) and puts a zero-width space after every `@` in it, so a title typed into a Form cannot notify a GitHub user.
 
@@ -1283,13 +1283,13 @@ Security hardening (audit P4, 2026-11-24 — details in `docs/audits/2026-11-sit
 - **Pages:** JSON-LD is written with `jsonLdText` (`src/utils/jsonLd.js`) so Sheet text can't close `<script>` in a prerendered page; Sheet links/embeds pass `safeHttpUrl` / `safeEmbedUrl` (`src/utils/safeUrl.js`) at render.
 - **CSP:** the build replaces script-src `'unsafe-inline'` with the hash of `index.html`'s inline script (`strictScriptSrc` in `scripts/siteDataPlugin.js`; dev keeps `'unsafe-inline'` for Vite). Changing that inline script is fine (the hash is recomputed); adding a *new* inline script in the built HTML is not — it would be blocked. Forwarding pages carry their own hash-only CSP.
 
-**`.github/workflows/sync-pramaan-library.yml`** — runs `scripts/sync-pramaan-library.js` every 6 h (`47 */6 * * *`), on `workflow_dispatch` (sent by the Resource Centre Sheet's Apps Script after Sheet changes and by its daily heartbeat; input `allow_large_change` overrides the safety refusal) and manually. Commits the snapshot + WebPs + photo manifest in one commit as `github-actions[bot]`, then starts `deploy.yml` explicitly (a `GITHUB_TOKEN` push starts no workflow). Own concurrency group `pramaan-library-sync`, never cancelled. Opens `automation-alert` / `sheet-needs-attention` Issues; adds an empty commit when the repo has been quiet 45+ days so GitHub keeps scheduled workflows enabled. Needs `PRAMAAN_LIBRARY_API_URL`, `PRAMAAN_LIBRARY_SYNC_TOKEN`, variable `ALERT_ASSIGNEE`. `npm ci --ignore-scripts`.
+**`.github/workflows/sync-pramaan-library.yml`** — runs `scripts/sync-pramaan-library.js` every 12 h (`47 */12 * * *`), on `workflow_dispatch` (sent by the Resource Centre Sheet's Apps Script after Sheet changes and by its daily heartbeat; input `allow_large_change` overrides the safety refusal) and manually. Commits the snapshot + WebPs + photo manifest in one commit as `github-actions[bot]`, then starts `deploy.yml` explicitly (a `GITHUB_TOKEN` push starts no workflow). Own concurrency group `pramaan-library-sync`, never cancelled. Opens `automation-alert` / `sheet-needs-attention` Issues; adds an empty commit when the repo has been quiet 45+ days so GitHub keeps scheduled workflows enabled. Needs `PRAMAAN_LIBRARY_API_URL`, `PRAMAAN_LIBRARY_SYNC_TOKEN`, variable `ALERT_ASSIGNEE`. `npm ci --ignore-scripts`.
 
-**`.github/workflows/sync-publications.yml`** — the same shape for the Publications Sheet: runs `scripts/sync-publications.js` every 6 h (`27 */6 * * *`), on `workflow_dispatch` from the Publications Apps Script (edits, form submissions, daily heartbeat) and manually (`allow_large_change` input). Thumbnails are rendered by `scripts/lib/publications-images.js` (§8). Commits `src/data/sheets/publications.json`, `src/data/publications-photos.json` and `public/assets/images/publications/` in one commit, then starts `deploy.yml`. Own concurrency group `publications-sync`. Its `check` job skips the run with a notice (no alert) while `PUBLICATIONS_API_URL` / `PUBLICATIONS_SYNC_TOKEN` are missing **and** the committed snapshot is empty (it has had rows since 2026-11-20, so today a missing secret fails loudly). Issue titles: "Publications sync failed — the publications pages are not updating", "Publications Sheet: some rows need attention".
+**`.github/workflows/sync-publications.yml`** — the same shape for the Publications Sheet: runs `scripts/sync-publications.js` every 12 h (`27 */12 * * *`), on `workflow_dispatch` from the Publications Apps Script (edits, form submissions, daily heartbeat) and manually (`allow_large_change` input). Thumbnails are rendered by `scripts/lib/publications-images.js` (§8). Commits `src/data/sheets/publications.json`, `src/data/publications-photos.json` and `public/assets/images/publications/` in one commit, then starts `deploy.yml`. Own concurrency group `publications-sync`. Its `check` job skips the run with a notice (no alert) while `PUBLICATIONS_API_URL` / `PUBLICATIONS_SYNC_TOKEN` are missing **and** the committed snapshot is empty (it has had rows since 2026-11-20, so today a missing secret fails loudly). Issue titles: "Publications sync failed — the publications pages are not updating", "Publications Sheet: some rows need attention".
 
-**`.github/workflows/sync-partners.yml`** — the same shape for the Partners Sheet: `scripts/sync-partners.js` every 6 h (`7 */6 * * *`), on `workflow_dispatch` from the Partners Apps Script and manually (`allow_large_change`). Commits `src/data/sheets/partners.json`, `src/data/partners-photos.json` and `public/assets/images/partners/`, then starts `deploy.yml`. Own concurrency group `partners-sync`. Its `check` job skips quietly while `PARTNERS_API_URL` / `PARTNERS_SYNC_TOKEN` are missing **and** the committed snapshot is empty (the case until the owner's setup). Issue titles: "Partners sync failed — the partners page is not updating", "Partners Sheet: some rows need attention".
+**`.github/workflows/sync-partners.yml`** — the same shape for the Partners Sheet: `scripts/sync-partners.js` every 12 h (`7 */12 * * *`), on `workflow_dispatch` from the Partners Apps Script and manually (`allow_large_change`). Commits `src/data/sheets/partners.json`, `src/data/partners-photos.json` and `public/assets/images/partners/`, then starts `deploy.yml`. Own concurrency group `partners-sync`. Its `check` job skips quietly while `PARTNERS_API_URL` / `PARTNERS_SYNC_TOKEN` are missing **and** the committed snapshot is empty (the case until the owner's setup). Issue titles: "Partners sync failed — the partners page is not updating", "Partners Sheet: some rows need attention".
 
-**`.github/workflows/sync-social-changemakers.yml`** — the same shape for the Past SCF Sheet: `scripts/sync-social-changemakers.js` every 6 h (`17 */6 * * *`), on `workflow_dispatch` from its Apps Script and manually (`allow_large_change`). Commits `src/data/sheets/social-changemakers.json`, `src/data/social-changemakers-photos.json` and `public/assets/images/social-changemakers/`, then starts `deploy.yml`. Concurrency group `social-changemakers-sync`. Secrets `SOCIAL_CHANGEMAKERS_API_URL`, `SOCIAL_CHANGEMAKERS_SYNC_TOKEN`.
+**`.github/workflows/sync-social-changemakers.yml`** — the same shape for the Past SCF Sheet: `scripts/sync-social-changemakers.js` every 12 h (`17 */12 * * *`), on `workflow_dispatch` from its Apps Script and manually (`allow_large_change`). Commits `src/data/sheets/social-changemakers.json`, `src/data/social-changemakers-photos.json` and `public/assets/images/social-changemakers/`, then starts `deploy.yml`. Concurrency group `social-changemakers-sync`. Secrets `SOCIAL_CHANGEMAKERS_API_URL`, `SOCIAL_CHANGEMAKERS_SYNC_TOKEN`.
 
 Deployed URL: `https://<user>.github.io/tide-testing/`
 
@@ -1352,7 +1352,7 @@ This is why all colour maps in components use lookup tables. Tailwind's `content
 
 ### Pramaan data is built in, not fetched
 
-The Resource Centre and the `/pramaan` counts import `src/data/sheets/pramaan-library.json` at build time (and the Publications pages import `src/data/sheets/publications.json` the same way). A Sheet edit reaches the site only through the sync → commit → deploy (minutes, or the next 6-hourly run) — there is no runtime request and no loading state to handle. Don't reintroduce a browser-side Sheet read (the retired `useABLData` pattern; see `docs/SHEET-INTEGRATION-PLAYBOOK.md`).
+The Resource Centre and the `/pramaan` counts import `src/data/sheets/pramaan-library.json` at build time (and the Publications pages import `src/data/sheets/publications.json` the same way). A Sheet edit reaches the site only through the sync → commit → deploy (minutes, or the next 12-hourly run) — there is no runtime request and no loading state to handle. Don't reintroduce a browser-side Sheet read (the retired `useABLData` pattern; see `docs/SHEET-INTEGRATION-PLAYBOOK.md`).
 
 ### A modal's backdrop, scrollbar and caption
 
@@ -1511,7 +1511,7 @@ npm run test:e2e         # playwright.config.js — the dev server (starts/reuse
 npm run test:all         # unit + dev-server e2e
 # built site — needs a base-path build first: $env:GITHUB_ACTIONS='true'; npm run build  (global setup refuses a dist/ without the base)
 npm run test:e2e:site    # playwright.site.config.js, Chromium, without the @matrix sizes — the CI set (214 tests, 2026-12-14)
-npm run test:e2e:full    # Chromium + Firefox + WebKit + full responsive matrix (nightly workflow; 948 passed / 2 skipped on 2026-11-24)
+npm run test:e2e:full    # Chromium + Firefox + WebKit + full responsive matrix (weekly workflow; 948 passed / 2 skipped on 2026-11-24)
 npm run test:e2e:visual  # screenshot baselines (Windows only, local; e2e/visual/README.md explains updating them)
 ```
 

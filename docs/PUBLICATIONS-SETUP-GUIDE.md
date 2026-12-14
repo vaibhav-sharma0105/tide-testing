@@ -35,7 +35,7 @@ Sheet (private; holds each submitter's email address)
   └─ its own Apps Script  ── token-gated; never reads the email column; turns the Timestamp (or, for rows typed in by hand, title + date) into an anonymous id
         │  "something changed" ping (after edits / form answers; plus a daily heartbeat at 05:00 UTC)
         ▼
-GitHub Actions "Sync Publications"  (also runs every 6 hours by itself)
+GitHub Actions "Sync Publications"  (also runs every 12 hours by itself)
   └─ checks the data (safety rules) → saves data + thumbnails in the repository → deploys the site
         ▼
 Website /tide/publications (TIDE rows) and /thrive/publications (THRIvE rows)
@@ -196,7 +196,7 @@ run starts by itself. When it and the deploy are green, the page shows the new t
 | The sync fails (Google error, bad token, script outdated, required question renamed) | GitHub issue **"Publications sync failed — the publications pages are not updating"** (label `automation-alert`), assigned to `ALERT_ASSIGNEE`. It closes itself after the next good run |
 | An update looks unsafe (one page would suddenly be empty, many publications or thumbnails gone, data over 2 MB) | The same issue, saying **"Not published — the update looked unsafe"**. Both pages keep the last good version |
 | Some rows have problems (no title, no TIDE/THRIvE answer, bad or missing link, unreadable date, unreadable thumbnail, two rows with the same Timestamp, the same title twice on one page, an email address typed into a field) | GitHub issue **"Publications Sheet: some rows need attention"** (label `sheet-needs-attention`), listing each row. It closes itself when they're fixed |
-| The Sheet can't reach GitHub (token expired or wrong) | Email **"[Publications website] GitHub refused the update"**, at most one a day. The 6-hourly run still updates the pages meanwhile |
+| The Sheet can't reach GitHub (token expired or wrong) | Email **"[Publications website] GitHub refused the update"**, at most one a day. The 12-hourly run still updates the pages meanwhile |
 | The token expires soon (only if GitHub tells the script the date) | Email **"[Publications website] GitHub token expires in N day(s)"**. Your calendar entry is the reliable reminder |
 | A trigger crashes | Google's "Apps Script failure" email (Step 7) |
 | A secret is deleted after the pages were published | The sync fails loudly (issue above). It is skipped quietly **only** before the very first publish |

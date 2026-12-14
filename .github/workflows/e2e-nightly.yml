@@ -1,11 +1,12 @@
-name: Nightly end-to-end tests
+name: Weekly end-to-end tests
 
 # The full browser matrix on the built site (audit P6): Chromium, Firefox and WebKit, every screen
 # size of the responsive matrix (@matrix), the a11y scan. deploy.yml runs only the fast Chromium set
-# before each deploy. Nothing here deploys or writes to the repo; no secrets are used.
+# before each deploy. Weekly since 2026-12-14 (owner decision; was nightly — the file keeps its
+# name so its run history and the docs that point to it stay valid). Nothing here deploys or writes to the repo; no secrets are used.
 on:
   schedule:
-    - cron: '41 2 * * *' # 02:41 UTC daily
+    - cron: '41 2 * * 0' # Sundays 02:41 UTC (08:11 IST)
   workflow_dispatch:
 
 permissions:
@@ -92,8 +93,8 @@ jobs:
       - name: Alert the owner
         if: needs.e2e.result == 'failure'
         run: |
-          printf 'The nightly end-to-end tests failed (Chromium, Firefox, WebKit, all screen sizes). The live site is unchanged. Open the run, download the e2e-nightly-report artifact and open its traces.\n' > "${{ runner.temp }}/e2e.md"
-          bash scripts/ci/alert-issue.sh update automation-alert "Nightly end-to-end tests failed" "${{ runner.temp }}/e2e.md"
+          printf 'The weekly end-to-end tests failed (Chromium, Firefox, WebKit, all screen sizes). The live site is unchanged. Open the run, download the e2e-nightly-report artifact and open its traces.\n' > "${{ runner.temp }}/e2e.md"
+          bash scripts/ci/alert-issue.sh update automation-alert "Weekly end-to-end tests failed" "${{ runner.temp }}/e2e.md"
       - name: Close the alert
         if: needs.e2e.result == 'success'
-        run: bash scripts/ci/alert-issue.sh close automation-alert "Nightly end-to-end tests failed"
+        run: bash scripts/ci/alert-issue.sh close automation-alert "Weekly end-to-end tests failed"

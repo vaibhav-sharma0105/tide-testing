@@ -68,14 +68,14 @@ ever gets close: move photo history to a separate assets repository.
 | Limit | Value | What it means here |
 |---|---|---|
 | Cost for public repositories | **free, unlimited** on standard runners | Our syncs and deploys cost nothing |
-| Cost if the repo became private | $12/month of included compute (≈ 2,000 Linux minutes — derived, not quoted) | Since 2026-11-24 the deploy also prerenders and runs browser tests, and a nightly test run (up to 45 min) was added — neither measured on GitHub yet; a private repo would need that re-checked. Pages would stop working on Free anyway |
-| Job run time | 6 hours per job | Sync ~1–2 min; deploy build: prerender ~1 min + built-site tests ~2 min locally (not measured on GitHub); nightly job capped at 45 min |
-| Concurrent jobs | 20 (Free plan) | We run 1–3 at a time (deploy, a sync, the nightly tests) |
+| Cost if the repo became private | $12/month of included compute (≈ 2,000 Linux minutes — derived, not quoted) | Since 2026-11-24 the deploy also prerenders and runs browser tests, and a weekly test run (up to 45 min) was added — neither measured on GitHub yet; a private repo would need that re-checked. Pages would stop working on Free anyway |
+| Job run time | 6 hours per job | Sync ~1–2 min; deploy build: prerender ~1 min + built-site tests ~2 min locally (not measured on GitHub); weekly job capped at 45 min |
+| Concurrent jobs | 20 (Free plan) | We run 1–3 at a time (deploy, a sync, the weekly tests) |
 | `GITHUB_TOKEN` API calls | 1,000 per hour per repository | A handful per sync |
 | Trigger events | 1,500 per 10 s per repository | Not reached |
 | Scheduled workflows | **auto-disabled after 60 days without repository activity** (public repos) | Handled by the keep-alive commit + the Apps Script daily heartbeat |
 | Artifact storage | 500 MB | Only when browser tests fail: their report and traces (kept 5 days; only the HTML report, which holds the traces — 2026-12-14) |
-| Cache storage | 10 GB per repository | npm cache + the Playwright browsers (deploy: Chromium; nightly: three browsers) |
+| Cache storage | 10 GB per repository | npm cache + the Playwright browsers (deploy: Chromium; weekly: three browsers) |
 | A push made with `GITHUB_TOKEN` | does **not** start other workflows | That is why the sync starts the deploy explicitly |
 
 ## Sources

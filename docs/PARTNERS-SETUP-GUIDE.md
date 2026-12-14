@@ -34,7 +34,7 @@ Sheet (the partners Form's answers)
         │                    never reads the notes columns
         │  "something changed" ping (after edits / form answers; plus a daily heartbeat at 06:00 UTC)
         ▼
-GitHub Actions "Sync Partners"  (also runs every 6 hours by itself, at :07)
+GitHub Actions "Sync Partners"  (also runs every 12 hours by itself, at :07)
   └─ checks the data (safety rules) → saves data + logos in the repository → deploys the site
         ▼
 Website /about/our-partners  (reads the saved copy; no live calls to Google)
@@ -198,7 +198,7 @@ starts by itself. When it and the deploy are green, the partner has moved in its
 | The sync fails (Google error, bad token, script outdated, required question renamed) | GitHub issue **"Partners sync failed — the partners page is not updating"** (label `automation-alert`), assigned to `ALERT_ASSIGNEE`. It closes itself after the next good run |
 | An update looks unsafe (the page would suddenly be empty, many partners or logos gone, data over 2 MB) | The same issue, saying **"Not published — the update looked unsafe"**. The page keeps the last good version |
 | Some rows have problems (no type or name, a priority that isn't Extremely high/High/Medium/Low, a bad website link or website text without a link, a name that is a web address, the same name twice in one section, two rows with the same Timestamp, an email address typed into a field) | GitHub issue **"Partners Sheet: some rows need attention"** (label `sheet-needs-attention`), listing each row. It closes itself when they're fixed. A missing, unreadable or shared logo is **not** on this list: the partner shows its initials (accepted, owner decision 2026-12-09) and the row is named under "Notes" in the run report |
-| The Sheet can't reach GitHub (token expired or wrong) | Email **"[Partners website] GitHub refused the update"**, at most one a day. The 6-hourly run still updates the page meanwhile |
+| The Sheet can't reach GitHub (token expired or wrong) | Email **"[Partners website] GitHub refused the update"**, at most one a day. The 12-hourly run still updates the page meanwhile |
 | The token expires soon (only if GitHub tells the script the date) | Email **"[Partners website] GitHub token expires in N day(s)"**. Your calendar entry is the reliable reminder |
 | A trigger crashes | Google's "Apps Script failure" email (Step 7) |
 | A secret is deleted after the page was published | The sync fails loudly (issue above). It is skipped quietly **only** before the very first publish |

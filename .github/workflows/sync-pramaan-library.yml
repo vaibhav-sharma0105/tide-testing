@@ -7,7 +7,8 @@ name: Sync Pramaan Library
 # Triggers:
 #   - workflow_dispatch: sent by the library Apps Script after Sheet edits / form submissions, by
 #     its daily heartbeat, or by a person (Actions → Sync Pramaan Library → Run workflow).
-#   - schedule: every 6 hours at :47 (offset from the old Pramaan sync at :17).
+#   - schedule: every 12 hours (owner decision 2026-12-14; was 6 — a Sheet edit still starts a sync
+#     within minutes, so this is only the backup) at :47 (offset from the old Pramaan sync at :17).
 # Until the secrets PRAMAAN_LIBRARY_API_URL and PRAMAAN_LIBRARY_SYNC_TOKEN exist, the run stops
 # early with a notice and no alert (the library is not set up yet).
 # No pull_request trigger: this workflow uses secrets and must never run fork code.
@@ -20,7 +21,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '47 */6 * * *'
+    - cron: '47 */12 * * *'
 
 permissions: {}
 

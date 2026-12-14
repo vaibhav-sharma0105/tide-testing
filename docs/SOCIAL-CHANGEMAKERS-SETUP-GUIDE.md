@@ -39,7 +39,7 @@ Sheet (the fellowship completion Form's answers)
         │                    the two videos, the write-up, Next steps (+ Timestamp → anonymous id); never reads the email columns
         │  "something changed" ping (after edits / form answers; plus a daily heartbeat at 07:00 UTC)
         ▼
-GitHub Actions "Sync Social Changemakers"  (also runs every 6 hours by itself, at :17)
+GitHub Actions "Sync Social Changemakers"  (also runs every 12 hours by itself, at :17)
   └─ checks the data (safety rules) → saves data + photos in the repository → deploys the site
         ▼
 Website /education-for-harmony/social-changemakers  (reads the saved copy; no live calls to Google)
@@ -192,7 +192,7 @@ Changemakers** run starts by itself. When it and the deploy are green, the two c
 | The sync fails (Google error, bad token, script outdated, required question renamed) | GitHub issue **"Social Changemakers sync failed — the Past SCF page is not updating"** (label `automation-alert`), assigned to `ALERT_ASSIGNEE`. It closes itself after the next good run |
 | An update looks unsafe (the page would suddenly be empty, many profiles or photos gone, data over 2 MB) | The same issue, saying **"Not published — the update looked unsafe"**. The page keeps the last good version |
 | Some rows have problems (no name or batch, no order number, a batch without a year, no photo, an unreadable photo, a private or unsupported video, the same name twice in one batch, two rows with the same Timestamp, an email address typed into a field) | GitHub issue **"Social Changemakers Sheet: some rows need attention"** (label `sheet-needs-attention`), listing each row. It closes itself when they're fixed |
-| The Sheet can't reach GitHub (token expired or wrong) | Email **"[Social Changemakers website] GitHub refused the update"**, at most one a day. The 6-hourly run still updates the page meanwhile |
+| The Sheet can't reach GitHub (token expired or wrong) | Email **"[Social Changemakers website] GitHub refused the update"**, at most one a day. The 12-hourly run still updates the page meanwhile |
 | The token expires soon (only if GitHub tells the script the date) | Email **"[Social Changemakers website] GitHub token expires in N day(s)"**. Your calendar entry is the reliable reminder |
 | A trigger crashes | Google's "Apps Script failure" email (Step 7) |
 | A secret is deleted after the page was published | The sync fails loudly (issue above). It is skipped quietly **only** before the very first publish |

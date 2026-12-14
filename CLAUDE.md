@@ -17,8 +17,8 @@ React static site rebuild of [tideinternational.org](https://tideinternational.o
 
 ## Deployment & CI
 - `npm run build` → `dist/` → GitHub Pages at `/tide-testing/`. `vite.config.js` sets base `/tide-testing/` when `GITHUB_ACTIONS` is set, else `/` — so dev hides base-path bugs (see `imgSrc` below). The build needs no secrets.
-- `.github/workflows/deploy.yml` (push to `main` / manual): `npm ci` → `npm run lint` → `npm run content:validate` → `npm test` → `npm run build` (incl. prerender) → `npm run check:dist` (links, sitemap, bundle budget) → `npm run test:e2e:site` (Playwright, Chromium, against the built base-path `dist/` served Pages-style by `scripts/serve-pages.mjs`; `e2e/site/` incl. the photo-size rules in `images.spec.js` + `e2e/a11y.spec.js`) → deploy. Any failure stops the deploy (also a deploy started by a sync). Not in CI: the dev-server specs (`npm run test:e2e`) and the visual baselines (`test:e2e:visual`, Windows-only) — run them locally; `e2e-nightly.yml` (02:41 UTC) runs `test:e2e:full` (3 browsers, full responsive matrix). Details: AGENTS.md §12.
-- `.github/workflows/sync-pramaan-library.yml` syncs the Resource Centre, `.github/workflows/sync-publications.yml` the Publications pages and `.github/workflows/sync-partners.yml` the Partners page and `.github/workflows/sync-social-changemakers.yml` the Past SCF profiles and `.github/workflows/sync-mcc-sessions.yml` the Past MCC Sessions (all below); each starts `deploy.yml` itself after committing. All seven workflows (deploy, nightly e2e, five syncs) open/close `automation-alert` Issues assigned to repo variable `ALERT_ASSIGNEE`; all pin `ubuntu-24.04` and Node 24 (bump deliberately), and every action to a commit SHA (`.github/dependabot.yml` proposes action and npm updates monthly, npm with a 7-day cooldown); checkouts use `persist-credentials: false` and the syncs give `GH_TOKEN` only to the steps that call GitHub (`workflowSecurity.test.js`). `deploy.yml` grants `pages`/`id-token` write to its deploy job only. Mechanics: AGENTS.md §10.
+- `.github/workflows/deploy.yml` (push to `main` / manual): `npm ci` → `npm run lint` → `npm run content:validate` → `npm test` → `npm run build` (incl. prerender) → `npm run check:dist` (links, sitemap, bundle budget) → `npm run test:e2e:site` (Playwright, Chromium, against the built base-path `dist/` served Pages-style by `scripts/serve-pages.mjs`; `e2e/site/` incl. the photo-size rules in `images.spec.js` + `e2e/a11y.spec.js`) → deploy. Any failure stops the deploy (also a deploy started by a sync). Not in CI: the dev-server specs (`npm run test:e2e`) and the visual baselines (`test:e2e:visual`, Windows-only) — run them locally; `e2e-nightly.yml` (weekly, Sundays 02:41 UTC) runs `test:e2e:full` (3 browsers, full responsive matrix). Details: AGENTS.md §12.
+- `.github/workflows/sync-pramaan-library.yml` syncs the Resource Centre, `.github/workflows/sync-publications.yml` the Publications pages and `.github/workflows/sync-partners.yml` the Partners page and `.github/workflows/sync-social-changemakers.yml` the Past SCF profiles and `.github/workflows/sync-mcc-sessions.yml` the Past MCC Sessions (all below); each starts `deploy.yml` itself after committing. All seven workflows (deploy, weekly e2e, five syncs) open/close `automation-alert` Issues assigned to repo variable `ALERT_ASSIGNEE`; all pin `ubuntu-24.04` and Node 24 (bump deliberately), and every action to a commit SHA (`.github/dependabot.yml` proposes action and npm updates monthly, npm with a 7-day cooldown); checkouts use `persist-credentials: false` and the syncs give `GH_TOKEN` only to the steps that call GitHub (`workflowSecurity.test.js`). `deploy.yml` grants `pages`/`id-token` write to its deploy job only. Mechanics: AGENTS.md §10.
 
 ## Design System
 - **No badges above headings (owner decision 2026-12-12):** no page-name pill in banners and no section pill above an `h2` (`SectionHeader` has no `badge`; `meta.badge` / `sectionBadge` keys were removed from the YAML). Kept: plain-text eyebrows (e.g. Volunteer's, `intro.eyebrow`), labels that carry information (publication types, "New", MCC/MCCx, batch labels, the Resource Centre detail page's subject label, the "Coming soon" status pill on empty sections), the amber bars under headings, and `thrive.yaml` `researchTeam.sectionBadge` (a screen-reader-only heading). Don't add new ones.
@@ -104,7 +104,7 @@ Pages `/pramaan`, `/pramaan/resource-centre` (+ `/:id`), `/pramaan/contribute`, 
 ```
 Google Sheet (private, has personal data)
   → apps-script/pramaan-library/Code.gs   token-gated; publishes a row only when consent columns Q–S are "Yes"; never outputs personal columns L–P
-  → sync-pramaan-library.yml (every 6 h, on Sheet change, manually) → scripts/sync-pramaan-library.js
+  → sync-pramaan-library.yml (every 12 h, on Sheet change, manually) → scripts/sync-pramaan-library.js
   → commits src/data/sheets/pramaan-library.json + src/data/pramaan-library-photos.json + public/assets/images/pramaan-library/ → deploy
 ```
 - Safety rules: the sync refuses mass removals (> max(10, 20%) of rows) unless run with `allow_large_change` — never loosen the thresholds; it never deletes a photo because Drive failed; problems become GitHub Issues. Secrets: `PRAMAAN_LIBRARY_API_URL`, `PRAMAAN_LIBRARY_SYNC_TOKEN`.
@@ -121,7 +121,7 @@ Google Sheet (private, has personal data)
 Google Sheet "TIDE THRIvE Publications (Responses)" (Form responses; private, has an "Email address" column)
   → apps-script/publications/Code.gs   token-gated; never reads the email column; Timestamp → anonymous id
                                        (hand-typed rows without one: id from org + title + date)
-  → sync-publications.yml (every 6 h at :27, on Sheet change, manually) → scripts/sync-publications.js
+  → sync-publications.yml (every 12 h at :27, on Sheet change, manually) → scripts/sync-publications.js
                                        (thumbnails: scripts/lib/publications-images.js; sizes recorded in the manifest)
   → commits src/data/sheets/publications.json + src/data/publications-photos.json + public/assets/images/publications/ → deploy
 ```
@@ -138,7 +138,7 @@ Google Sheet "TIDE THRIvE Publications (Responses)" (Form responses; private, ha
 ```
 Google Sheet → apps-script/partners/Code.gs   token-gated; reads only Type of partner, Priority, Name, Website, Logo (+ Timestamp → anonymous id);
                                               never reads the "Column 2" / "Notes for …" columns
-  → sync-partners.yml (every 6 h at :07, on Sheet change, manually) → scripts/sync-partners.js (logos: scripts/lib/partners-images.js)
+  → sync-partners.yml (every 12 h at :07, on Sheet change, manually) → scripts/sync-partners.js (logos: scripts/lib/partners-images.js)
   → commits src/data/sheets/partners.json + src/data/partners-photos.json + public/assets/images/partners/ → deploy
 ```
 - **No approval column** (owner decision, 2026-11-21): every row with a type + a name goes live; to take one down, delete the row (the `Hide from website` column was removed 2026-12-09, owner decision — the Sheet never had one). Since script **v2 (2026-12-09)** the tab `Form Responses 1` (capital R) and every column name are a fixed contract (`TAB_NAME` / `COLUMNS` = `docs/PARTNERS-SHEET-SCHEMA.md` "Fixed names", shared helpers checked by `sheetContract.test.js`); the sync needs v2+. Same safety rules. Secrets: `PARTNERS_API_URL`, `PARTNERS_SYNC_TOKEN`; heartbeat 06:00 UTC.
@@ -153,7 +153,7 @@ The Past SCF profiles on `/education-for-harmony/social-changemakers` come from 
 Google Sheet → apps-script/social-changemakers/Code.gs   token-gated; reads only Order to post, SCF Batch, Name, Project name, summary,
                                                           the two photo uploads, final video, next steps, testimonial video, write-up (+ Timestamp → id);
                                                           never reads the two email columns or the event/plan questions
-  → sync-social-changemakers.yml (every 6 h at :17, on Sheet change, manually) → scripts/sync-social-changemakers.js
+  → sync-social-changemakers.yml (every 12 h at :17, on Sheet change, manually) → scripts/sync-social-changemakers.js
   → commits src/data/sheets/social-changemakers.json + src/data/social-changemakers-photos.json + public/assets/images/social-changemakers/ → deploy
 ```
 - **Publish gate** (owner decision, 2026-11-23): every row with a Name and an SCF Batch (consent is part of the fellowship); to take one down, delete the row (`Hide from website` removed 2026-12-09, owner decision — the Sheet never had one). Since script **v2 (2026-12-09)** the tab `Form responses 1` and every column name are a fixed contract (`TAB_NAME` / `COLUMNS` = `docs/SOCIAL-CHANGEMAKERS-SHEET-SCHEMA.md` "Fixed names"); the sync needs v2+. An explicit publish column is parked for the stakeholder (`docs/STAKEHOLDER-REVIEW-2026-11-28.md` §8). Secrets: `SOCIAL_CHANGEMAKERS_API_URL`, `SOCIAL_CHANGEMAKERS_SYNC_TOKEN`; heartbeat 07:00 UTC.
@@ -170,7 +170,7 @@ The **Past MCC Sessions** section of `/education-for-harmony/mccx` (OrganizeMCCx
 ```
 Google Sheet → apps-script/mcc-sessions/Code.gs   token-gated; reads only the photo, session name, Day 1 date, description, number of students,
                                                   Key student organizer names, Key expert names, Key project details (+ Timestamp → id); never reads "Email address"
-  → sync-mcc-sessions.yml (every 6 h at :37, on Sheet change, manually) → scripts/sync-mcc-sessions.js (photos: the Past SCF renderer, scripts/lib/social-changemakers-images.js)
+  → sync-mcc-sessions.yml (every 12 h at :37, on Sheet change, manually) → scripts/sync-mcc-sessions.js (photos: the Past SCF renderer, scripts/lib/social-changemakers-images.js)
   → commits src/data/sheets/mcc-sessions.json + src/data/mcc-sessions-photos.json + public/assets/images/mcc-sessions/ → deploy
 ```
 - **Publish gate** (owner decision 2026-12-09; no approval column, like the other Form Sheets): every row with a session name. **Both name columns are published** (owner decision 2026-12-09), as typed (one line each, never split); an open session (`?session=`) is `noindex` because it names student organisers. Script **v2 from the start** (tab `Form responses 1` + fixed column names = `docs/MCC-SESSIONS-SHEET-SCHEMA.md` "Fixed names"; `sheetContract.test.js`). Secrets `MCC_SESSIONS_API_URL`, `MCC_SESSIONS_SYNC_TOKEN`; heartbeat 08:00 UTC. Same safety rules.

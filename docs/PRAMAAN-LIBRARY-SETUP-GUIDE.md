@@ -19,7 +19,7 @@ Sheet (private, holds personal data)
   └─ its own Apps Script  ── token-gated, sends ONLY consented rows, never columns L–P
         │  "something changed" ping (after edits / form answers; plus a daily heartbeat)
         ▼
-GitHub Actions "Sync Pramaan Library"  (also runs every 6 hours by itself)
+GitHub Actions "Sync Pramaan Library"  (also runs every 12 hours by itself)
   └─ checks the data (safety rules) → saves data + photos in the repository → deploys the site
         ▼
 Website /pramaan/resource-centre and /pramaan  (read the saved copy; no live calls to Google)
@@ -149,7 +149,7 @@ run starts by itself. When it and the deploy are green, the page shows the new t
 | The sync fails (Google error, bad token, script outdated, column renamed) | GitHub issue **"Pramaan Library sync failed — the page is not updating"** (label `automation-alert`), assigned to `ALERT_ASSIGNEE`. It closes itself after the next good run |
 | An update looks unsafe (many rows gone, the consent column changed) | The same issue, saying **"Not published — the update looked unsafe"**. The page keeps the last good version |
 | Some rows have problems (no ID, duplicate ID, bad link, unreadable photo, an email address in a field) | GitHub issue **"Pramaan Library Sheet: some rows need attention"** (label `sheet-needs-attention`), listing each row. It closes itself when they're fixed |
-| The Sheet can't reach GitHub (token expired or wrong) | Email **"[Pramaan Library website] GitHub refused the update"**, at most one a day. The 6-hourly run still updates the page meanwhile |
+| The Sheet can't reach GitHub (token expired or wrong) | Email **"[Pramaan Library website] GitHub refused the update"**, at most one a day. The 12-hourly run still updates the page meanwhile |
 | A trigger crashes | Google's "Apps Script failure" email (Step 7) |
 | A secret is deleted after the page was published | The sync fails loudly (issue above). It is skipped quietly **only** before the very first publish |
 | The deploy fails | GitHub issue **"Website deploy failed"** |

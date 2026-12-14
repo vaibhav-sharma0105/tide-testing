@@ -7,7 +7,8 @@ name: Sync MCC Sessions
 # Triggers:
 #   - workflow_dispatch: sent by the MCC Sessions Apps Script after Sheet edits / form submissions, by
 #     its daily heartbeat, or by a person (Actions → Sync MCC Sessions → Run workflow).
-#   - schedule: every 6 hours at :37 (Pramaan Library uses :47, Publications :27, Partners :07, Social Changemakers :17).
+#   - schedule: every 12 hours (owner decision 2026-12-14; was 6 — a Sheet edit still starts a sync
+#     within minutes, so this is only the backup) at :37 (Pramaan Library uses :47, Publications :27, Partners :07, Social Changemakers :17).
 # Until the secrets MCC_SESSIONS_API_URL and MCC_SESSIONS_SYNC_TOKEN exist, the run stops
 # early with a notice and no alert (the MCC Sessions sync is not set up yet).
 # No pull_request trigger: this workflow uses secrets and must never run fork code.
@@ -20,7 +21,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '37 */6 * * *'
+    - cron: '37 */12 * * *'
 
 permissions: {}
 

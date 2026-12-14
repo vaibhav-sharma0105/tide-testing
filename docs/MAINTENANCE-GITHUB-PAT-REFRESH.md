@@ -2,7 +2,7 @@
 
 **Who is this for?** The site owner. This is a short, recurring task — not a one-time setup.
 
-**When do I need this?** Fine-grained GitHub tokens expire on a date you chose when creating them (commonly 1 year). The Resource Centre Sheet ("Contributing to Pramaan; Educators' Resource Bank (Responses)") uses one, stored in its Apps Script as `GITHUB_PAT` (recommended name `pramaan-library-sheet`), to tell GitHub "the Sheet changed, update the website". When it expires, Sheet edits stop reaching the website quickly — they then wait for the automatic run every 6 hours. Reminders beforehand: GitHub's own email to the token's owner, and — only if GitHub reports the expiry date to the script, which is not documented — an Apps Script email **"[Pramaan Library website] GitHub token expires in N day(s)"**. **The reliable reminder is your own calendar entry** made when you create the token.
+**When do I need this?** Fine-grained GitHub tokens expire on a date you chose when creating them (commonly 1 year). The Resource Centre Sheet ("Contributing to Pramaan; Educators' Resource Bank (Responses)") uses one, stored in its Apps Script as `GITHUB_PAT` (recommended name `pramaan-library-sheet`), to tell GitHub "the Sheet changed, update the website". When it expires, Sheet edits stop reaching the website quickly — they then wait for the automatic run every 12 hours. Reminders beforehand: GitHub's own email to the token's owner, and — only if GitHub reports the expiry date to the script, which is not documented — an Apps Script email **"[Pramaan Library website] GitHub token expires in N day(s)"**. **The reliable reminder is your own calendar entry** made when you create the token.
 
 > **There is one token per Sheet.** Five Sheets can update the website, each with its own token in its own Apps Script:
 >
@@ -27,7 +27,7 @@
 - An email **"[Pramaan Library website] GitHub refused the update (HTTP 401)"** arrived.
 - You edited the Sheet, waited a few minutes, and no new **Sync Pramaan Library** run appeared in the GitHub repo's **Actions** tab.
 - In the Sheet's Apps Script, running **`showStatus`** shows "HTTP 401" for the last update request, or a past token expiry date.
-- The 6-hourly automatic sync keeps working without the token, so content still updates slowly — renew proactively when the reminder arrives.
+- The 12-hourly automatic sync keeps working without the token, so content still updates slowly — renew proactively when the reminder arrives.
 
 ---
 

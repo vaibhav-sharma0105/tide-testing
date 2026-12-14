@@ -7,7 +7,8 @@ name: Sync Partners
 # Triggers:
 #   - workflow_dispatch: sent by the partners Apps Script after Sheet edits / form submissions, by
 #     its daily heartbeat, or by a person (Actions → Sync Partners → Run workflow).
-#   - schedule: every 6 hours at :07 (Pramaan Library uses :47, Publications :27).
+#   - schedule: every 12 hours (owner decision 2026-12-14; was 6 — a Sheet edit still starts a sync
+#     within minutes, so this is only the backup) at :07 (Pramaan Library uses :47, Publications :27).
 # Until the secrets PARTNERS_API_URL and PARTNERS_SYNC_TOKEN exist, the run stops
 # early with a notice and no alert (the partners sync is not set up yet).
 # No pull_request trigger: this workflow uses secrets and must never run fork code.
@@ -20,7 +21,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '7 */6 * * *'
+    - cron: '7 */12 * * *'
 
 permissions: {}
 

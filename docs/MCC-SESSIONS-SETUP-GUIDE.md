@@ -39,7 +39,7 @@ Sheet (the MCC overview Form's answers)
         │                    (+ Timestamp → anonymous id); never reads the email column
         │  "something changed" ping (after edits / form answers; plus a daily heartbeat at 08:00 UTC)
         ▼
-GitHub Actions "Sync MCC Sessions"  (also runs every 6 hours by itself, at :37)
+GitHub Actions "Sync MCC Sessions"  (also runs every 12 hours by itself, at :37)
   └─ checks the data (safety rules) → saves data + photos in the repository → deploys the site
         ▼
 Website /education-for-harmony/mccx  (reads the saved copy; no live calls to Google)
@@ -191,7 +191,7 @@ starts by itself. When it and the deploy are green, the card shows the new text.
 | The sync fails (Google error, bad token, script outdated, required question renamed) | GitHub issue **"MCC Sessions sync failed — the Past MCC Sessions are not updating"** (label `automation-alert`), assigned to `ALERT_ASSIGNEE`. It closes itself after the next good run |
 | An update looks unsafe (the section would suddenly be empty, many sessions or photos gone, data over 2 MB) | The same issue, saying **"Not published — the update looked unsafe"**. The page keeps the last good version |
 | Some rows have problems (no session name, a missing or unreadable date, a student number that isn't a whole number, a name not starting with MCC/MCCx, "To be updated" in the description or name columns, no photo, an unreadable photo, the same name twice, two rows with the same Timestamp, an email address typed into a field) | GitHub issue **"MCC Sessions Sheet: some rows need attention"** (label `sheet-needs-attention`), listing each row. It closes itself when they're fixed |
-| The Sheet can't reach GitHub (token expired or wrong) | Email **"[MCC Sessions website] GitHub refused the update"**, at most one a day. The 6-hourly run still updates the page meanwhile |
+| The Sheet can't reach GitHub (token expired or wrong) | Email **"[MCC Sessions website] GitHub refused the update"**, at most one a day. The 12-hourly run still updates the page meanwhile |
 | The token expires soon (only if GitHub tells the script the date) | Email **"[MCC Sessions website] GitHub token expires in N day(s)"**. Your calendar entry is the reliable reminder |
 | A trigger crashes | Google's "Apps Script failure" email (Step 7) |
 | A secret is deleted after the page was published | The sync fails loudly (issue above). It is skipped quietly **only** before the very first publish |
