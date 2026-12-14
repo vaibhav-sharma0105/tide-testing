@@ -101,8 +101,8 @@ Sheet. Changes are copied into the website automatically within minutes (live si
 `docs/PUBLICATIONS-SETUP-GUIDE.md`). A page with no publications shows the
 "No publications published yet" message.
 
-> **Every Form answer goes live** — there is no approval step. To take a publication off the website without
-> deleting it, add a column headed `Hide from website` to the Sheet and type `Yes` in that row.
+> **Every Form answer goes live** — there is no approval step. To take a publication off the website, delete its
+> row in the Sheet, or clear its TIDE / THRIvE answer (there is no "Hide from website" column since 2026-12-09).
 
 Everything *around* the publications is in YAML. The two pages look different, so their files have
 different sections:
@@ -155,11 +155,11 @@ The **Our Partners** page (`/about/our-partners`) shows one slider per type of p
 themselves** (type, priority, name, website and logo) do **not** come from YAML — they come from the Google
 Sheet "TIDE/THRIvE Partners (Responses)", which the partners Google Form fills. Add a partner by submitting the
 Form; correct one by editing its row in the Sheet (for example change its Priority to move it within its
-slider). Once the connection is set up (`docs/PARTNERS-SETUP-GUIDE.md`; not yet on 2026-11-21), changes reach
-the website within minutes. Until then, the page shows the "being updated" message.
+slider). Changes reach the website within minutes (live since 2026-11-28; setup: `docs/PARTNERS-SETUP-GUIDE.md`). If the
+Sheet ever has no partners, the page shows the "being updated" message.
 
-> **Every Form answer goes live** — there is no approval step. To take a partner off the website without
-> deleting it, add a column headed `Hide from website` to the Sheet and type `Yes` in that row.
+> **Every Form answer goes live** — there is no approval step. To take a partner off the website, delete its row
+> in the Sheet (there is no "Hide from website" column since 2026-12-09).
 
 - Order: sections A→Z with "Others" last; inside each, Extremely high → High → Medium → Low, then A→Z by name.
   These rules and the slider speed are set in code (`src/config/partners.js`) — ask a developer to change them.
@@ -174,7 +174,52 @@ the website within minutes. Until then, the page shows the "being updated" messa
   Available" image), is shown with the initials of its name. Upload a real logo in the Sheet to replace them.
 - Rules for the Sheet itself: `docs/PARTNERS-SHEET-SCHEMA.md`.
 
-> **Placeholders in `{curly braces}`.** Some Pramaan and shared phrases contain a word in curly braces, for example `"Grade {n}"`, `"View {name}"`, `"{name} — TIDE Pramaan"` or `"Visit TIDE on {platform}"`. The website fills these in automatically (the grade number, the resource name, …). You can reword the text around them, but **keep the `{word}` exactly as written** — if you delete or misspell it, the site will show the raw `{word}` or leave a gap.
+### What a Social Changemakers editor can change
+
+The **Past Social Changemakers** page (`/education-for-harmony/social-changemakers`, reached from the Education
+for Harmony page) shows one card per fellow. The **profiles themselves** (batch, name, project, summary, photos,
+videos, write-up, next steps) do **not** come from YAML — they come from the Google Sheet "Social Changemakers'
+Fellowship Completion Form (Responses)", which the fellowship completion Form fills. Correct a profile by editing
+its row. Changes reach the website within minutes (live since 2026-11-23; setup: `docs/SOCIAL-CHANGEMAKERS-SETUP-GUIDE.md`).
+
+> **Every row with a Name and an SCF Batch goes live** — there is no approval step. To take a profile off the
+> website, delete its row (or clear its name or batch).
+
+- Order: newest batch first; inside a batch by the "Order to post within batch" number (never shown on the site),
+  then by name. 12 profiles per page (set in code, `src/config/changemakers.js`).
+- Photos: the card shows the fellow's photo (else the field-work photo, else the fellow's initials); in the open
+  profile a button switches between the two photos.
+- The project film, the testimonial video and the write-up appear **only if the Drive file is shared
+  "Anyone with the link"**; otherwise they are left out and reported.
+- An open profile is never listed by search engines (the fellows are students).
+- `social-changemakers.yaml`: page title and breadcrumb (`meta:`), the introduction (`intro:`), the message shown
+  before any profile exists (`grid:`) and every label on the cards and in the open profile (`profiles:`).
+- Rules for the Sheet itself: `docs/SOCIAL-CHANGEMAKERS-SHEET-SCHEMA.md`.
+
+### What an MCC Sessions editor can change
+
+The **Past MCC Sessions** section of the Organise your MCCx page (`/education-for-harmony/mccx`) shows one card
+per session. The **sessions themselves** (photo, name, date, description, number of students, organiser and
+expert names, project details) do **not** come from YAML — they come from the Google Sheet "MCC and MCCx
+Overview for Website (Responses)", which its Google Form fills. Correct a session by editing its row. Changes
+reach the website within minutes (live since 2026-12-10; setup: `docs/MCC-SESSIONS-SETUP-GUIDE.md`).
+
+> **Every row with a session name goes live** — there is no approval step. To take a session off the website,
+> delete its row. The student organiser and expert names are published as typed.
+
+- Write the session name like "MCCx Apple Global School 2026": the website reads the MCC / MCCx label and the
+  host ("Apple Global School") from it. The year comes from "Day 1 date" (else from the name).
+- "Key project details" written as numbered points ("1. Theme – idea", "2. …") become one card per proposal;
+  anything else is shown as one paragraph.
+- Placeholder text such as "To be updated", "TBD" or "NA" in the description or name columns is left out (and
+  reported); in "Key project details" it is shown as typed.
+- Newest first, 6 sessions per page (set in code, `src/config/mccSessions.js`). An open session is never listed by
+  search engines (it names student organisers).
+- `get-involved-mccx.yaml` → `past:`: the section's heading, introduction and figures, the search and Year filter,
+  the messages, the card labels and the session window's labels (`dialog:`).
+- Rules for the Sheet itself, including a filling-in checklist: `docs/MCC-SESSIONS-SHEET-SCHEMA.md`.
+
+> **Placeholders in `{curly braces}`.** Some Pramaan and shared phrases contain a word in curly braces, for example `"Grade {n}"`, `"{name}: open profile"`, `"{name} — TIDE Pramaan"` or `"Visit TIDE on {platform}"`. The website fills these in automatically (the grade number, the resource name, …). You can reword the text around them, but **keep the `{word}` exactly as written** — if you delete or misspell it, the site will show the raw `{word}` or leave a gap.
 
 ### 2. Edit the text
 

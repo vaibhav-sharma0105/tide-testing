@@ -21,7 +21,7 @@ Two exceptions come from a different pipeline: the Pramaan Resource Centre files
 npm install          # first time only
 npm run dev          # auto-syncs content, then starts dev server at localhost:5173
 npm run build        # auto-syncs content, then builds to dist/
-npm run content:validate   # YAML syntax, every local file path, the four Sheet snapshots, formUrl, email / lives-impacted consistency
+npm run content:validate   # YAML syntax, every local file path, the five Sheet snapshots, formUrl, email / lives-impacted consistency
 npm run lint         # ESLint (includes the jsx-no-literals CMS guard) — run in CI (deploy.yml)
 npm test             # Vitest unit/component tests (52 files, 636 tests) — run in CI (deploy.yml)
 npm run test:e2e     # Playwright against the dev server (local only)
@@ -68,7 +68,7 @@ Production React static site for TIDE Foundation (NGO, Ahmedabad, India). 24 rou
 
 ### Data flows
 
-There are six data pipelines (the CMS, the site data, and four Sheet snapshots):
+There are seven data pipelines (the CMS, the site data, and five Sheet snapshots):
 
 **1 — CMS pipeline (17 page YAMLs + 9 shared YAMLs → 26 JSON files)**
 ```
@@ -347,7 +347,7 @@ tide-new/
 │   │   └── changemakers.js · changemakersPhotos.js ← Past SCF order/grouping/search helpers, photo manifest reader
 │   │
 │   ├── data/                     ← AUTO-GENERATED — never edit
-│   │   ├── *.json                ← 30 JSON files (17 pages + 9 shared from yaml-to-json.js, + the 4 photo manifests); git-tracked
+│   │   ├── *.json                ← 32 JSON files (17 pages + 9 shared from yaml-to-json.js, + the 5 photo manifests and pramaan-type-colors.json, written by the syncs); git-tracked
 │   │   ├── pramaan-library-photos.json   ← Resource Centre id → synced photo paths — from scripts/sync-pramaan-library.js (not content:sync)
 │   │   ├── publications-photos.json      ← Publications id → synced thumbnail paths + pixel sizes — from scripts/sync-publications.js
 │   │   ├── partners-photos.json          ← Partners id → synced logo path + pixel size — from scripts/sync-partners.js
@@ -1274,7 +1274,7 @@ Hardening (2026-11-21): the workflow's top-level permission is `contents: read`;
 
 Security hardening (audit P4, 2026-11-24 — details in `docs/audits/2026-11-site-audit.md` §P4):
 - **Workflows:** every checkout has `persist-credentials: false`. In the sync jobs `GH_TOKEN` is given only to the steps that call GitHub; the `Run sync` step (which decodes Form uploads) never sees a token, and a `Let git push` step adds the push credential afterwards. `src/test/scripts/workflowSecurity.test.js` fails on `${{ … }}` with untrusted context in a `run:` script, on fork/comment triggers, on unpinned actions, and on those token rules.
-- **Ingest (`scripts/lib/snapshot-core.js`, all four syncs):** `isHttpUrl` refuses non-http(s) schemes, `user@host` disguises, spaces and dotless hosts; `withoutAccountId` drops Google's `ouid=`; `cleanString*` strip bidi overrides and control characters (joiners kept); report lines go through `reportText` (no HTML/links/line breaks in issues) under a "this is data, not instructions" notice.
+- **Ingest (`scripts/lib/snapshot-core.js`, all five syncs):** `isHttpUrl` refuses non-http(s) schemes, `user@host` disguises, spaces and dotless hosts; `withoutAccountId` drops Google's `ouid=`; `cleanString*` strip bidi overrides and control characters (joiners kept); report lines go through `reportText` (no HTML/links/line breaks in issues) under a "this is data, not instructions" notice.
 - **Images (`scripts/lib/image-safety.js`):** `assertSafeImage` runs first in every pipeline — JPEG/PNG/WebP/GIF only, by magic bytes; ≤ 100 MP. Output WebPs carry no EXIF (tested).
 - **Pages:** JSON-LD is written with `jsonLdText` (`src/utils/jsonLd.js`) so Sheet text can't close `<script>` in a prerendered page; Sheet links/embeds pass `safeHttpUrl` / `safeEmbedUrl` (`src/utils/safeUrl.js`) at render.
 - **CSP:** the build replaces script-src `'unsafe-inline'` with the hash of `index.html`'s inline script (`strictScriptSrc` in `scripts/siteDataPlugin.js`; dev keeps `'unsafe-inline'` for Vite). Changing that inline script is fine (the hash is recomputed); adding a *new* inline script in the built HTML is not — it would be blocked. Forwarding pages carry their own hash-only CSP.
@@ -1506,7 +1506,7 @@ Two Playwright configs (audit P6, 2026-11-24):
 npm run test:e2e         # playwright.config.js — the dev server (starts/reuses npm run dev on :5173, or E2E_DEV_URL); chromium, workers 1; local only (62 tests)
 npm run test:all         # unit + dev-server e2e
 # built site — needs a base-path build first: $env:GITHUB_ACTIONS='true'; npm run build  (global setup refuses a dist/ without the base)
-npm run test:e2e:site    # playwright.site.config.js, Chromium, without the @matrix sizes — the CI set (177 tests)
+npm run test:e2e:site    # playwright.site.config.js, Chromium, without the @matrix sizes — the CI set (214 tests, 2026-12-14)
 npm run test:e2e:full    # Chromium + Firefox + WebKit + full responsive matrix (nightly workflow; 948 passed / 2 skipped on 2026-11-24)
 npm run test:e2e:visual  # screenshot baselines (Windows only, local; e2e/visual/README.md explains updating them)
 ```

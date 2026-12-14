@@ -232,7 +232,7 @@ const COLOR_MAP = {
 # Sync page + shared YAML → src/data/
 npm run content:sync
 
-# Validate YAML syntax, every local file path in YAML (missing → warning), the four Sheet snapshots, formUrl,
+# Validate YAML syntax, every local file path in YAML (missing → warning), the five Sheet snapshots, formUrl,
 # and site.yaml email / lives-total consistency (→ error)
 npm run content:validate
 

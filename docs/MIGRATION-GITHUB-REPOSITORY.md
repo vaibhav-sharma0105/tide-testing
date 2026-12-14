@@ -57,7 +57,7 @@ Before writing steps a non-technical reader will follow literally, this was chec
 
 ## Step 4 — Verify Settings Survived
 
-1. **Settings → Secrets and variables → Actions** — confirm the secrets listed in `docs/OPERATIONS-INVENTORY.md` are still there, and on the **Variables** tab that `ALERT_ASSIGNEE` exists. (The site needs `PRAMAAN_LIBRARY_API_URL` and `PRAMAAN_LIBRARY_SYNC_TOKEN`, plus `PUBLICATIONS_API_URL` and `PUBLICATIONS_SYNC_TOKEN`; any `VITE_ABL_*` / `ABL_SYNC_TOKEN` secrets are left over from the retired setup and unused — see the inventory's "Retired" table.) Confirm the secrets are still listed (you won't be able to see their values, just confirm they exist with a prior "Updated" date — that's normal and expected, secrets are never shown again after creation).
+1. **Settings → Secrets and variables → Actions** — confirm the secrets listed in `docs/OPERATIONS-INVENTORY.md` are still there, and on the **Variables** tab that `ALERT_ASSIGNEE` exists. (The site needs one `*_API_URL` + `*_SYNC_TOKEN` pair per Sheet: `PRAMAAN_LIBRARY_`, `PUBLICATIONS_`, `PARTNERS_`, `SOCIAL_CHANGEMAKERS_` and `MCC_SESSIONS_` — ten secrets; any `VITE_ABL_*` / `ABL_SYNC_TOKEN` secrets are left over from the retired setup and unused — see the inventory's "Retired" table.) Confirm the secrets are still listed (you won't be able to see their values, just confirm they exist with a prior "Updated" date — that's normal and expected, secrets are never shown again after creation).
 2. **Settings → Pages** — confirm it's still configured to deploy from GitHub Actions (not "branch"), matching how it was set up before.
 3. **Actions** tab — confirm the workflows (`Deploy to GitHub Pages`, `Sync Pramaan Library`) are listed.
 

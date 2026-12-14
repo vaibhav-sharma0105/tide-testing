@@ -59,7 +59,7 @@ The Partners page (`/about/our-partners`) is fed by a **third** Sheet, "TIDE/THR
 
 The Past SCF page (`/education-for-harmony/social-changemakers`) is fed by a **fourth** Sheet, "Social Changemakers' Fellowship Completion Form (Responses)", with its own Apps Script (`apps-script/social-changemakers/Code.gs`), token (`social-changemakers-sheet`), secrets (`SOCIAL_CHANGEMAKERS_API_URL`, `SOCIAL_CHANGEMAKERS_SYNC_TOKEN`) and workflow (`sync-social-changemakers.yml`); see `docs/SOCIAL-CHANGEMAKERS-SETUP-GUIDE.md` (live since 2026-11-23).
 
-The Past MCC Sessions on the MCCx page (`/education-for-harmony/mccx`) are fed by a **fifth** Sheet, "MCC and MCCx Overview for Website (Responses)" (a Google Form), with its own Apps Script (`apps-script/mcc-sessions/Code.gs`), token (`mcc-sessions-sheet`), GitHub secrets (`MCC_SESSIONS_API_URL`, `MCC_SESSIONS_SYNC_TOKEN`) and workflow (`sync-mcc-sessions.yml`). Move it the same way, then the new owner repeats Steps 2–8 of `docs/MCC-SESSIONS-SETUP-GUIDE.md`. (Not set up yet on 2026-12-09.)
+The Past MCC Sessions on the MCCx page (`/education-for-harmony/mccx`) are fed by a **fifth** Sheet, "MCC and MCCx Overview for Website (Responses)" (a Google Form), with its own Apps Script (`apps-script/mcc-sessions/Code.gs`), token (`mcc-sessions-sheet`), GitHub secrets (`MCC_SESSIONS_API_URL`, `MCC_SESSIONS_SYNC_TOKEN`) and workflow (`sync-mcc-sessions.yml`). Move it the same way, then the new owner repeats Steps 2–8 of `docs/MCC-SESSIONS-SETUP-GUIDE.md`. (Live since 2026-12-10.)
 
 ## After both migrations are complete
 

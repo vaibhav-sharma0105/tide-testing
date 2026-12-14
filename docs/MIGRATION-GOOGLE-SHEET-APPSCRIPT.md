@@ -16,6 +16,11 @@ transfer, not after.
 > second time for that Sheet; where a step points to `docs/PRAMAAN-LIBRARY-SETUP-GUIDE.md`, use
 > `docs/PUBLICATIONS-SETUP-GUIDE.md` instead. It also holds personal data (each submitter's email address).
 
+> **Five Sheets in all (2026-12-14):** the same applies to the Partners, Social Changemakers and MCC Sessions
+> Sheets — each with its own script, Form, token and secrets; use `docs/PARTNERS-SETUP-GUIDE.md`,
+> `docs/SOCIAL-CHANGEMAKERS-SETUP-GUIDE.md` or `docs/MCC-SESSIONS-SETUP-GUIDE.md`. This guide is to be rewritten
+> after the repository move (handover plan, task B2): the owner decided on 2026-12-13 that the Apps Scripts stay as they are.
+
 > Until 2026-11-19 the site also used an older Pramaan Sheet with its own script. That one is retired and no
 > longer needs moving (`docs/PRAMAAN-HARDENING-PLAN.md` §13); it can simply be kept as an archive.
 

@@ -12,7 +12,7 @@
 > | "TIDE THRIvE Publications (Responses)" (Publications pages) — set up 2026-11-20; the owner said (2026-11-21) its token has Actions read/write and a calendar reminder one year out | `publications-sheet` (recommended name; the name actually used was not recorded) | `[Publications website]` | **Sync Publications** |
 > | "TIDE/THRIvE Partners (Responses)" (Partners page) — live via the sync since 2026-11-28 | `partners-sheet` (recommended name) | `[Partners website]` | **Sync Partners** |
 > | "Social Changemakers' Fellowship Completion Form (Responses)" (Past SCF page) — set up 2026-11-23; token expiry about 2027-11-23 (`docs/OPERATIONS-INVENTORY.md`) | `social-changemakers-sheet` | `[Social Changemakers website]` | **Sync Social Changemakers** |
-> | "MCC and MCCx Overview for Website (Responses)" (Past MCC Sessions on the MCCx page) — not set up yet (2026-12-09) | `mcc-sessions-sheet` (recommended name) | `[MCC Sessions website]` | **Sync MCC Sessions** |
+> | "MCC and MCCx Overview for Website (Responses)" (Past MCC Sessions on the MCCx page) — set up 2026-12-10; token expires 2027-12-09 (`docs/OPERATIONS-INVENTORY.md`) | `mcc-sessions-sheet` | `[MCC Sessions website]` | **Sync MCC Sessions** |
 >
 > The steps below are written for the Resource Centre Sheet. For the other Sheets do exactly the same in **their own** Apps Script, with that token name and workflow. Renewing one token never affects the others.
 >
@@ -58,7 +58,7 @@
 
 1. Apps Script editor → function dropdown → **`testDispatch`** → **Run**.
 2. The Execution log must say **`SUCCESS (HTTP 204)`** or **`SUCCESS (HTTP 200)`**, and GitHub → **Actions** shows a new **Sync Pramaan Library** run within a minute. (`HTTP 401`: token pasted wrongly; `403`: missing Actions permission; `404`: wrong repository chosen in Step 1.8 or wrong `GITHUB_REPO`.)
-3. Write the new token's expiry date in `docs/OPERATIONS-INVENTORY.md` (the matching token row — Resource Centre, Publications or Partners) **and in your calendar** (2 weeks before). `showStatus` shows it too if GitHub reported it.
+3. Write the new token's expiry date in `docs/OPERATIONS-INVENTORY.md` (the matching token row — Resource Centre, Publications, Partners, Social Changemakers or MCC Sessions) **and in your calendar** (2 weeks before). `showStatus` shows it too if GitHub reported it.
 
 If all three pass, you're done — no redeployment needed. Only the Script Property changed.
 
