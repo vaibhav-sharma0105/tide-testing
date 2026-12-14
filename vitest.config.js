@@ -1,8 +1,9 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
+import homePartnersPlugin from './scripts/homePartnersPlugin.js'
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), homePartnersPlugin()],
   test: {
     environment: 'jsdom',
     globals: true,

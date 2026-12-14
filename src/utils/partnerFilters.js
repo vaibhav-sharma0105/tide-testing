@@ -1,5 +1,5 @@
-import { PRIORITY_ORDER, LAST_CATEGORIES } from '../config/partners'
-import { normKey, cleanLabel } from './listingFilters'
+import { PRIORITY_ORDER, LAST_CATEGORIES } from '../config/partners.js'
+import { normKey, cleanLabel } from './listingFilters.js'
 
 // Ordering and search for the Partners page (/about/our-partners). Rules: docs/PARTNERS-SHEET-SCHEMA.md.
 
@@ -92,4 +92,4 @@ export function partnerTier(priority) {
 }
 
 // websiteLabel moved to safeUrl.js (shared with the Resource Centre's purchase links); re-exported here.
-export { websiteLabel } from './safeUrl'
+export { websiteLabel } from './safeUrl.js'

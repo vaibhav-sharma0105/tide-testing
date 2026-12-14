@@ -6,6 +6,8 @@ import { HelmetProvider } from 'react-helmet-async'
 import { splitFigure, formatFigure } from '../../utils/figures'
 import home from '../../data/home.json'
 import site from '../../data/site.json'
+import { homePartners } from '../../utils/homePartners'
+import { HOME_LOGOS_MAX } from '../../config/partners'
 
 
 // Made-up partner rows (not real Sheet data); logos come from a mocked manifest.
@@ -14,15 +16,15 @@ const snap = (resources) => ({ schemaVersion: 1, section: 'partners', success: t
 
 async function renderHome(resources = []) {
   vi.resetModules()
-  vi.doMock('../../data/sheets/partners.json', () => ({ default: snap(resources) }))
-  vi.doMock('../../data/partners-photos.json', () => ({
-    default: Object.fromEntries(resources.map(r => [r.id, { thumb: `assets/images/partners/${r.id}-logo.webp`, thumbWidth: 100, thumbHeight: 50 }])),
-  }))
+  // The strip's data is made at build time (scripts/homePartnersPlugin.js) by homePartners(); the
+  // test feeds it the made-up rows and a matching logo manifest.
+  const manifest = Object.fromEntries(resources.map(r => [r.id, { thumb: `assets/images/partners/${r.id}-logo.webp`, thumbWidth: 100, thumbHeight: 50 }]))
+  vi.doMock('virtual:home-partners', () => ({ default: homePartners(snap(resources), manifest, HOME_LOGOS_MAX) }))
   const { default: Home } = await import('../../pages/Home')
   return render(<HelmetProvider><MemoryRouter><Home /></MemoryRouter></HelmetProvider>)
 }
 
-afterEach(() => { vi.doUnmock('../../data/sheets/partners.json'); vi.doUnmock('../../data/partners-photos.json') })
+afterEach(() => { vi.doUnmock('virtual:home-partners') })
 
 describe('figures', () => {
   it('splits a figure written as text and keeps its grouping', () => {

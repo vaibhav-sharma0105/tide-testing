@@ -2,12 +2,13 @@ import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import withValue from '../ui/withValue'
-import { getPartnerLogo } from '../../utils/partnerPhotos'
-import { comparePartners } from '../../utils/partnerFilters'
+import { imgSrc } from '../../utils/imgSrc'
 import { tiltHandler, settleTilt } from '../../utils/tilt'
 import { fadeUp } from '../../utils/motionPresets'
 import { CONSTELLATION_MIN } from '../../config/partners'
-import snapshot from '../../data/sheets/partners.json'
+// Worked out at build time from the Partners snapshot (scripts/homePartnersPlugin.js): the total and
+// the first logos only, so the homepage doesn't download the whole Partners list.
+import homePartners from 'virtual:home-partners'
 
 // "In good company": the homepage's proof by association, placed just before the invitation to
 // get involved — the moment a visitor decides whether to trust TIDE. It shows the logos of the
@@ -18,14 +19,11 @@ import snapshot from '../../data/sheets/partners.json'
 // leads to the named list.
 // `text` = home YAML `partners`.
 
-const MAX_LOGOS = 10
 const tilt = tiltHandler(10, 8)
 
 export default function HomePartners({ text }) {
-  const rows = snapshot.resources ?? []
-  const logos = [...rows].filter(r => r?.name && getPartnerLogo(r.id)).sort(comparePartners).slice(0, MAX_LOGOS)
+  const { total, logos } = homePartners
   if (logos.length < CONSTELLATION_MIN) return null
-  const total = rows.filter(r => r?.name && r?.type).length
 
   return (
     <section className="section-padding relative overflow-hidden bg-white">
@@ -47,7 +45,6 @@ export default function HomePartners({ text }) {
         {/* The logos arrive as one group (one fade), not one by one. */}
         <motion.ul {...fadeUp(0.1)} aria-hidden="true" className="grid grid-cols-3 gap-3 sm:grid-cols-5 sm:gap-4">
           {logos.map((p, i) => {
-            const logo = getPartnerLogo(p.id)
             return (
               <li
                 key={p.id}
@@ -57,7 +54,7 @@ export default function HomePartners({ text }) {
               >
                 <div className="tilt-3d partner-3d relative aspect-square rounded-2xl bg-gradient-to-b from-tide-border/70 to-tide-border p-px">
                   <div className="partner-3d-face relative h-full w-full rounded-[15px]">
-                    <img src={logo.src} width={logo.width} height={logo.height} alt="" loading="lazy" decoding="async" data-no-placeholder className="partner-3d-float absolute inset-[16%] h-[68%] w-[68%] object-contain" />
+                    <img src={imgSrc(p.thumb)} width={p.width} height={p.height} alt="" loading="lazy" decoding="async" data-no-placeholder className="partner-3d-float absolute inset-[16%] h-[68%] w-[68%] object-contain" />
                     <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-[15px]"><span className="tilt-3d-glare absolute inset-0" /></span>
                   </div>
                 </div>

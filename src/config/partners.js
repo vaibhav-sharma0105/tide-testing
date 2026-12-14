@@ -22,3 +22,8 @@ export const SLIDE_RESUME_MS = 8000
 // banner graphic is left out when fewer than CONSTELLATION_MIN are available).
 export const CONSTELLATION_MAX = 9
 export const CONSTELLATION_MIN = 3
+
+// Homepage "In good company" strip: how many partner logos it shows at most (the first ones in the
+// Partners page order). Picked at build time (scripts/homePartnersPlugin.js), so the homepage never
+// downloads the whole Partners list.
+export const HOME_LOGOS_MAX = 10

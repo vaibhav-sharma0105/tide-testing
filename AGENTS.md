@@ -23,7 +23,7 @@ npm run dev          # auto-syncs content, then starts dev server at localhost:5
 npm run build        # auto-syncs content, then builds to dist/
 npm run content:validate   # YAML syntax, every local file path, the five Sheet snapshots, formUrl, email / lives-impacted consistency
 npm run lint         # ESLint (includes the jsx-no-literals CMS guard) — run in CI (deploy.yml)
-npm test             # Vitest unit/component tests (52 files, 636 tests) — run in CI (deploy.yml)
+npm test             # Vitest unit/component tests (55 files, 651 tests) — run in CI (deploy.yml)
 npm run test:e2e     # Playwright against the dev server (local only)
 npm run test:e2e:site  # Playwright against the built base-path dist/ (Chromium) — run in CI after the build
 ```
@@ -373,6 +373,7 @@ tide-new/
 │
 ├── scripts/
 │   ├── yaml-to-json.js          ← YAML → JSON sync (predev/prebuild hook)
+│   ├── homePartnersPlugin.js    ← Vite plugin (vite.config.js + vitest.config.js): module `virtual:home-partners` = the homepage strip's partner total + first logos (src/utils/homePartners.js), so the homepage never downloads the whole Partners list
 │   ├── siteDataPlugin.js        ← Vite plugin (registered in vite.config.js): site.yaml → JSON-LD/<title>/og:site_name + the favicon (`<!-- site-favicon -->` marker, `faviconTag()`, base added by hand) in index.html; llms.txt, robots.txt, sitemap.xml; build-time CSP script hash
 │   ├── prerender.mjs            ← after vite build: saves every siteRoutes.js address as HTML, forwarding pages, 404.html, llms-full.txt (fails on a bad page)
 │   ├── lib/prerender-check.js   ← its pure parts: outputFiles (decoded file names), checkPage, redirectHtml, relativePreloads
@@ -737,7 +738,7 @@ Each page has its own layout. Both pages (`src/pages/publications/`) render `Seo
 - `HomeMission({ mission, founded })` — text + pull quote (accent bar scales in) + "learn more" link; two photos with scroll-linked drift at different speeds; the founding chip (`founded` = `{ value: site.foundingYear, label: hero.floatFounded }`).
 - `HomePrograms({ programs })` — three numbered cards joined by a line that scales in (md+); each card a `Link` with `tiltHandler`/`settleTilt` (`src/utils/tilt.js`), `.tilt-3d` + `.tilt-3d-glare`, text layer at `translateZ(30px)`; icons from `iconKey` (`ICONS`), accent gradients by index (`ACCENTS`); "Explore" always visible.
 - `HomeJourney({ journey })` — `<ol>` timeline; track filled by `useScroll` progress (`useSpring`), horizontal md+, vertical on phones; `phases[].lives` shown as they are (the filling track is the motion); the last phase styled as a plan (hollow dashed marker, lighter figure).
-- `HomePartners({ text })` — reads `src/data/sheets/partners.json`: up to 10 real logos sorted by `comparePartners` as small tilt tiles (reusing `.partner-3d*`), the partner count (`text.count` / `countOne`, plain number), the logos fading in as one group, a link (`text.linkLabel` → `text.linkHref`); renders nothing below `CONSTELLATION_MIN` logos.
+- `HomePartners({ text })` — reads `virtual:home-partners` (made at build time by `scripts/homePartnersPlugin.js` with `homePartners()` from `src/utils/homePartners.js`, out of `sheets/partners.json` + `partners-photos.json`, so the homepage ships ~10 entries, not the whole Partners list — 12.1 kB gz off the first load, 2026-12-14): up to `HOME_LOGOS_MAX` (10) real logos sorted by `comparePartners` as small tilt tiles (reusing `.partner-3d*`), the partner count (`text.count` / `countOne`, plain number), the logos fading in as one group, a link (`text.linkLabel` → `text.linkHref`); renders nothing below `CONSTELLATION_MIN` logos.
 - `HomeCta({ cta })` — photo band; volunteer / donate as two large tilt cards (`Door`), donate in the accent colour.
 Shared tilt: `src/utils/tilt.js` — `tiltHandler(maxY, maxX)`, `settleTilt`, `tiltProps(maxY, maxX)` (both handlers; they move the hover area itself when it has `.tilt-3d`, else its `.tilt-3d` child); `TiltGlare` (`src/components/ui/`) is the glare layer; CSS `.tilt-3d`, `.tilt-lift` (rise on hover/focus via `--lift`), `.tilt-3d-glare`, and depth layers inside a tilting object: `.tilt-depth-photo` (shadow deepens on hover), `.tilt-depth-img` (the picture drifts against the pointer, reads `--mx`/`--my`), `.tilt-depth-float` (flat at rest, rises 40px on hover) — used by the Education for Harmony intro. Used by every hover-reactive tile on the site and by `Button` (`md`/`lg`); see CLAUDE.md "Tiles and buttons" for the list and the exceptions.
 Shared: `CountUpText({ text })` (`src/components/ui/`) counts the number inside a text figure once in view, keeping the words and the grouping (`src/utils/figures.js`: `splitFigure`, `formatFigure` — commas → Indian grouping, none → plain, so "2014" stays "2014"); final text for screen readers and under reduced motion. `withValue(template, token, value, strongClass)` now takes the number's colour classes (default white).
@@ -1436,7 +1437,7 @@ Exit animations on conditionally-rendered elements only fire when the child has 
 ### Unit / component tests (Vitest)
 
 ```bash
-npm test               # vitest run — 54 files, 647 tests (jsdom, src/test/**)
+npm test               # vitest run — 55 files, 651 tests (jsdom, src/test/**)
 npx vitest run --config vitest.config.js --coverage   # coverage (@vitest/coverage-v8, dev dependency); report in coverage/
 npm run test:watch     # watch mode
 npm run test:ui        # Vitest UI
