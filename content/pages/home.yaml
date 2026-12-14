@@ -4,6 +4,9 @@ meta:
 
 hero:
   backgroundImage: "/assets/images/home/hero-classroom-screen.webp"
+  # Phones: a tall crop from the middle of the same photo (they only ever see that strip; ~55 KB instead of 189 KB).
+  # If you change backgroundImage, replace this crop too or delete this line (then phones use the wide photo).
+  backgroundImagePhone: "/assets/images/home/hero-classroom-screen-phone.webp"
   floatPhotos:
     - src: "/assets/images/projects-bettered/gallery-07.jpg"
     - src: "/assets/images/home/hero-float-plant-watering.webp"

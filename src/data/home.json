@@ -5,6 +5,7 @@
   },
   "hero": {
     "backgroundImage": "assets/images/home/hero-classroom-screen.webp",
+    "backgroundImagePhone": "assets/images/home/hero-classroom-screen-phone.webp",
     "floatPhotos": [
       {
         "src": "assets/images/projects-bettered/gallery-07.jpg"

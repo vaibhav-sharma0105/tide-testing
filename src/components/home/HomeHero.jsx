@@ -5,6 +5,7 @@ import Button from '../ui/Button'
 import CountUpText from '../ui/CountUpText'
 import { useLoopWindow } from '../../hooks/useLoopWindow'
 import Photo from '../ui/Photo'
+import { imgSrc, photoSrcset } from '../../utils/imgSrc'
 
 // Homepage banner. Reading order is the story in five seconds: what (headline, with
 // "holistic education" underlined by a stroke that draws itself) → how (one line) → what to do
@@ -18,6 +19,16 @@ import Photo from '../ui/Photo'
 // `hero` = home YAML `hero`; `site` = site.yaml (single source of the lives figure and founding year).
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1]
+
+// The phone crop (hero.backgroundImagePhone, 640 × 1350, cut from the middle of the wide photo) is
+// used only where it shows exactly what the wide photo would: the photo's box is 124 % of the screen
+// height (parallax room) and covers it, so on a screen no wider than 10/17 of its height the box is
+// narrower than the crop's own shape and only the crop's middle is seen. There the crop fills
+// 1.24 × 640/1350 ≈ 59 % of the screen height, which is what `sizes` tells the browser.
+// Measured (Lighthouse mobile, 2026-12-14): the phone downloads ~55 KB instead of 189 KB.
+const PHONE_MEDIA = '(max-aspect-ratio: 10/17)'
+const PHONE_SIZES = '59vh'
+const relOf = (path) => path.replace(/^\//, '')
 
 export default function HomeHero({ hero, site }) {
   const heroRef = useRef(null)
@@ -76,6 +87,12 @@ export default function HomeHero({ hero, site }) {
     // bg-navy matches the overlay's darkest tone: before the photo arrives the banner is a deliberate dark stage.
     <section ref={heroRef} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} className="relative flex min-h-[100svh] items-center overflow-hidden bg-navy">
       <m.div style={{ y: photoY }} className="absolute inset-0 -bottom-[12%] -top-[12%] will-change-transform">
+        <picture>
+        {/* Tall phone screens show only a middle strip of the wide photo: there the browser takes the
+            phone crop (YAML hero.backgroundImagePhone) instead, the same pixels in a far smaller file. */}
+        {hero.backgroundImagePhone && (
+          <source media={PHONE_MEDIA} sizes={PHONE_SIZES} srcSet={photoSrcset(relOf(hero.backgroundImagePhone)) || imgSrc(hero.backgroundImagePhone)} />
+        )}
         <Photo as={m.img}
           ref={heroImgRef}
           src={hero.backgroundImage}
@@ -87,6 +104,7 @@ export default function HomeHero({ hero, site }) {
           transition={{ duration: reduce ? 0.3 : 0.9, ease: EASE_OUT_EXPO }}
           className="h-full w-full object-cover object-center"
         />
+        </picture>
       </m.div>
       <div className="absolute inset-0 photo-overlay-hero" />
       {/* A slow light from the top left, so the photo reads as lit, not just darkened. */}

@@ -5,7 +5,8 @@ donateLabel: "Donate"
 donateMobileLabel: "Donate to TIDE"
 
 # Brand lockup + accessibility labels (header)
-logo: "/assets/images/shared/tide-logo.png"
+# A 144 px copy of tide-logo.png (shown at most 40 px wide; 6 KB instead of 22 KB). site.yaml keeps the full logo.
+logo: "/assets/images/shared/tide-logo-144.webp"
 logoAlt: "TIDE Foundation"
 brandName: "TIDE"
 brandSuffix: "Foundation"

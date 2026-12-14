@@ -21,10 +21,13 @@ import '@fontsource-variable/caveat/wght.css'
 
 // Gujarati (Pramaan resource titles) and Devanagari (kept by owner decision) inside headings; the
 // sans faces at the body weights for Sheet text typed in those scripts (none on 2026-12-14, but the
-// files cost nothing until a page shows such letters).
-import '@fontsource/noto-serif-gujarati/600.css'
-import '@fontsource/noto-serif-devanagari/600.css'
-import '@fontsource/noto-sans-gujarati/400.css'
-import '@fontsource/noto-sans-gujarati/600.css'
-import '@fontsource/noto-sans-devanagari/400.css'
-import '@fontsource/noto-sans-devanagari/600.css'
+// files cost nothing until a page shows such letters). Only the Gujarati / Devanagari alphabet of each
+// (the subset CSS files): the Noto fonts also carry English letters, and if the Latin fonts above ever
+// failed to apply (seen 2026-12-14 on a dev server started before a font change) the browser would
+// set English text in Noto instead of falling back to a plain system font.
+import '@fontsource/noto-serif-gujarati/gujarati-600.css'
+import '@fontsource/noto-serif-devanagari/devanagari-600.css'
+import '@fontsource/noto-sans-gujarati/gujarati-400.css'
+import '@fontsource/noto-sans-gujarati/gujarati-600.css'
+import '@fontsource/noto-sans-devanagari/devanagari-400.css'
+import '@fontsource/noto-sans-devanagari/devanagari-600.css'
