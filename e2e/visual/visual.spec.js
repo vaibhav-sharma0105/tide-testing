@@ -46,14 +46,17 @@ test('card: Resource Centre', async ({ page }) => {
   const row = library.resources.find((r) => r.id === 'W1')
   test.skip(!row, 'W1 is no longer in the snapshot: pick another fixed id')
   await prepare(page, `/pramaan/resource-centre?search=${encodeURIComponent(row.name)}`)
-  const card = page.locator('main a[href$="/pramaan/resource-centre/W1"]').first()
+  // The card, not its link: since 2026-12-14 the link is the title (a stretched link, WCAG 2.5.3).
+  const card = page.locator('main .tilt-3d').filter({ has: page.locator('a[href$="/pramaan/resource-centre/W1"]') }).first()
   await card.scrollIntoViewIfNeeded()
   await still(page, 'main')
   await expect(card).toHaveScreenshot('card-resource.png', shot)
 })
 
 test('card: partner', async ({ page }) => {
-  const p = partners.resources.find((r) => r.website && r.name) // the first partner with a website, in Sheet order
+  // A fixed row (since 2026-12-14; "the first partner with a website" changed with every Sheet edit).
+  const p = partners.resources.find((r) => r.id === 'PA-1e48933ee5')
+  test.skip(!p, 'PA-1e48933ee5 is no longer in the snapshot: pick another fixed id')
   await prepare(page, `/about/our-partners?search=${encodeURIComponent(p.name)}`)
   const card = page.locator('main figure').first()
   await still(page, 'main')
