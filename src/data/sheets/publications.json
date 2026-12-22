@@ -2,9 +2,23 @@
   "schemaVersion": 1,
   "section": "publications",
   "success": true,
-  "lastUpdated": "2026-12-03T11:13:34.915Z",
-  "contentHash": "sha256:9996d8138602ace49cf2d3d1befa413378b8f7141384c03b1089f7077b993960",
+  "lastUpdated": "2026-12-22T15:03:11.018Z",
+  "contentHash": "sha256:1c922834a59b9a87b8c548d0a0a8ce952b3b8ea2efa0b53303b82a31e4cef442",
   "resources": [
+    {
+      "id": "P-588f5055b6",
+      "org": "THRIvE",
+      "date": "2026-12-09",
+      "title": "Presence, Participation and Perseverance: ​Teachers with disabilities in Indian mainstream schools",
+      "type": "Talk / Conference slides",
+      "fields": [
+        "People with disability"
+      ],
+      "description": "The presentation explores the experiences of teachers with disabilities in Indian mainstream schools, drawing on interviews, photovoice and audio notes from a study involving 32 teachers with disabilities across nine states and Delhi. Organised around three themes – presence, participation and perseverance – it examines the support systems and barriers teachers encounter in entering and navigating the teaching profession. It highlights challenges relating to recruitment, inaccessible infrastructure, teaching resources, professional recognition, and the intersection of gender and disability. Through teachers’ lived experiences, the presentation questions the limitations of existing inclusion policies and calls for more enabling, accessible and equitable school environments where teachers with disabilities are recognised as professionals and active contributors to education.",
+      "citation": "Singal, N., Patel, J., Wijesinghe, T., Khanna, M., & Diksha, M. (2026, December 8–9). Presence, participation and perseverance: Teachers with disabilities in Indian mainstream schools [Workshop presentation]. Pedagogy of Presence Workshop, Melbourne Global Centre, New Delhi, India.",
+      "link": "https://drive.google.com/file/d/1Fsyln6sEEsCwCSq6n8YoQq5txFIuYnd5/view?usp=share_link",
+      "photoUrl": "https://drive.google.com/open?id=1xrkzH26Xa3y7PKnDb_wG_QEjE1LoWIJl"
+    },
     {
       "id": "P-f0fd6bc70f",
       "org": "THRIvE",
@@ -990,10 +1004,10 @@
     }
   ],
   "meta": {
-    "total": 72,
+    "total": 73,
     "counts": {
       "TIDE": 16,
-      "THRIvE": 56
+      "THRIvE": 57
     }
   }
 }
