@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "pramaan-library",
   "success": true,
-  "lastUpdated": "2026-12-22T09:09:56.449Z",
-  "contentHash": "sha256:efafd04c2bdec3aead3b91895fbfea99998027525e6ace8174d7066c1c9051bd",
+  "lastUpdated": "2026-12-22T09:19:21.821Z",
+  "contentHash": "sha256:7bcc9a12a402c322e92591ccd9048d71606d46b729b3ab68a6879654feb64b88",
   "resources": [
     {
       "id": "F1",
@@ -4153,6 +4153,50 @@
       }
     },
     {
+      "id": "R-089d8c9120",
+      "name": "Textures in Nature",
+      "subject": "Nature Education",
+      "type": "Games",
+      "concept": "Nature Education and Observation",
+      "language": "English",
+      "ownership": "Nature Classrooms",
+      "description": "A printable activity sheet that helps learners pay attention to different textures in the natural world- from rough, to smooth, to soft, to bumpy. Document the textures you experience in the nature around you using the activity sheet. Sketch and make notes of what you find, take pictures, or create a display with fallen leaves, seeds, or flowers.",
+      "photoUrl": "https://drive.google.com/open?id=1zp_yRDi1zOem-gjNN7mqqxoK9Te3lvJr",
+      "videoUrl": null,
+      "additionalInfo": null,
+      "purchaseUrl": null,
+      "grades": [
+        "FOUNDATIONAL",
+        "GRADE 1",
+        "GRADE 2",
+        "GRADE 3",
+        "GRADE 4",
+        "GRADE 5",
+        "GRADE 6",
+        "GRADE 7",
+        "GRADE 8",
+        "GRADE 9",
+        "GRADE 10",
+        "GRADE 11",
+        "GRADE 12"
+      ],
+      "chapters": {
+        "FOUNDATIONAL": [],
+        "GRADE 1": [],
+        "GRADE 2": [],
+        "GRADE 3": [],
+        "GRADE 4": [],
+        "GRADE 5": [],
+        "GRADE 6": [],
+        "GRADE 7": [],
+        "GRADE 8": [],
+        "GRADE 9": [],
+        "GRADE 10": [],
+        "GRADE 11": [],
+        "GRADE 12": []
+      }
+    },
+    {
       "id": "R-390f4ce455",
       "name": "Test Material 1",
       "subject": "Project based - Transdisciplinary",
@@ -6596,6 +6640,6 @@
     }
   ],
   "meta": {
-    "total": 253
+    "total": 254
   }
 }
