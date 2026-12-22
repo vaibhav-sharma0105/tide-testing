@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "pramaan-library",
   "success": true,
-  "lastUpdated": "2026-12-22T11:50:43.328Z",
-  "contentHash": "sha256:404729b855c589685a904fcb265e3f9991b03d5b94d409bc89048c8d24b49424",
+  "lastUpdated": "2026-12-22T12:01:01.854Z",
+  "contentHash": "sha256:616a95adb0e06eb455251d7572b43292926654daa85b22a9e5f4101c41dc0e25",
   "resources": [
     {
       "id": "F1",
@@ -4347,6 +4347,40 @@
       }
     },
     {
+      "id": "R-834271cbdc",
+      "name": "Learning through Art",
+      "subject": "Project based - Transdisciplinary",
+      "type": "Lesson plans",
+      "concept": "Skill development, Aesthetic Sense development, Sensorial engagement, Creativity",
+      "language": "Language agnostic",
+      "ownership": "Eklavya Foundation",
+      "description": "A book for educators that can help integrate art activites in the daily learnings of children",
+      "photoUrl": "https://drive.google.com/open?id=1b6uK4MxPgbZl0NC0GSY_S4jdEJoanxGb",
+      "videoUrl": null,
+      "additionalInfo": null,
+      "purchaseUrl": null,
+      "grades": [
+        "GRADE 1",
+        "GRADE 2",
+        "GRADE 3",
+        "GRADE 4",
+        "GRADE 5",
+        "GRADE 6",
+        "GRADE 7",
+        "GRADE 8"
+      ],
+      "chapters": {
+        "GRADE 1": [],
+        "GRADE 2": [],
+        "GRADE 3": [],
+        "GRADE 4": [],
+        "GRADE 5": [],
+        "GRADE 6": [],
+        "GRADE 7": [],
+        "GRADE 8": []
+      }
+    },
+    {
       "id": "R-bf3c216570",
       "name": "Seasonal Bingo",
       "subject": "Nature Education",
@@ -6694,6 +6728,6 @@
     }
   ],
   "meta": {
-    "total": 256
+    "total": 257
   }
 }
