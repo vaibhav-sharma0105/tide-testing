@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "pramaan-library",
   "success": true,
-  "lastUpdated": "2026-12-22T09:01:12.860Z",
-  "contentHash": "sha256:9d6fbe4e2168b5615bf8d18d2e0d20c194a61f7e356b70b3f3737d373935dbe4",
+  "lastUpdated": "2026-12-22T09:03:30.929Z",
+  "contentHash": "sha256:603ec62d2980ea89a35e560c204666b1376a34395db8bb80592159fdfb9dce38",
   "resources": [
     {
       "id": "F1",
@@ -3956,6 +3956,50 @@
       "chapters": {}
     },
     {
+      "id": "R-3afb1c37a4",
+      "name": "Walls and Pavement",
+      "subject": "Nature Education",
+      "type": "Games",
+      "concept": "Nature Education and Observation",
+      "language": "English",
+      "ownership": "Nature Classrooms",
+      "description": "There is an abundance of nature that lies hidden and not-so-hidden on our bricked and cemented walls and pavements! These charismatic and quirky species are a great source of joy and curiosity once you begin to explore these surfaces. Take this activity sheet with you to explore the walls and pavements around or within your homes, schools, or streets and observe, marvel, and document what creatures you come across!",
+      "photoUrl": "https://drive.google.com/open?id=1ovUiVhdJ-6Zwyj1T4cc30oa6TCWHeWDp",
+      "videoUrl": null,
+      "additionalInfo": null,
+      "purchaseUrl": null,
+      "grades": [
+        "FOUNDATIONAL",
+        "GRADE 1",
+        "GRADE 2",
+        "GRADE 3",
+        "GRADE 4",
+        "GRADE 5",
+        "GRADE 6",
+        "GRADE 7",
+        "GRADE 8",
+        "GRADE 9",
+        "GRADE 10",
+        "GRADE 11",
+        "GRADE 12"
+      ],
+      "chapters": {
+        "FOUNDATIONAL": [],
+        "GRADE 1": [],
+        "GRADE 2": [],
+        "GRADE 3": [],
+        "GRADE 4": [],
+        "GRADE 5": [],
+        "GRADE 6": [],
+        "GRADE 7": [],
+        "GRADE 8": [],
+        "GRADE 9": [],
+        "GRADE 10": [],
+        "GRADE 11": [],
+        "GRADE 12": []
+      }
+    },
+    {
       "id": "R-14d67b0eee",
       "name": "Test Material 3",
       "subject": null,
@@ -6508,6 +6552,6 @@
     }
   ],
   "meta": {
-    "total": 251
+    "total": 252
   }
 }
