@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "pramaan-library",
   "success": true,
-  "lastUpdated": "2026-12-22T11:31:49.984Z",
-  "contentHash": "sha256:eb341b541a7bac14ee2fd19deea6cae2348d8b2245e3e8adfd90d6cce24d8edf",
+  "lastUpdated": "2026-12-22T11:50:43.328Z",
+  "contentHash": "sha256:404729b855c589685a904fcb265e3f9991b03d5b94d409bc89048c8d24b49424",
   "resources": [
     {
       "id": "F1",
@@ -4080,6 +4080,40 @@
       }
     },
     {
+      "id": "R-50b01b2109",
+      "name": "Nature and Us",
+      "subject": "Nature Education",
+      "type": "Worksheet",
+      "concept": "Nature education, Sustainability, Ecological awareness",
+      "language": "Language agnostic",
+      "ownership": "Azim Premji University",
+      "description": "An activity based learning bank of Worksheets with Nature based tasks for students",
+      "photoUrl": "https://drive.google.com/open?id=1KBtpEjHpq9zmDSL9efTco_4grPWGftKh",
+      "videoUrl": null,
+      "additionalInfo": null,
+      "purchaseUrl": null,
+      "grades": [
+        "GRADE 5",
+        "GRADE 6",
+        "GRADE 7",
+        "GRADE 8",
+        "GRADE 9",
+        "GRADE 10",
+        "GRADE 11",
+        "GRADE 12"
+      ],
+      "chapters": {
+        "GRADE 5": [],
+        "GRADE 6": [],
+        "GRADE 7": [],
+        "GRADE 8": [],
+        "GRADE 9": [],
+        "GRADE 10": [],
+        "GRADE 11": [],
+        "GRADE 12": []
+      }
+    },
+    {
       "id": "R-62c030c18c",
       "name": "TEST Material 2",
       "subject": "Nature Education",
@@ -6660,6 +6694,6 @@
     }
   ],
   "meta": {
-    "total": 255
+    "total": 256
   }
 }
