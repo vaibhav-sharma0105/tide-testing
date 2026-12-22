@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "pramaan-library",
   "success": true,
-  "lastUpdated": "2026-12-22T08:55:43.366Z",
-  "contentHash": "sha256:523fb9fcacfd5bcfd330d289faa0465182457dd6547446c1371be3c7b746f129",
+  "lastUpdated": "2026-12-22T08:58:55.828Z",
+  "contentHash": "sha256:cf249376a0909ff41a8cf5efcd7a741a088ab0c8faa78cadadc538a1c6fe2ff3",
   "resources": [
     {
       "id": "F1",
@@ -3994,6 +3994,50 @@
       }
     },
     {
+      "id": "R-67ea82d756",
+      "name": "Hidden Housemates",
+      "subject": "Nature Education",
+      "type": "Games",
+      "concept": "Nature Education and Observation",
+      "language": "Hindi",
+      "ownership": "Nature Classrooms",
+      "description": "Nature isn't confined to forests, neighborhood parks, and home gardens—they are all around us, even within our own four walls! Explore the fascinating miniature ecosystems that share your immediate surroundings",
+      "photoUrl": "https://drive.google.com/open?id=1mVos_ft06ZFz5fTcMk-LrHEB1aFW_0iB",
+      "videoUrl": null,
+      "additionalInfo": null,
+      "purchaseUrl": null,
+      "grades": [
+        "FOUNDATIONAL",
+        "GRADE 1",
+        "GRADE 2",
+        "GRADE 3",
+        "GRADE 4",
+        "GRADE 5",
+        "GRADE 6",
+        "GRADE 7",
+        "GRADE 8",
+        "GRADE 9",
+        "GRADE 10",
+        "GRADE 11",
+        "GRADE 12"
+      ],
+      "chapters": {
+        "FOUNDATIONAL": [],
+        "GRADE 1": [],
+        "GRADE 2": [],
+        "GRADE 3": [],
+        "GRADE 4": [],
+        "GRADE 5": [],
+        "GRADE 6": [],
+        "GRADE 7": [],
+        "GRADE 8": [],
+        "GRADE 9": [],
+        "GRADE 10": [],
+        "GRADE 11": [],
+        "GRADE 12": []
+      }
+    },
+    {
       "id": "R-87ebad5c79",
       "name": "Test Material 4",
       "subject": "Foundational Learning",
@@ -6420,6 +6464,6 @@
     }
   ],
   "meta": {
-    "total": 249
+    "total": 250
   }
 }
