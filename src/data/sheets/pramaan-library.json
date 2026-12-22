@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "pramaan-library",
   "success": true,
-  "lastUpdated": "2026-12-22T08:58:55.828Z",
-  "contentHash": "sha256:cf249376a0909ff41a8cf5efcd7a741a088ab0c8faa78cadadc538a1c6fe2ff3",
+  "lastUpdated": "2026-12-22T09:01:12.860Z",
+  "contentHash": "sha256:9d6fbe4e2168b5615bf8d18d2e0d20c194a61f7e356b70b3f3737d373935dbe4",
   "resources": [
     {
       "id": "F1",
@@ -3972,6 +3972,50 @@
       "chapters": {}
     },
     {
+      "id": "R-17e0e32c33",
+      "name": "Nature Bingo",
+      "subject": "Nature Education",
+      "type": "Games",
+      "concept": "Nature Education and Observation",
+      "language": "English",
+      "ownership": "Nature Classrooms",
+      "description": "Step into the amazing world of local nature with our fun \"Nature Bingo\" activity! From insects on the wall, to flowers, fruits, and flying birds around you, use all your senses to explore the nature around you and say BINGO!",
+      "photoUrl": "https://drive.google.com/open?id=1kmMjCCep_L6ZJrrcepOBBMjTQEwDzJQl",
+      "videoUrl": null,
+      "additionalInfo": null,
+      "purchaseUrl": null,
+      "grades": [
+        "FOUNDATIONAL",
+        "GRADE 1",
+        "GRADE 2",
+        "GRADE 3",
+        "GRADE 4",
+        "GRADE 5",
+        "GRADE 6",
+        "GRADE 7",
+        "GRADE 8",
+        "GRADE 9",
+        "GRADE 10",
+        "GRADE 11",
+        "GRADE 12"
+      ],
+      "chapters": {
+        "FOUNDATIONAL": [],
+        "GRADE 1": [],
+        "GRADE 2": [],
+        "GRADE 3": [],
+        "GRADE 4": [],
+        "GRADE 5": [],
+        "GRADE 6": [],
+        "GRADE 7": [],
+        "GRADE 8": [],
+        "GRADE 9": [],
+        "GRADE 10": [],
+        "GRADE 11": [],
+        "GRADE 12": []
+      }
+    },
+    {
       "id": "R-62c030c18c",
       "name": "TEST Material 2",
       "subject": "Nature Education",
@@ -6464,6 +6508,6 @@
     }
   ],
   "meta": {
-    "total": 250
+    "total": 251
   }
 }
