@@ -2,9 +2,23 @@
   "schemaVersion": 1,
   "section": "publications",
   "success": true,
-  "lastUpdated": "2026-12-22T15:59:07.367Z",
-  "contentHash": "sha256:96813ac319e0359d3f7619b9596c8e7268d77afbe37304a1135c856e96d29ea2",
+  "lastUpdated": "2026-12-23T07:05:34.770Z",
+  "contentHash": "sha256:dff4ae3bc6196f8e3338ac81f56c2fb41028dd69450f9164f2c83dcf85cf5ad7",
   "resources": [
+    {
+      "id": "P-8e599a5ec6",
+      "org": "THRIvE",
+      "date": "2026-12-10",
+      "title": "Education for harmony: A holistic framework for cultivating gratitude, compassion, and character",
+      "type": "Talk / Conference slides",
+      "fields": [
+        "Holistic Education"
+      ],
+      "description": "The presentation introduced the Learning to Live Together Harmoniously framework, exploring how education can nurture gratitude, compassion, empathy and a sense of responsibility through deeper engagement with the self, others and the wider world. It highlighted the role of transformative pedagogies in fostering harmony. It advocated moving beyond short-term value-based interventions towards sustained, lived experiences of care, interconnectedness and shared responsibility.",
+      "citation": "Patel, J. (2026, December 10–12). Education for harmony: A holistic framework for cultivating gratitude, compassion, and character [Conference presentation]. Developing Grateful Communities Conference (GratCon 2026), Christ University, Bengaluru, India.",
+      "link": "https://drive.google.com/file/d/1vt5xnd9X6o7o9HVXOMDtL34MU5iP4ouR/view?usp=share_link",
+      "photoUrl": "https://drive.google.com/open?id=1uZIAkIoq8_ZsdeAA7GeIlOnZ5zp12fQE"
+    },
     {
       "id": "P-9a3ac328d9",
       "org": "THRIvE",
@@ -1018,10 +1032,10 @@
     }
   ],
   "meta": {
-    "total": 74,
+    "total": 75,
     "counts": {
       "TIDE": 16,
-      "THRIvE": 58
+      "THRIvE": 59
     }
   }
 }
