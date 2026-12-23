@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "publications",
   "success": true,
-  "lastUpdated": "2026-12-23T08:43:52.908Z",
-  "contentHash": "sha256:b31a60707a90bea204d767afbecad435a17e2e3d7b073436e9777f70d8cb99bd",
+  "lastUpdated": "2026-12-23T09:19:35.533Z",
+  "contentHash": "sha256:0f57d1449633f96f4ff1bccf81c3db929a3ea9a696f8a491218fa0b1fe19295f",
   "resources": [
     {
       "id": "P-1ec7183ab9",
@@ -46,6 +46,20 @@
       "citation": "Patel, J., & Khanna, M., Pathak, M., & Bhatt, S. (2026, December 10–12). Awe: Everyday wonder as a building block for developing grateful communities [Workshop]. Developing Grateful Communities Conference, Christ University, Bengaluru, India.",
       "link": "https://drive.google.com/file/d/10U3ayye1SORbVqhNYLmSQAmjlaOVeTge/view?usp=share_link",
       "photoUrl": "https://drive.google.com/open?id=1nXdT50wSzIoUyU-3dN6f_5yqSQNLjzG_"
+    },
+    {
+      "id": "P-b9c845b82b",
+      "org": "THRIvE",
+      "date": "2026-12-10",
+      "title": "Cultivating grateful ways of living and being: Insights from a social action fellowship",
+      "type": "Talk / Conference slides",
+      "fields": [
+        "Holistic Education"
+      ],
+      "description": "Cultivating Grateful Ways of Living and Being: Insights from a Social Changemakers Fellowship explored how TIDE Foundation’s Social Changemakers Fellowship (SCF) nurtures gratitude as a way of living and being, rather than merely as a momentary expression. Drawing on the experiences of two fellows, the presentation highlighted how recognising others’ contributions, engaging deeply with people and nature, and translating appreciation into care and reciprocity foster grateful dispositions. It also examined how the fellowship’s design and pedagogical approaches, particularly experiential learning, sustained community engagement, collaboration and reflective practice, contribute to these processes of transformation.",
+      "citation": "Khanna, M., Patel, J., Sanghvi, T., & Patel, H. (2026, December 10–12). Cultivating grateful ways of living and being: Insights from a social action fellowship [Conference presentation]. Developing Grateful Communities Conference (GratCon 2026), Christ University, Bengaluru, India.",
+      "link": "https://drive.google.com/file/d/1tfPJwhLBh06v6BDiuBDfVA3hNqRaA7lv/view?usp=share_link",
+      "photoUrl": "https://drive.google.com/open?id=1xiMRuYMX9NIeF6CmthFbP9KbY3EnMj9G"
     },
     {
       "id": "P-588f5055b6",
@@ -1046,10 +1060,10 @@
     }
   ],
   "meta": {
-    "total": 76,
+    "total": 77,
     "counts": {
       "TIDE": 16,
-      "THRIvE": 60
+      "THRIvE": 61
     }
   }
 }
