@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "pramaan-library",
   "success": true,
-  "lastUpdated": "2026-12-22T12:01:01.854Z",
-  "contentHash": "sha256:616a95adb0e06eb455251d7572b43292926654daa85b22a9e5f4101c41dc0e25",
+  "lastUpdated": "2026-12-23T11:22:31.635Z",
+  "contentHash": "sha256:ab6af38f19d00eb25fd596b2dc15c71cc42657ce02f7cb864471fed5f757cc43",
   "resources": [
     {
       "id": "F1",
@@ -4347,6 +4347,50 @@
       }
     },
     {
+      "id": "R-72859f60e3",
+      "name": "Patterns in Nature",
+      "subject": "Nature Education",
+      "type": "Games",
+      "concept": "Nature Education and Observation",
+      "language": "English",
+      "ownership": "Nature Classrooms",
+      "description": "A printable activity sheet that helps learners pay attention to different patterns in the natural world, from dots and spots on insects to patterns on leaves. Document your shape & pattern walk using the activity sheet, sketch, and make notes of what you find, take pictures, or create a display with fallen leaves, seeds, or flowers.",
+      "photoUrl": "https://drive.google.com/open?id=1wYETV6bTLd3HQPPlWW-CMfNeenpronii",
+      "videoUrl": null,
+      "additionalInfo": null,
+      "purchaseUrl": null,
+      "grades": [
+        "FOUNDATIONAL",
+        "GRADE 1",
+        "GRADE 2",
+        "GRADE 3",
+        "GRADE 4",
+        "GRADE 5",
+        "GRADE 6",
+        "GRADE 7",
+        "GRADE 8",
+        "GRADE 9",
+        "GRADE 10",
+        "GRADE 11",
+        "GRADE 12"
+      ],
+      "chapters": {
+        "FOUNDATIONAL": [],
+        "GRADE 1": [],
+        "GRADE 2": [],
+        "GRADE 3": [],
+        "GRADE 4": [],
+        "GRADE 5": [],
+        "GRADE 6": [],
+        "GRADE 7": [],
+        "GRADE 8": [],
+        "GRADE 9": [],
+        "GRADE 10": [],
+        "GRADE 11": [],
+        "GRADE 12": []
+      }
+    },
+    {
       "id": "R-834271cbdc",
       "name": "Learning through Art",
       "subject": "Project based - Transdisciplinary",
@@ -6728,6 +6772,6 @@
     }
   ],
   "meta": {
-    "total": 257
+    "total": 258
   }
 }
