@@ -2,9 +2,23 @@
   "schemaVersion": 1,
   "section": "publications",
   "success": true,
-  "lastUpdated": "2026-12-23T09:19:35.533Z",
-  "contentHash": "sha256:0f57d1449633f96f4ff1bccf81c3db929a3ea9a696f8a491218fa0b1fe19295f",
+  "lastUpdated": "2026-12-23T09:33:23.937Z",
+  "contentHash": "sha256:ef9b8e7430eaf62daa18a02eabf6e2f251a2088eee770557acd0ff472833e505",
   "resources": [
+    {
+      "id": "P-01b3aac545",
+      "org": "THRIvE",
+      "date": "2026-12-11",
+      "title": "Gratitude in education for self- and social-transformation",
+      "type": "Talk / Conference slides",
+      "fields": [
+        "Holistic Education"
+      ],
+      "description": "The poster, Gratitude in Education for Self- and Social-Transformation, explored how gratitude emerges through transformative educational experiences that deepen learners’ relationships with themselves, others, society and the natural world. Drawing on TIDE Foundation’s sustained educational programmes, it examined how child-centric, contextual, inquiry-based, embodied, dialogic and praxis-based pedagogies nurture gratitude alongside empathy, compassion, critical thinking and civic responsibility. It highlighted the importance of moving beyond isolated gratitude interventions towards educational practices that foster interconnectedness, care and collective flourishing.",
+      "citation": "Patel, J., Khanna, M., & Bhatt, S. (2026). Gratitude in education for self- and social-transformation [Poster presentation]. Developing Grateful Communities Conference (GratCon 2026), Christ University, Bengaluru, India.",
+      "link": "https://drive.google.com/file/d/1jiczLou6_3dWw3eoy_V1tuUM7cUjldyK/view?usp=share_link",
+      "photoUrl": "https://drive.google.com/open?id=19LOwhQAOLKbwskm3joNHF-p5SQq1Jv9S"
+    },
     {
       "id": "P-1ec7183ab9",
       "org": "THRIvE",
@@ -1060,10 +1074,10 @@
     }
   ],
   "meta": {
-    "total": 77,
+    "total": 78,
     "counts": {
       "TIDE": 16,
-      "THRIvE": 61
+      "THRIvE": 62
     }
   }
 }
