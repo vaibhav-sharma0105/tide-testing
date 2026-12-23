@@ -2,9 +2,23 @@
   "schemaVersion": 1,
   "section": "publications",
   "success": true,
-  "lastUpdated": "2026-12-23T07:05:34.770Z",
-  "contentHash": "sha256:dff4ae3bc6196f8e3338ac81f56c2fb41028dd69450f9164f2c83dcf85cf5ad7",
+  "lastUpdated": "2026-12-23T08:43:52.908Z",
+  "contentHash": "sha256:b31a60707a90bea204d767afbecad435a17e2e3d7b073436e9777f70d8cb99bd",
   "resources": [
+    {
+      "id": "P-1ec7183ab9",
+      "org": "THRIvE",
+      "date": "2026-12-10",
+      "title": "Cultivating gratitude through everyday classroom practices: Perspectives of children and teachers",
+      "type": "Talk / Conference slides",
+      "fields": [
+        "Social emotional learning"
+      ],
+      "description": "The presentation examined how gratitude can be cultivated through everyday classroom practices rather than one-off, structured interventions, drawing on the experiences of children and teachers in six government schools in Delhi implementing the Happiness Curriculum. Based on focus group discussions, in-depth interviews and photovoice activities, it explored practices such as birthday celebrations, moral-based storytelling, open-ended classroom dialogue and collaborative activities. The findings highlighted how these everyday practices foster appreciation of others, empathy, cooperation and stronger peer and teacher–student relationships, alongside a growing sense of responsibility towards the environment. The presentation emphasised the importance of embedding gratitude within everyday pedagogical routines and school cultures, viewing it as a relational practice shaped through lived experiences.",
+      "citation": "Nanda, M., Khanna, M., Patel, J., & Nath, S., & Ravindranath, S. (2026, December 10–12). Cultivating gratitude through everyday classroom practices: Perspectives of children and teachers [Conference presentation]. Developing Grateful Communities Conference (GratCon 2026), Christ University, Bengaluru, India.",
+      "link": "https://drive.google.com/file/d/1NRGMaEEzTqdg2uexGqjOFB3D-DvVPrhS/view?usp=share_link",
+      "photoUrl": "https://drive.google.com/open?id=1Re-Tl5hNGFFTYdDa8BPrPO3bF5JpaAO0"
+    },
     {
       "id": "P-8e599a5ec6",
       "org": "THRIvE",
@@ -1032,10 +1046,10 @@
     }
   ],
   "meta": {
-    "total": 75,
+    "total": 76,
     "counts": {
       "TIDE": 16,
-      "THRIvE": 59
+      "THRIvE": 60
     }
   }
 }
