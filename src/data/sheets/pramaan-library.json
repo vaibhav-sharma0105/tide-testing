@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "pramaan-library",
   "success": true,
-  "lastUpdated": "2026-12-24T08:50:22.174Z",
-  "contentHash": "sha256:3269ed2f58bcec766c14593811f6188a23864b58b806e424b70a1881552bc801",
+  "lastUpdated": "2026-12-24T08:54:53.637Z",
+  "contentHash": "sha256:c15a3396b1cd7b0ad553917869ac12b882979245aeb39edcdbb4d0590ee47611",
   "resources": [
     {
       "id": "F1",
@@ -4633,6 +4633,38 @@
       }
     },
     {
+      "id": "R-cdd0f6fd3d",
+      "name": "Water Module",
+      "subject": "Social Science",
+      "type": "Lesson plans",
+      "concept": "Water sources, waste and conservation, Ecological awareness",
+      "language": "English",
+      "ownership": "WIPRO Foundation",
+      "description": "\"Wipro Module on Sustainability and Water, the objective is to provide exposure to multiple perspectives, develop an interconnected understanding of different disciplines in education and life. This will help educational institutions, their educators and students to make more informed choices about their lives and society.\"",
+      "photoUrl": "https://drive.google.com/open?id=1NqN0jQ-aKYPYmcW5UQMy5GrouGj0e7Mv",
+      "videoUrl": null,
+      "additionalInfo": null,
+      "purchaseUrl": null,
+      "grades": [
+        "GRADE 6",
+        "GRADE 7",
+        "GRADE 8",
+        "GRADE 9",
+        "GRADE 10",
+        "GRADE 11",
+        "GRADE 12"
+      ],
+      "chapters": {
+        "GRADE 6": [],
+        "GRADE 7": [],
+        "GRADE 8": [],
+        "GRADE 9": [],
+        "GRADE 10": [],
+        "GRADE 11": [],
+        "GRADE 12": []
+      }
+    },
+    {
       "id": "R-f079e0834a",
       "name": "Bird Migration",
       "subject": "Nature Education",
@@ -6936,6 +6968,6 @@
     }
   ],
   "meta": {
-    "total": 262
+    "total": 263
   }
 }
