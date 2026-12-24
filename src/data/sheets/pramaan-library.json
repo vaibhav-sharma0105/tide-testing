@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "pramaan-library",
   "success": true,
-  "lastUpdated": "2026-12-24T08:30:47.423Z",
-  "contentHash": "sha256:0a45f855858bfda759bd31c3c9100eae47f52a34310d8647808dbf8f451ee7d7",
+  "lastUpdated": "2026-12-24T08:38:59.434Z",
+  "contentHash": "sha256:488bad97a50a92126c331a1d914c165e92f3dd7574a898b1b3b57a5627b16023",
   "resources": [
     {
       "id": "F1",
@@ -4136,6 +4136,50 @@
       }
     },
     {
+      "id": "R-64c46dc2c1",
+      "name": "Joy of Learning",
+      "subject": "Nature Education",
+      "type": "Lesson plans",
+      "concept": "Ecological awareness",
+      "language": "Language agnostic",
+      "ownership": "Centre for Environment Activities",
+      "description": "A handbook of environmental Education Activities for Junior School Children developed by Centre for Environmental Education and Vikram A. Sarabhai Community Science Centre",
+      "photoUrl": "https://drive.google.com/open?id=1n1-INu0CR2FlnNFLKOumP7Tv5hsYrO5N",
+      "videoUrl": null,
+      "additionalInfo": null,
+      "purchaseUrl": null,
+      "grades": [
+        "FOUNDATIONAL",
+        "GRADE 1",
+        "GRADE 2",
+        "GRADE 3",
+        "GRADE 4",
+        "GRADE 5",
+        "GRADE 6",
+        "GRADE 7",
+        "GRADE 8",
+        "GRADE 9",
+        "GRADE 10",
+        "GRADE 11",
+        "GRADE 12"
+      ],
+      "chapters": {
+        "FOUNDATIONAL": [],
+        "GRADE 1": [],
+        "GRADE 2": [],
+        "GRADE 3": [],
+        "GRADE 4": [],
+        "GRADE 5": [],
+        "GRADE 6": [],
+        "GRADE 7": [],
+        "GRADE 8": [],
+        "GRADE 9": [],
+        "GRADE 10": [],
+        "GRADE 11": [],
+        "GRADE 12": []
+      }
+    },
+    {
       "id": "R-67ea82d756",
       "name": "Hidden Housemates",
       "subject": "Nature Education",
@@ -6816,6 +6860,6 @@
     }
   ],
   "meta": {
-    "total": 259
+    "total": 260
   }
 }
