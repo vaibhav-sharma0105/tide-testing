@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "pramaan-library",
   "success": true,
-  "lastUpdated": "2026-12-24T08:42:32.311Z",
-  "contentHash": "sha256:37c35911811bec515fa2024d2daa49a4c6ed40922ca6ebe930f2aaa9a990afa7",
+  "lastUpdated": "2026-12-24T08:50:22.174Z",
+  "contentHash": "sha256:3269ed2f58bcec766c14593811f6188a23864b58b806e424b70a1881552bc801",
   "resources": [
     {
       "id": "F1",
@@ -4383,6 +4383,38 @@
       }
     },
     {
+      "id": "R-6590d598d1",
+      "name": "Sustainability and Waste Module",
+      "subject": "Social Science",
+      "type": "Lesson plans",
+      "concept": "Sustainability, Ecological awareness, Waste disposal",
+      "language": "English",
+      "ownership": "WIPRO Foundation",
+      "description": "\"Wipro's Module on Sustainability and waste that helps students gain an interdisciplinary understanding of the topic at hand and provides multiple perspectives to help make sustainability education more meaningful.\"",
+      "photoUrl": "https://drive.google.com/open?id=1OlatGqVaoL947I5ouymU43_ebSwEqhhj",
+      "videoUrl": null,
+      "additionalInfo": null,
+      "purchaseUrl": null,
+      "grades": [
+        "GRADE 6",
+        "GRADE 7",
+        "GRADE 8",
+        "GRADE 9",
+        "GRADE 10",
+        "GRADE 11",
+        "GRADE 12"
+      ],
+      "chapters": {
+        "GRADE 6": [],
+        "GRADE 7": [],
+        "GRADE 8": [],
+        "GRADE 9": [],
+        "GRADE 10": [],
+        "GRADE 11": [],
+        "GRADE 12": []
+      }
+    },
+    {
       "id": "R-72727cc2ff",
       "name": "fensljad",
       "subject": "Language - Gujarati",
@@ -6904,6 +6936,6 @@
     }
   ],
   "meta": {
-    "total": 261
+    "total": 262
   }
 }
