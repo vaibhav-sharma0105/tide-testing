@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "pramaan-library",
   "success": true,
-  "lastUpdated": "2026-12-23T11:22:31.635Z",
-  "contentHash": "sha256:ab6af38f19d00eb25fd596b2dc15c71cc42657ce02f7cb864471fed5f757cc43",
+  "lastUpdated": "2026-12-24T08:30:47.423Z",
+  "contentHash": "sha256:0a45f855858bfda759bd31c3c9100eae47f52a34310d8647808dbf8f451ee7d7",
   "resources": [
     {
       "id": "F1",
@@ -4425,6 +4425,50 @@
       }
     },
     {
+      "id": "R-bb4191f916",
+      "name": "Creative Activities",
+      "subject": "Project based - Transdisciplinary",
+      "type": "Lesson plans",
+      "concept": "Creativity, Imagination, Experimentation",
+      "language": "Language agnostic",
+      "ownership": "Various",
+      "description": "A resource bank for creative activities for students of all ages",
+      "photoUrl": "https://drive.google.com/open?id=1frfVo8U6hNrcYG9pzQbjVsxEYGb0aMty",
+      "videoUrl": null,
+      "additionalInfo": null,
+      "purchaseUrl": null,
+      "grades": [
+        "FOUNDATIONAL",
+        "GRADE 1",
+        "GRADE 2",
+        "GRADE 3",
+        "GRADE 4",
+        "GRADE 5",
+        "GRADE 6",
+        "GRADE 7",
+        "GRADE 8",
+        "GRADE 9",
+        "GRADE 10",
+        "GRADE 11",
+        "GRADE 12"
+      ],
+      "chapters": {
+        "FOUNDATIONAL": [],
+        "GRADE 1": [],
+        "GRADE 2": [],
+        "GRADE 3": [],
+        "GRADE 4": [],
+        "GRADE 5": [],
+        "GRADE 6": [],
+        "GRADE 7": [],
+        "GRADE 8": [],
+        "GRADE 9": [],
+        "GRADE 10": [],
+        "GRADE 11": [],
+        "GRADE 12": []
+      }
+    },
+    {
       "id": "R-bf3c216570",
       "name": "Seasonal Bingo",
       "subject": "Nature Education",
@@ -6772,6 +6816,6 @@
     }
   ],
   "meta": {
-    "total": 258
+    "total": 259
   }
 }
