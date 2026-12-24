@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "pramaan-library",
   "success": true,
-  "lastUpdated": "2026-12-24T08:54:53.637Z",
-  "contentHash": "sha256:c15a3396b1cd7b0ad553917869ac12b882979245aeb39edcdbb4d0590ee47611",
+  "lastUpdated": "2026-12-24T08:59:20.339Z",
+  "contentHash": "sha256:bfb5e87cfcad66a129ed0d0fcd35777736c03922cc07ffd04b0577a000cb0455",
   "resources": [
     {
       "id": "F1",
@@ -3956,6 +3956,38 @@
       "chapters": {}
     },
     {
+      "id": "R-0c41676720",
+      "name": "Biodiversity Module",
+      "subject": "Social Science",
+      "type": "Lesson plans",
+      "concept": "Biodiversity, Ecological awareness, Sustainability",
+      "language": "English",
+      "ownership": "WIPRO Foundation",
+      "description": "The biodiversity will help students understand the concept of biodiversity, its need in their environment through activity based learning.",
+      "photoUrl": "https://drive.google.com/open?id=1iKtcpcFPwO7MatNVbQA-xdavHxCiwT3O",
+      "videoUrl": null,
+      "additionalInfo": null,
+      "purchaseUrl": null,
+      "grades": [
+        "GRADE 6",
+        "GRADE 7",
+        "GRADE 8",
+        "GRADE 9",
+        "GRADE 10",
+        "GRADE 11",
+        "GRADE 12"
+      ],
+      "chapters": {
+        "GRADE 6": [],
+        "GRADE 7": [],
+        "GRADE 8": [],
+        "GRADE 9": [],
+        "GRADE 10": [],
+        "GRADE 11": [],
+        "GRADE 12": []
+      }
+    },
+    {
       "id": "R-3afb1c37a4",
       "name": "Walls and Pavement",
       "subject": "Nature Education",
@@ -6968,6 +7000,6 @@
     }
   ],
   "meta": {
-    "total": 263
+    "total": 264
   }
 }
