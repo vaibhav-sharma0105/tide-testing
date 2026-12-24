@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "pramaan-library",
   "success": true,
-  "lastUpdated": "2026-12-24T08:38:59.434Z",
-  "contentHash": "sha256:488bad97a50a92126c331a1d914c165e92f3dd7574a898b1b3b57a5627b16023",
+  "lastUpdated": "2026-12-24T08:42:32.311Z",
+  "contentHash": "sha256:37c35911811bec515fa2024d2daa49a4c6ed40922ca6ebe930f2aaa9a990afa7",
   "resources": [
     {
       "id": "F1",
@@ -4020,6 +4020,50 @@
       }
     },
     {
+      "id": "R-6bffce32ff",
+      "name": "Green Games",
+      "subject": "Nature Education",
+      "type": "Lesson plans",
+      "concept": "Ecological awareness",
+      "language": "Language agnostic",
+      "ownership": "Centre for Environment Activities",
+      "description": "A collection of Environmental Education Games that can be implemented on children and adults; developed by the Centre of Environment Education.",
+      "photoUrl": "https://drive.google.com/open?id=1NEGzSOwKC_IWjqGEovzqnWYEvJUQi6Cy",
+      "videoUrl": null,
+      "additionalInfo": null,
+      "purchaseUrl": null,
+      "grades": [
+        "FOUNDATIONAL",
+        "GRADE 1",
+        "GRADE 2",
+        "GRADE 3",
+        "GRADE 4",
+        "GRADE 5",
+        "GRADE 6",
+        "GRADE 7",
+        "GRADE 8",
+        "GRADE 9",
+        "GRADE 10",
+        "GRADE 11",
+        "GRADE 12"
+      ],
+      "chapters": {
+        "FOUNDATIONAL": [],
+        "GRADE 1": [],
+        "GRADE 2": [],
+        "GRADE 3": [],
+        "GRADE 4": [],
+        "GRADE 5": [],
+        "GRADE 6": [],
+        "GRADE 7": [],
+        "GRADE 8": [],
+        "GRADE 9": [],
+        "GRADE 10": [],
+        "GRADE 11": [],
+        "GRADE 12": []
+      }
+    },
+    {
       "id": "R-14d67b0eee",
       "name": "Test Material 3",
       "subject": null,
@@ -6860,6 +6904,6 @@
     }
   ],
   "meta": {
-    "total": 260
+    "total": 261
   }
 }
