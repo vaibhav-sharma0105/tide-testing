@@ -461,12 +461,13 @@
     "hash": "ee23c730d0bba8a9"
   },
   "PA-7b784e510f": {
-    "fileId": "1dMfMrBGJjrTT7xrLE50h_H3sn7Q8Fmo-",
-    "modifiedTime": "2026-08-30T21:03:45.002Z",
-    "thumbWidth": 214,
-    "thumbHeight": 214,
+    "fileId": "1EtTb0LXDqfrQO4CowUDQdVBE7v1iZsa1",
+    "modifiedTime": "2026-08-30T21:55:27.887Z",
+    "thumbWidth": 400,
+    "thumbHeight": 200,
     "thumb": "assets/images/partners/PA-7b784e510f-logo.webp",
-    "hash": "8c6861bc43e5a2f9"
+    "hash": "95b718bb2fc4daff",
+    "placeholder": true
   },
   "PA-7e8fa6e37b": {
     "fileId": "1DS2lWyYGT4r9x3yAzgcAN7VEK4FZBxh3",

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "section": "partners",
   "success": true,
-  "lastUpdated": "2026-12-01T07:21:41.547Z",
-  "contentHash": "sha256:c6599e5e08e6f03c543f51d74132e6877a679d01ced914a09f66fdb305996aed",
+  "lastUpdated": "2026-12-25T06:25:44.809Z",
+  "contentHash": "sha256:3181939f691fda619e9dfe2622963ec08ffbd8887d37721ea2d6e2d8689d0d8d",
   "resources": [
     {
       "id": "PA-0ada61a0ef",
@@ -200,10 +200,10 @@
     {
       "id": "PA-7b784e510f",
       "type": "Beneficiaries",
-      "priority": "Extremely high",
+      "priority": "High",
       "name": "Sanand BRC Bhavan",
       "website": null,
-      "photoUrl": "https://drive.google.com/open?id=1dMfMrBGJjrTT7xrLE50h_H3sn7Q8Fmo-"
+      "photoUrl": "https://drive.google.com/open?id=1EtTb0LXDqfrQO4CowUDQdVBE7v1iZsa1"
     },
     {
       "id": "PA-7e8fa6e37b",
